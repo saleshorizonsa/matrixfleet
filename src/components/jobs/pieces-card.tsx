@@ -140,7 +140,7 @@ export function PiecesCard({
                     value={p.status}
                     disabled={pending}
                     onChange={(e) => changeStatus(p.id, e.target.value as PieceStatus)}
-                    className={cn("h-8 w-32 border-0 text-xs font-medium", TONE[p.status])}
+                    className={cn("h-8 w-36 border-0 text-xs font-medium", TONE[p.status])}
                   >
                     {(["pending", "collected", "delivered", "missing", "damaged"] as PieceStatus[]).map((s) => (
                       <option key={s} value={s}>
