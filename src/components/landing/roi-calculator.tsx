@@ -43,7 +43,7 @@ export function RoiCalculator() {
         step={step}
         value={value}
         onChange={(e) => set(Number(e.target.value))}
-        className="w-full accent-[#C6F432]"
+        className="w-full accent-[#22D3EE]"
       />
     </label>
   );

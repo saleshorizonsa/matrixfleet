@@ -99,7 +99,7 @@ export default async function DriverJobsPage() {
       <GpsToggle />
 
       {all.length === 0 && (
-        <div className="rounded-2xl bg-white px-6 py-12 text-center ring-1 ring-slate-200">
+        <div className="rounded-2xl bg-card px-6 py-12 text-center ring-1 ring-slate-200">
           <div className="mx-auto mb-3 grid h-14 w-14 place-items-center rounded-2xl bg-brand-50 text-brand-500">
             <PartyPopper className="h-7 w-7" />
           </div>
@@ -130,7 +130,7 @@ export default async function DriverJobsPage() {
                   <Link
                     href={`/driver/jobs/${job.id}`}
                     className={cn(
-                      "block rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200 transition active:scale-[0.99]",
+                      "block rounded-2xl bg-card p-4 shadow-sm ring-1 ring-slate-200 transition active:scale-[0.99]",
                       job.status === "in_transit" && "ring-2 ring-amber-300",
                       done && "opacity-60",
                     )}

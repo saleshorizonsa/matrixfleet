@@ -56,7 +56,7 @@ export function CustomerForm({ customer, defaultCountry, currency, unit }: { cus
                 onClick={() => setKind(k)}
                 className={cn(
                   "flex items-center justify-center gap-2 rounded-xl px-3 py-2.5 text-sm font-medium ring-1 transition",
-                  kind === k ? "bg-brand-50 text-brand-700 ring-brand-300" : "bg-white text-slate-600 ring-slate-200 hover:ring-slate-300",
+                  kind === k ? "bg-brand-50 text-brand-700 ring-brand-300" : "bg-card text-slate-600 ring-slate-200 hover:ring-slate-300",
                 )}
               >
                 {k === "business" ? <Building2 className="h-4 w-4" /> : <User className="h-4 w-4" />}

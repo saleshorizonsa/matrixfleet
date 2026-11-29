@@ -73,7 +73,7 @@ export function Modal({
   return (
     <div className="fixed inset-0 z-[1000] flex items-end justify-center p-0 sm:items-center sm:p-4" role="dialog" aria-modal="true">
       <div className="absolute inset-0 bg-ink-950/50 backdrop-blur-sm" onClick={onClose} />
-      <div className={cn("animate-fade-up relative max-h-[92vh] w-full overflow-hidden rounded-t-2xl bg-white shadow-2xl sm:rounded-2xl", width)}>
+      <div className={cn("animate-fade-up relative max-h-[92vh] w-full overflow-hidden rounded-t-2xl bg-card shadow-2xl sm:rounded-2xl", width)}>
         <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4">
           <h2 className="font-display text-lg font-semibold">{title}</h2>
           <button onClick={onClose} className="rounded-lg p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700" aria-label="Close">

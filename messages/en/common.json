@@ -91,5 +91,11 @@
       "rateLimited": "Too many emails sent in the last hour. Please try again later.",
       "sendFailed": "The email could not be sent. Please try again."
     }
+  },
+  "theme": {
+    "label": "Appearance",
+    "light": "Light",
+    "system": "System",
+    "dark": "Dark"
   }
 }

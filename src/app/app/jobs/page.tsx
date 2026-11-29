@@ -103,7 +103,7 @@ export default async function JobsPage({
               href={href({ status: tab.key, page: undefined })}
               className={cn(
                 "inline-flex shrink-0 items-center gap-2 rounded-xl px-3.5 py-2 text-sm font-medium transition",
-                active ? "bg-ink-900 text-white shadow" : "bg-white text-slate-600 ring-1 ring-slate-200 hover:text-slate-900",
+                active ? "bg-ink-900 text-white shadow" : "bg-card text-slate-600 ring-1 ring-slate-200 hover:text-slate-900",
               )}
             >
               {tab.label}

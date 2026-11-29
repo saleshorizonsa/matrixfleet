@@ -34,20 +34,20 @@ export function RevenueChart({ data, currency, locale }: { data: DayPoint[]; cur
         <ComposedChart data={data} margin={{ top: 10, right: 8, left: 0, bottom: 0 }}>
           <defs>
             <linearGradient id="rev" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#5B5BF7" stopOpacity={0.35} />
-              <stop offset="100%" stopColor="#5B5BF7" stopOpacity={0} />
+              <stop offset="0%" stopColor="#2F6BFF" stopOpacity={0.35} />
+              <stop offset="100%" stopColor="#2F6BFF" stopOpacity={0} />
             </linearGradient>
           </defs>
-          <CartesianGrid stroke="#EEF0F6" vertical={false} />
-          <XAxis dataKey="label" tick={{ fontSize: 11, fill: "#94A3B8" }} tickLine={false} axisLine={false} interval={4} />
-          <YAxis yAxisId="r" tick={{ fontSize: 11, fill: "#94A3B8" }} tickLine={false} axisLine={false} width={64} tickFormatter={fmt} />
-          <YAxis yAxisId="j" orientation="right" allowDecimals={false} tick={{ fontSize: 11, fill: "#94A3B8" }} tickLine={false} axisLine={false} width={28} />
+          <CartesianGrid stroke="var(--color-slate-100)" vertical={false} />
+          <XAxis dataKey="label" tick={{ fontSize: 11, fill: "var(--color-slate-400)" }} tickLine={false} axisLine={false} interval={4} />
+          <YAxis yAxisId="r" tick={{ fontSize: 11, fill: "var(--color-slate-400)" }} tickLine={false} axisLine={false} width={64} tickFormatter={fmt} />
+          <YAxis yAxisId="j" orientation="right" allowDecimals={false} tick={{ fontSize: 11, fill: "var(--color-slate-400)" }} tickLine={false} axisLine={false} width={28} />
           <Tooltip
-            contentStyle={{ borderRadius: 12, border: "1px solid #E2E8F0", boxShadow: "0 10px 30px -10px rgba(0,0,0,.15)", fontSize: 12 }}
+            contentStyle={{ borderRadius: 12, border: "1px solid var(--color-slate-200)", background: "var(--mf-card)", color: "var(--color-slate-900)", boxShadow: "0 10px 30px -10px rgba(0,0,0,.25)", fontSize: 12 }}
             formatter={(v, name) => (name === "revenue" ? [fmt(Number(v)), t("charts.revenue")] : [v, t("charts.jobs")])}
           />
-          <Bar yAxisId="j" dataKey="jobs" fill="#C6F432" radius={[4, 4, 0, 0]} barSize={8} />
-          <Area yAxisId="r" type="monotone" dataKey="revenue" stroke="#5B5BF7" strokeWidth={2.5} fill="url(#rev)" />
+          <Bar yAxisId="j" dataKey="jobs" fill="#22D3EE" radius={[4, 4, 0, 0]} barSize={8} />
+          <Area yAxisId="r" type="monotone" dataKey="revenue" stroke="#2F6BFF" strokeWidth={2.5} fill="url(#rev)" />
         </ComposedChart>
       </ResponsiveContainer>
     </div>
@@ -69,7 +69,7 @@ export function StatusDonut({ data }: { data: { status: JobStatus; count: number
                 <Cell key={d.status} fill={STATUS_HEX[d.status]} />
               ))}
             </Pie>
-            <Tooltip formatter={(v, n) => [v, tc(String(n))]} contentStyle={{ borderRadius: 12, fontSize: 12 }} />
+            <Tooltip formatter={(v, n) => [v, tc(String(n))]} contentStyle={{ borderRadius: 12, fontSize: 12, border: "1px solid var(--color-slate-200)", background: "var(--mf-card)", color: "var(--color-slate-900)" }} />
           </PieChart>
         </ResponsiveContainer>
         <div className="pointer-events-none absolute inset-0 grid place-items-center text-center">
@@ -100,7 +100,7 @@ export function Sparkline({ values }: { values: number[] }) {
     <div className="h-10 w-24">
       <ResponsiveContainer width="100%" height="100%">
         <AreaChart data={data}>
-          <Area type="monotone" dataKey="v" stroke="#5B5BF7" fill="#5B5BF7" fillOpacity={0.15} strokeWidth={2} />
+          <Area type="monotone" dataKey="v" stroke="#2F6BFF" fill="#2F6BFF" fillOpacity={0.15} strokeWidth={2} />
         </AreaChart>
       </ResponsiveContainer>
     </div>

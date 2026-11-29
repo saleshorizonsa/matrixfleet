@@ -55,7 +55,7 @@ export function PiecesPanel({ jobId, stage, initial }: { jobId: string; stage: "
   if (!pieces.length && stage !== "collected") return null;
 
   return (
-    <section className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200">
+    <section className="rounded-2xl bg-card p-4 shadow-sm ring-1 ring-slate-200">
       <div className="mb-3 flex items-center justify-between gap-2">
         <div className="text-xs font-bold uppercase tracking-wider text-slate-500">{t("title")}</div>
         {pieces.length > 0 && (
@@ -284,7 +284,7 @@ function Scanner({
               autoCapitalize="characters"
               className="h-12 flex-1 rounded-xl bg-white/10 px-3 font-mono text-base text-white placeholder:text-white/40"
             />
-            <button type="submit" className="h-12 rounded-xl bg-white px-4 font-semibold text-black">
+            <button type="submit" className="h-12 rounded-xl bg-card px-4 font-semibold text-black">
               {checking ? <Loader2 className="h-4 w-4 animate-spin" /> : t("enter")}
             </button>
           </form>
@@ -293,7 +293,7 @@ function Scanner({
             <Keyboard className="h-4 w-4" /> {t("manual")}
           </button>
         )}
-        <button type="button" onClick={onClose} className="h-12 w-full rounded-xl bg-white font-bold text-black">
+        <button type="button" onClick={onClose} className="h-12 w-full rounded-xl bg-card font-bold text-black">
           {t("finish")}
         </button>
       </div>

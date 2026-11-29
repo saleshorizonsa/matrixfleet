@@ -40,7 +40,7 @@ export function InvoicePreview({
   ];
 
   return (
-    <div className="relative overflow-hidden rounded-2xl bg-white shadow-xl shadow-slate-200/60 ring-1 ring-slate-200">
+    <div className="force-light relative overflow-hidden rounded-2xl bg-card shadow-xl shadow-slate-200/60 ring-1 ring-slate-200 dark:shadow-black/40">
       <div className="flex h-1.5">
         <div className="flex-1 bg-brand-500" />
         <div className="w-28 bg-lime-signal" />

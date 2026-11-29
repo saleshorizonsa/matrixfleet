@@ -91,5 +91,11 @@
       "rateLimited": "Demasiados correos en la última hora. Inténtalo más tarde.",
       "sendFailed": "No se pudo enviar el correo. Inténtalo de nuevo."
     }
+  },
+  "theme": {
+    "label": "Apariencia",
+    "light": "Claro",
+    "system": "Sistema",
+    "dark": "Oscuro"
   }
 }

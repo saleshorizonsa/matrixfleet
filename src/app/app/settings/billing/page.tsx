@@ -156,7 +156,7 @@ export default async function BillingPage({
                 </ul>
                 <div className="mt-6">
                   {isCurrent ? (
-                    <div className="rounded-xl bg-white py-2.5 text-center text-sm font-medium text-brand-700 ring-1 ring-brand-200">{t("yourPlan")}</div>
+                    <div className="rounded-xl bg-card py-2.5 text-center text-sm font-medium text-brand-700 ring-1 ring-brand-200">{t("yourPlan")}</div>
                   ) : isAdmin ? (
                     org.stripe_subscription_id && configured ? (
                       <form action="/api/stripe/portal" method="post">

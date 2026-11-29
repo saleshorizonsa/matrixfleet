@@ -63,7 +63,7 @@ export function GettingStarted({ steps }: { steps: ChecklistStep[] }) {
                 href={s.href}
                 className={cn(
                   "group flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm ring-1 transition",
-                  s.done ? "bg-emerald-50/50 text-slate-400 ring-emerald-100" : "bg-white text-slate-700 ring-slate-200 hover:ring-brand-300",
+                  s.done ? "bg-emerald-50/50 text-slate-400 ring-emerald-100" : "bg-card text-slate-700 ring-slate-200 hover:ring-brand-300",
                 )}
               >
                 {s.done ? <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-500" /> : <Circle className="h-4 w-4 shrink-0 text-slate-300" />}

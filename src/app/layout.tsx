@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale } from "next-intl/server";
+import { cookies } from "next/headers";
+import { THEME_COOKIE, parseTheme, themeClass } from "@/lib/theme";
 import { Toaster } from "sonner";
 import "./globals.css";
 
@@ -22,19 +24,23 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0a1430",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#0a1128" },
+    { media: "(prefers-color-scheme: dark)", color: "#040816" },
+  ],
   width: "device-width",
   initialScale: 1,
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const locale = await getLocale();
+  const theme = parseTheme((await cookies()).get(THEME_COOKIE)?.value);
   return (
-    <html lang={locale} className={`${inter.variable} ${jakarta.variable}`}>
+    <html lang={locale} className={`${inter.variable} ${jakarta.variable} ${themeClass(theme)}`} suppressHydrationWarning>
       <body>
         <NextIntlClientProvider>
           {children}
-          <Toaster richColors position="top-right" closeButton />
+          <Toaster richColors position="top-right" closeButton theme={theme} />
         </NextIntlClientProvider>
       </body>
     </html>

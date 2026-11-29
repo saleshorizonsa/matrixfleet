@@ -199,10 +199,10 @@ export function LiveMap({ orgId, drivers: initial, jobs, unit }: { orgId: string
       <Card className="relative order-1 overflow-hidden lg:order-2">
         <MapView markers={markers} fitOnce focus={focus} className="h-[55vh] w-full lg:h-[calc(100vh-190px)]" onMarkerClick={(id) => setSelected(id)} />
         <div className="pointer-events-none absolute left-3 top-3 z-[500] flex gap-2">
-          <span className="pointer-events-auto inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1.5 text-xs font-medium text-emerald-700 shadow ring-1 ring-slate-200">
+          <span className="pointer-events-auto inline-flex items-center gap-1.5 rounded-full bg-card/95 px-3 py-1.5 text-xs font-medium text-emerald-700 shadow ring-1 ring-slate-200">
             <Radio className="h-3.5 w-3.5" /> {t("liveUpdates")}
           </span>
-          <label className="pointer-events-auto inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-white/95 px-3 py-1.5 text-xs font-medium text-slate-700 shadow ring-1 ring-slate-200">
+          <label className="pointer-events-auto inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-card/95 px-3 py-1.5 text-xs font-medium text-slate-700 shadow ring-1 ring-slate-200">
             <input type="checkbox" checked={showDrops} onChange={(e) => setShowDrops(e.target.checked)} className="accent-brand-500" />
             {t("showDeliveries")}
           </label>

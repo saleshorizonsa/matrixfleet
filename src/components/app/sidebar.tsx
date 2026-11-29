@@ -9,6 +9,8 @@ import {
 } from "lucide-react";
 import { Logo, PoweredBy } from "./logo";
 import { LanguageSwitcher } from "./client";
+import { ThemeSwitcher } from "./theme-switcher";
+import type { ThemePref } from "@/lib/theme";
 import { Avatar } from "@/components/ui";
 import { cn } from "@/lib/utils";
 import type { Role } from "@/lib/types";
@@ -49,6 +51,7 @@ export function Sidebar({
   trialDaysLeft,
   isTrial,
   hasDriverProfile,
+  theme,
 }: {
   orgName: string;
   userName: string;
@@ -56,6 +59,7 @@ export function Sidebar({
   trialDaysLeft: number;
   isTrial: boolean;
   hasDriverProfile: boolean;
+  theme: ThemePref;
 }) {
   const t = useTranslations("nav");
   const pathname = usePathname();
@@ -80,9 +84,14 @@ export function Sidebar({
         </button>
       </div>
 
-      <div className="mx-4 mb-4 rounded-xl bg-white/5 px-3 py-2.5 ring-1 ring-white/10">
-        <div className="text-[11px] uppercase tracking-wider text-white/40">{t("workspace")}</div>
-        <div className="truncate text-sm font-semibold text-white">{orgName}</div>
+      <div className="mx-4 mb-5 flex items-center gap-3 rounded-2xl bg-gradient-to-br from-white/[0.08] to-white/[0.02] px-3 py-2.5 ring-1 ring-white/10">
+        <span className="bg-brand-gradient grid h-8 w-8 shrink-0 place-items-center rounded-lg text-xs font-bold text-white shadow-lg shadow-brand-600/30">
+          {orgName.trim().slice(0, 2).toUpperCase()}
+        </span>
+        <div className="min-w-0">
+          <div className="text-[10px] font-semibold uppercase tracking-wider text-white/40">{t("workspace")}</div>
+          <div className="truncate text-sm font-semibold text-white">{orgName}</div>
+        </div>
       </div>
 
       <nav className="flex-1 space-y-6 overflow-y-auto px-3">
@@ -101,8 +110,10 @@ export function Sidebar({
                       <Link
                         href={item.href}
                         className={cn(
-                          "group flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium transition",
-                          active ? "bg-brand-500 text-white shadow-lg shadow-brand-500/25" : "text-white/65 hover:bg-white/5 hover:text-white",
+                          "group relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition",
+                          active
+                            ? "bg-brand-gradient text-white shadow-lg shadow-brand-600/40 ring-1 ring-white/15"
+                            : "text-white/60 hover:bg-white/[0.06] hover:text-white",
                         )}
                       >
                         <Icon className={cn("h-[18px] w-[18px]", active ? "text-white" : "text-white/45 group-hover:text-white/80")} />
@@ -121,7 +132,7 @@ export function Sidebar({
         {isTrial && (
           <Link
             href="/app/settings/billing"
-            className="block rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 p-3.5 text-white ring-1 ring-white/10 transition hover:brightness-110"
+            className="relative block overflow-hidden rounded-2xl bg-gradient-to-br from-brand-500 via-brand-600 to-ink-700 p-3.5 text-white ring-1 ring-white/15 transition hover:brightness-110"
           >
             <div className="flex items-center gap-2 text-sm font-semibold">
               <Sparkles className="h-4 w-4 text-lime-signal" /> {t("trialLeft", { days: trialDaysLeft })}
@@ -155,10 +166,11 @@ export function Sidebar({
             </button>
           </form>
         </div>
-        <div className="flex items-center justify-between px-1">
+        <div className="flex items-center justify-between gap-2 px-1">
           <LanguageSwitcher dark />
-          <PoweredBy dark className="text-[10px]" />
+          <ThemeSwitcher initial={theme} dark />
         </div>
+        <PoweredBy dark className="block px-1 text-[10px]" />
       </div>
     </div>
   );
@@ -166,24 +178,27 @@ export function Sidebar({
   return (
     <>
       {/* mobile top bar */}
-      <div className="sticky top-0 z-40 flex h-14 items-center justify-between border-b border-slate-200 bg-white/90 px-4 backdrop-blur lg:hidden">
+      <div className="sticky top-0 z-40 flex h-14 items-center justify-between border-b border-slate-200/70 bg-card/80 px-4 backdrop-blur-xl lg:hidden dark:border-white/[0.06]">
         <button onClick={() => setOpen(true)} className="rounded-lg p-1.5 text-slate-600 hover:bg-slate-100" aria-label="Open menu">
           <Menu className="h-5 w-5" />
         </button>
         <Link href="/app">
           <Logo size={26} />
         </Link>
-        <span className="w-8" />
+        <ThemeSwitcher initial={theme} />
       </div>
 
       {/* desktop */}
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 bg-ink-900 lg:block">{content}</aside>
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 border-r border-white/[0.06] bg-gradient-to-b from-ink-900 via-ink-950 to-ink-950 lg:block">
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-64 bg-[radial-gradient(240px_180px_at_30%_0%,rgb(47_107_255/0.28),transparent)]" />
+        <div className="relative h-full">{content}</div>
+      </aside>
 
       {/* mobile drawer */}
       {open && (
         <div className="fixed inset-0 z-50 lg:hidden">
           <div className="absolute inset-0 bg-ink-950/60" onClick={() => setOpen(false)} />
-          <aside className="animate-fade-up absolute inset-y-0 left-0 w-72 bg-ink-900">{content}</aside>
+          <aside className="animate-fade-up absolute inset-y-0 left-0 w-72 bg-gradient-to-b from-ink-900 to-ink-950">{content}</aside>
         </div>
       )}
     </>

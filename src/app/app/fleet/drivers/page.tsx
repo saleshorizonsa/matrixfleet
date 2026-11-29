@@ -61,7 +61,7 @@ export default async function DriversPage() {
                     <Link href={`/app/fleet/drivers/${d.id}`} className="flex items-center gap-3">
                       <span className="relative">
                         <Avatar name={d.full_name} colour={d.colour} size={36} />
-                        <span className="absolute -bottom-0.5 -right-0.5 rounded-full bg-white p-0.5">
+                        <span className="absolute -bottom-0.5 -right-0.5 rounded-full bg-card p-0.5">
                           <OnlineDot online={isOnline(d.last_seen_at)} />
                         </span>
                       </span>

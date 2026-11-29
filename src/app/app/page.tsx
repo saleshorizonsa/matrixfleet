@@ -10,7 +10,7 @@ import { StatusBadge } from "@/components/app/status-badge";
 import { RevenueChart, StatusDonut, type DayPoint } from "@/components/dashboard/charts";
 import { GettingStarted, type ChecklistStep } from "@/components/dashboard/checklist";
 import { URGENCY_TONE, complianceItems, isOnline } from "@/components/fleet/compliance";
-import { JOB_STATUSES, intlLocale, money } from "@/lib/format";
+import { JOB_STATUSES, intlLocale, money, moneyCompact } from "@/lib/format";
 import type { Driver, Job, JobStatus, Vehicle, VehicleCheck } from "@/lib/types";
 
 export const metadata = { title: "Dashboard" };
@@ -148,24 +148,29 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
         </div>
       )}
 
-      <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-        <div>
-          <div className="text-sm text-slate-500">{new Intl.DateTimeFormat(loc, { weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(now)}</div>
-          <h1 className="font-display text-2xl font-bold text-slate-900 sm:text-[28px]">{t(`greeting.${greeting}`, { name: firstName })}</h1>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          <LinkButton href="/app/jobs/new">
-            <Plus className="h-4 w-4" /> {t("quick.newJob")}
-          </LinkButton>
-          <LinkButton href="/app/jobs/new?quote=1" variant="secondary">
-            <FileText className="h-4 w-4" /> {t("quick.newQuote")}
-          </LinkButton>
-          <LinkButton href="/app/dispatch" variant="secondary">
-            <KanbanSquare className="h-4 w-4" /> {t("quick.dispatch")}
-          </LinkButton>
-          <LinkButton href="/app/tracking" variant="dark">
-            <MapPinned className="h-4 w-4" /> {t("quick.liveMap")}
-          </LinkButton>
+      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-ink-900 via-ink-800 to-brand-900 p-6 text-white shadow-xl shadow-brand-900/20 ring-1 ring-white/10 sm:p-8">
+        <div className="bg-grid absolute inset-0 opacity-40" />
+        <div className="absolute -right-16 -top-20 h-64 w-64 rounded-full bg-brand-500/40 blur-3xl" />
+        <div className="absolute -bottom-24 left-1/3 h-56 w-56 rounded-full bg-cyan-400/20 blur-3xl" />
+        <div className="relative flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+          <div>
+            <div className="text-sm font-medium text-white/60">{new Intl.DateTimeFormat(loc, { weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(now)}</div>
+            <h1 className="mt-1 font-display text-[28px] font-extrabold tracking-tight sm:text-4xl">{t(`greeting.${greeting}`, { name: firstName })}</h1>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <LinkButton href="/app/jobs/new" variant="lime">
+              <Plus className="h-4 w-4" /> {t("quick.newJob")}
+            </LinkButton>
+            <LinkButton href="/app/jobs/new?quote=1" variant="ghost" className="bg-white/10 text-white ring-1 ring-white/15 hover:bg-white/15 hover:text-white">
+              <FileText className="h-4 w-4" /> {t("quick.newQuote")}
+            </LinkButton>
+            <LinkButton href="/app/dispatch" variant="ghost" className="bg-white/10 text-white ring-1 ring-white/15 hover:bg-white/15 hover:text-white">
+              <KanbanSquare className="h-4 w-4" /> {t("quick.dispatch")}
+            </LinkButton>
+            <LinkButton href="/app/tracking" variant="ghost" className="bg-white/10 text-white ring-1 ring-white/15 hover:bg-white/15 hover:text-white">
+              <MapPinned className="h-4 w-4" /> {t("quick.liveMap")}
+            </LinkButton>
+          </div>
         </div>
       </div>
 
@@ -175,10 +180,10 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
         <Stat label={t("kpi.today")} value={todays.length} icon={<CalendarDays className="h-5 w-5" />} delta={t("kpi.todayHint")} />
         <Stat label={t("kpi.inTransit")} value={inTransit ?? 0} icon={<Truck className="h-5 w-5" />} tone="amber" delta={t("kpi.onlineDrivers", { count: online.length })} />
         <Stat label={t("kpi.deliveredWeek")} value={deliveredWeek} icon={<CheckCircle2 className="h-5 w-5" />} tone="green" delta={onTime !== null ? t("kpi.onTime", { pct: onTime }) : t("kpi.onTimeNa")} />
-        <Stat label={t("kpi.revenueMonth")} value={money(revenueMonth, org.currency, loc)} icon={<Wallet className="h-5 w-5" />} tone="brand" delta={t("kpi.revenueHint")} />
+        <Stat label={t("kpi.revenueMonth")} value={<span title={money(revenueMonth, org.currency, loc)}>{moneyCompact(revenueMonth, org.currency, loc)}</span>} icon={<Wallet className="h-5 w-5" />} tone="brand" delta={t("kpi.revenueHint")} />
         <Stat
           label={t("kpi.outstanding")}
-          value={money(outstanding, org.currency, loc)}
+          value={<span title={money(outstanding, org.currency, loc)}>{moneyCompact(outstanding, org.currency, loc)}</span>}
           icon={<Receipt className="h-5 w-5" />}
           tone={overdue ? "red" : "sky"}
           delta={overdue ? t("kpi.overdue", { count: overdue }) : t("kpi.invoicesOpen", { count: invList.length })}

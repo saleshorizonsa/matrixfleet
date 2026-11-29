@@ -30,7 +30,7 @@ export function PodCapture({ open, onClose, jobId, orgId }: { open: boolean; onC
   React.useEffect(() => {
     if (!open || !canvasRef.current) return;
     const canvas = canvasRef.current;
-    const pad = new SignaturePad(canvas, { penColor: "#0a1430", minWidth: 1, maxWidth: 2.8 });
+    const pad = new SignaturePad(canvas, { penColor: "#0A1128", minWidth: 1, maxWidth: 2.8 });
     padRef.current = pad;
     const resize = () => {
       const data = pad.toData();
@@ -116,7 +116,7 @@ export function PodCapture({ open, onClose, jobId, orgId }: { open: boolean; onC
   };
 
   return (
-    <div className="fixed inset-0 z-[1000] flex flex-col bg-white" role="dialog" aria-modal="true">
+    <div className="fixed inset-0 z-[1000] flex flex-col bg-card" role="dialog" aria-modal="true">
       <div className="flex items-center justify-between bg-ink-900 px-4 pb-3 pt-[calc(env(safe-area-inset-top)+12px)] text-white">
         <h2 className="font-display text-lg font-bold">{t("title")}</h2>
         <button type="button" onClick={onClose} disabled={!!busy} className="rounded-lg p-1.5 text-white/70" aria-label={t("close")}>
@@ -144,7 +144,7 @@ export function PodCapture({ open, onClose, jobId, orgId }: { open: boolean; onC
             </button>
           </div>
           <div className="relative overflow-hidden rounded-2xl bg-slate-50 ring-1 ring-slate-200">
-            <canvas ref={canvasRef} className="signature block h-48 w-full" />
+            <canvas ref={canvasRef} className="signature block h-48 w-full bg-white" />
             {!signed && (
               <span className="pointer-events-none absolute inset-0 grid place-items-center text-sm text-slate-400">{t("signHere")}</span>
             )}

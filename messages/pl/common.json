@@ -91,5 +91,11 @@
       "rateLimited": "Za dużo e-maili w ostatniej godzinie. Spróbuj później.",
       "sendFailed": "Nie udało się wysłać e-maila. Spróbuj ponownie."
     }
+  },
+  "theme": {
+    "label": "Wygląd",
+    "light": "Jasny",
+    "system": "Systemowy",
+    "dark": "Ciemny"
   }
 }

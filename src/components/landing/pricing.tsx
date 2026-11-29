@@ -24,7 +24,7 @@ export function PricingSection() {
               type="button"
               aria-pressed={currency === c}
               onClick={() => setCurrency(c)}
-              className={cn("rounded-lg px-4 py-1.5 transition", currency === c ? "bg-white text-slate-900 shadow-sm" : "text-slate-500")}
+              className={cn("rounded-lg px-4 py-1.5 transition", currency === c ? "bg-card text-slate-900 shadow-sm" : "text-slate-500")}
             >
               {c === "GBP" ? "£ GBP" : "€ EUR"}
             </button>
@@ -37,7 +37,7 @@ export function PricingSection() {
             key={plan.id}
             className={cn(
               "relative flex flex-col rounded-3xl p-8 transition hover:-translate-y-1",
-              plan.highlight ? "bg-ink-900 text-white shadow-2xl shadow-brand-500/25 ring-2 ring-brand-500" : "bg-white ring-1 ring-slate-200",
+              plan.highlight ? "bg-ink-900 text-white shadow-2xl shadow-brand-500/25 ring-2 ring-brand-500" : "bg-card ring-1 ring-slate-200",
             )}
           >
             {plan.highlight && (

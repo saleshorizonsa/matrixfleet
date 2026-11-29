@@ -47,7 +47,7 @@ export function CheckForm({
   const complete = answered === CHECK_ITEMS.length;
 
   if (!vehicles.length) {
-    return <div className="rounded-2xl bg-white p-6 text-center text-sm text-slate-500 ring-1 ring-slate-200">{t("noVehicles")}</div>;
+    return <div className="rounded-2xl bg-card p-6 text-center text-sm text-slate-500 ring-1 ring-slate-200">{t("noVehicles")}</div>;
   }
 
   const submit = async () => {
@@ -91,7 +91,7 @@ export function CheckForm({
   ];
 
   return (
-    <div className="space-y-4 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200">
+    <div className="space-y-4 rounded-2xl bg-card p-4 shadow-sm ring-1 ring-slate-200">
       <div className="grid grid-cols-2 gap-3">
         <Field label={t("vehicle")}>
           <Select value={vehicleId} onChange={(e) => setVehicleId(e.target.value)} className="h-12 text-base">
@@ -139,7 +139,7 @@ export function CheckForm({
                   onClick={() => setItems((s) => ({ ...s, [k]: v }))}
                   className={cn(
                     "grid h-11 w-11 place-items-center rounded-xl ring-1 transition active:scale-95",
-                    items[k] === v ? on : "bg-white text-slate-400 ring-slate-200",
+                    items[k] === v ? on : "bg-card text-slate-400 ring-slate-200",
                   )}
                 >
                   <Icon className="h-5 w-5" />
@@ -155,7 +155,7 @@ export function CheckForm({
           <Field label={t("defectDetails")}>
             <Textarea value={defects} onChange={(e) => setDefects(e.target.value)} placeholder={t("defectPlaceholder")} rows={3} />
           </Field>
-          <label className="flex h-11 cursor-pointer items-center justify-center gap-2 rounded-xl bg-white text-sm font-semibold text-slate-700 ring-1 ring-slate-200">
+          <label className="flex h-11 cursor-pointer items-center justify-center gap-2 rounded-xl bg-card text-sm font-semibold text-slate-700 ring-1 ring-slate-200">
             <Camera className="h-4 w-4" /> {t("addPhoto")} {photos.length > 0 && `(${photos.length})`}
             <input
               type="file"

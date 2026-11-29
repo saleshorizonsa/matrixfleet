@@ -91,5 +91,11 @@
       "rateLimited": "Zu viele E-Mails in der letzten Stunde. Bitte später erneut versuchen.",
       "sendFailed": "Die E-Mail konnte nicht gesendet werden. Bitte erneut versuchen."
     }
+  },
+  "theme": {
+    "label": "Darstellung",
+    "light": "Hell",
+    "system": "System",
+    "dark": "Dunkel"
   }
 }

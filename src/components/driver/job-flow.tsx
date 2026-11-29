@@ -84,7 +84,7 @@ export function JobFlow({
         <button
           type="button"
           onClick={() => setProblemOpen(true)}
-          className="flex h-12 w-full items-center justify-center gap-2 rounded-2xl bg-white text-sm font-semibold text-rose-600 ring-1 ring-rose-200 active:bg-rose-50"
+          className="flex h-12 w-full items-center justify-center gap-2 rounded-2xl bg-card text-sm font-semibold text-rose-600 ring-1 ring-rose-200 active:bg-rose-50"
         >
           <TriangleAlert className="h-4 w-4" /> {t("reportProblem")}
         </button>

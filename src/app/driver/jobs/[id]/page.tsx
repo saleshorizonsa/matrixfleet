@@ -101,7 +101,7 @@ export default async function DriverJobPage({ params }: { params: Promise<{ id: 
       </div>
 
       {stops.map((s) => (
-        <section key={s.key} className={`rounded-2xl bg-white p-4 shadow-sm ring-1 ${s.active ? "ring-2 ring-brand-300" : "ring-slate-200"}`}>
+        <section key={s.key} className={`rounded-2xl bg-card p-4 shadow-sm ring-1 ${s.active ? "ring-2 ring-brand-300" : "ring-slate-200"}`}>
           <div className="mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500">
             <span className={`h-2.5 w-2.5 rounded-full ${s.dot}`} /> {s.title}
           </div>
@@ -132,7 +132,7 @@ export default async function DriverJobPage({ params }: { params: Promise<{ id: 
         </section>
       ))}
 
-      <section className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200">
+      <section className="rounded-2xl bg-card p-4 shadow-sm ring-1 ring-slate-200">
         <div className="mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500">
           <Package className="h-4 w-4" /> {t("job.goods")}
         </div>

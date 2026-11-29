@@ -16,7 +16,7 @@ export function TabBar() {
   const t = useTranslations("driver.tabs");
   const pathname = usePathname();
   return (
-    <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur">
+    <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-card/90 pb-[env(safe-area-inset-bottom)] backdrop-blur">
       <ul className="mx-auto grid max-w-xl grid-cols-4">
         {TABS.map(({ href, key, icon: Icon }) => {
           const active = href === "/driver" ? pathname === "/driver" || pathname.startsWith("/driver/jobs") : pathname.startsWith(href);

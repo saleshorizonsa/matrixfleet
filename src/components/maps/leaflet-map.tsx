@@ -10,7 +10,7 @@ const HEX = /^#[0-9a-fA-F]{6}$/;
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
 function iconFor(m: MapMarker) {
-  const fallback = m.kind === "pickup" ? "#0ea5e9" : m.kind === "delivery" ? "#10b981" : "#5B5BF7";
+  const fallback = m.kind === "pickup" ? "#0ea5e9" : m.kind === "delivery" ? "#10b981" : "#2F6BFF";
   const color = m.color && HEX.test(m.color) ? m.color : fallback;
   if (m.kind === "driver") {
     const initials = (m.label ?? "")
@@ -86,8 +86,8 @@ export default function LeafletMap({
       />
       {route && route.length > 1 && (
         <>
-          <Polyline positions={route} pathOptions={{ color: "#0a1430", weight: 7, opacity: 0.15 }} />
-          <Polyline positions={route} pathOptions={{ color: "#5B5BF7", weight: 4, opacity: 0.9, dashArray: route.length === 2 ? "8 8" : undefined }} />
+          <Polyline positions={route} pathOptions={{ color: "#0A1128", weight: 7, opacity: 0.15 }} />
+          <Polyline positions={route} pathOptions={{ color: "#2F6BFF", weight: 4, opacity: 0.9, dashArray: route.length === 2 ? "8 8" : undefined }} />
         </>
       )}
       {markers.map((m) => (

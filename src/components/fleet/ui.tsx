@@ -15,7 +15,7 @@ export function Plate({ reg, country = "GB", size = "md" }: { reg: string; count
         <span className="text-[#FFCC00]">★</span>
         {uk ? "UK" : country}
       </span>
-      <span className={cn("flex items-center px-2 text-slate-900", uk ? "bg-[#FFD500]" : "bg-white")}>{reg.toUpperCase()}</span>
+      <span className={cn("flex items-center px-2 text-slate-900", uk ? "bg-[#FFD500]" : "bg-card")}>{reg.toUpperCase()}</span>
     </span>
   );
 }

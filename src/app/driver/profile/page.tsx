@@ -1,4 +1,7 @@
 import Link from "next/link";
+import { cookies } from "next/headers";
+import { THEME_COOKIE, parseTheme } from "@/lib/theme";
+import { ThemeSwitcher } from "@/components/app/theme-switcher";
 import { getLocale, getTranslations } from "next-intl/server";
 import { IdCard, LayoutDashboard, LogOut, Mail, Phone } from "lucide-react";
 import { requireDriver } from "@/lib/auth";
@@ -24,7 +27,7 @@ export default async function DriverProfilePage() {
 
   return (
     <div className="space-y-5">
-      <section className="flex items-center gap-4 rounded-2xl bg-white p-5 ring-1 ring-slate-200">
+      <section className="flex items-center gap-4 rounded-2xl bg-card p-5 ring-1 ring-slate-200">
         <Avatar name={driver.full_name} colour={driver.colour} size={56} />
         <div className="min-w-0">
           <div className="font-display text-xl font-bold text-slate-900">{driver.full_name}</div>
@@ -32,7 +35,7 @@ export default async function DriverProfilePage() {
         </div>
       </section>
 
-      <section className="space-y-2 rounded-2xl bg-white p-4 text-sm ring-1 ring-slate-200">
+      <section className="space-y-2 rounded-2xl bg-card p-4 text-sm ring-1 ring-slate-200">
         <div className="flex items-center gap-2 text-slate-700">
           <Mail className="h-4 w-4 text-slate-400" /> {driver.email ?? user.email}
         </div>
@@ -50,7 +53,7 @@ export default async function DriverProfilePage() {
 
       <section>
         <h2 className="mb-2 text-xs font-bold uppercase tracking-wider text-slate-500">{t("documents")}</h2>
-        <ul className="divide-y divide-slate-100 overflow-hidden rounded-2xl bg-white ring-1 ring-slate-200">
+        <ul className="divide-y divide-slate-100 overflow-hidden rounded-2xl bg-card ring-1 ring-slate-200">
           {docs.map((d) => {
             const days = daysUntil(d.value);
             const tone =
@@ -74,13 +77,14 @@ export default async function DriverProfilePage() {
         <p className="mt-2 px-1 text-xs text-slate-500">{t("documentsHint")}</p>
       </section>
 
-      <section className="flex items-center justify-between rounded-2xl bg-white p-4 ring-1 ring-slate-200">
+      <section className="flex items-center justify-between rounded-2xl bg-card p-4 ring-1 ring-slate-200">
         <span className="font-medium text-slate-900">{t("language")}</span>
         <LanguageSwitcher className="text-base" />
+        <ThemeSwitcher initial={parseTheme((await cookies()).get(THEME_COOKIE)?.value)} />
       </section>
 
       {membership.role !== "driver" && (
-        <Link href="/app" className="flex h-12 items-center justify-center gap-2 rounded-2xl bg-white font-semibold text-slate-800 ring-1 ring-slate-200">
+        <Link href="/app" className="flex h-12 items-center justify-center gap-2 rounded-2xl bg-card font-semibold text-slate-800 ring-1 ring-slate-200">
           <LayoutDashboard className="h-5 w-5" /> {t("officeApp")}
         </Link>
       )}

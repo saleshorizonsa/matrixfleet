@@ -4,13 +4,13 @@ import { rgb, type PDFDocument, type PDFFont, type PDFImage, type PDFPage, type 
 export const A4 = { w: 595.28, h: 841.89 };
 
 export const C = {
-  ink: rgb(0.04, 0.08, 0.19),
+  ink: rgb(0.039, 0.067, 0.157), // #0A1128
   text: rgb(0.12, 0.14, 0.2),
   muted: rgb(0.42, 0.45, 0.52),
   line: rgb(0.86, 0.88, 0.92),
-  soft: rgb(0.965, 0.97, 0.985),
-  brand: rgb(0.357, 0.357, 0.969),
-  lime: rgb(0.776, 0.957, 0.196),
+  soft: rgb(0.953, 0.965, 0.988), // #F3F6FC
+  brand: rgb(0.184, 0.42, 1), // Matrix blue #2F6BFF
+  lime: rgb(0.133, 0.827, 0.933), // signal cyan #22D3EE
   white: rgb(1, 1, 1),
 };
 

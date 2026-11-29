@@ -284,7 +284,7 @@ export function DispatchBoard({
                   <div className="flex items-center gap-3">
                     <span className="relative">
                       <Avatar name={d.full_name} colour={d.colour} size={36} />
-                      <span className={cn("absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full ring-2 ring-white", online ? "bg-emerald-500" : "bg-slate-300")} />
+                      <span className={cn("absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full ring-2 ring-card", online ? "bg-emerald-500" : "bg-slate-300")} />
                     </span>
                     <div className="min-w-0 flex-1">
                       <div className="truncate font-semibold text-slate-900">{d.full_name}</div>
@@ -338,7 +338,7 @@ function Column({
     <div
       className={cn(
         "flex w-[300px] shrink-0 flex-col rounded-2xl p-3 ring-1 transition",
-        tone === "unassigned" ? "bg-slate-100/80 ring-slate-200" : "bg-white/70 ring-slate-200/70",
+        tone === "unassigned" ? "bg-slate-100/80 ring-slate-200" : "bg-card/70 dark:bg-card/60 ring-slate-200/70",
         isOver && "bg-brand-50 ring-2 ring-brand-300",
       )}
       style={accent ? { borderTop: `3px solid ${accent}` } : undefined}
@@ -384,7 +384,7 @@ function JobCard({ job, unit, day, overlay }: { job: BoardJob; unit: "km" | "mi"
   return (
     <div
       className={cn(
-        "group rounded-xl bg-white p-3 text-sm shadow-sm ring-1 ring-slate-200 transition",
+        "group rounded-xl bg-card p-3 text-sm shadow-sm ring-1 ring-slate-200 transition",
         locked ? "cursor-default opacity-80" : "cursor-grab hover:shadow-md hover:ring-brand-200 active:cursor-grabbing",
         overlay && "rotate-2 shadow-2xl ring-brand-300",
       )}

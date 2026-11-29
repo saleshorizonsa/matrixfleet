@@ -191,7 +191,7 @@ export function JobForm({
                 type="button"
                 onClick={swap}
                 title={t("form.swap")}
-                className="grid h-9 w-9 place-items-center rounded-full bg-white text-slate-500 ring-1 ring-slate-200 transition hover:rotate-180 hover:text-brand-600"
+                className="grid h-9 w-9 place-items-center rounded-full bg-card text-slate-500 ring-1 ring-slate-200 transition hover:rotate-180 hover:text-brand-600"
               >
                 <ArrowDown className="h-4 w-4" />
               </button>

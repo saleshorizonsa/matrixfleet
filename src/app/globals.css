@@ -1,38 +1,226 @@
 @import "tailwindcss";
 
-/* MatrixFleet design tokens — ink navy + electric violet + signal lime */
+/*
+ * MatrixFleet design tokens — "Bold & modern": deep navy + Matrix blue + electric cyan.
+ * Light and dark mode: <html class="dark"> forces dark, <html class="theme-system"> follows the device.
+ * Dark mode re-maps the neutral (slate / card) and tint scales below, so existing classes such as
+ * bg-card, text-slate-900 or bg-emerald-50 adapt automatically.
+ */
+@custom-variant dark {
+  &:where(.dark, .dark *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(.theme-system, .theme-system *) {
+      @slot;
+    }
+  }
+}
+
 @theme inline {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-jakarta), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --color-ink-950: #060b1f;
-  --color-ink-900: #0a1430;
-  --color-ink-800: #111d42;
-  --color-ink-700: #1b2a5a;
-  --color-ink-600: #2a3b72;
-
-  --color-brand-50: #f0f0ff;
-  --color-brand-100: #e3e3ff;
-  --color-brand-200: #c9c8ff;
-  --color-brand-300: #a6a3ff;
-  --color-brand-400: #7f7bfb;
-  --color-brand-500: #5b5bf7;
-  --color-brand-600: #4a44e6;
-  --color-brand-700: #3c35c4;
-  --color-brand-800: #322e9e;
-
-  --color-lime-signal: #c6f432;
-  --color-surface: #f6f7fb;
+  /* surfaces (light; re-mapped in dark mode) */
+  --color-surface: var(--mf-surface);
+  --color-card: var(--mf-card);
 }
 
-:root {
-  color-scheme: light;
+/* colours are NOT inline: utilities read var(--color-…), so dark mode can re-map them */
+@theme {
+  /* deep navy */
+  --color-ink-950: #040816;
+  --color-ink-900: #0a1128;
+  --color-ink-800: #111b3a;
+  --color-ink-700: #1a2752;
+  --color-ink-600: #26366b;
+
+  /* Matrix blue */
+  --color-brand-50: #eef4ff;
+  --color-brand-100: #dce8ff;
+  --color-brand-200: #bed3ff;
+  --color-brand-300: #91b4ff;
+  --color-brand-400: #5f8eff;
+  --color-brand-500: #2f6bff;
+  --color-brand-600: #1f53e6;
+  --color-brand-700: #1a42bd;
+  --color-brand-800: #1b3a96;
+  --color-brand-900: #1b3376;
+  --color-brand-950: #121f47;
+
+  /* signal accent (electric cyan) — kept under the old token name so every highlight follows */
+  --color-lime-signal: #22d3ee;
+}
+
+/* in the same layer as the dark overrides below (unlayered rules would always win) */
+@layer base {
+  :root {
+    color-scheme: light;
+    --mf-surface: #f3f6fc;
+    --mf-card: #ffffff;
+    --mf-shadow: 0 1px 2px rgb(16 24 40 / 0.04), 0 10px 30px -16px rgb(16 37 96 / 0.18);
+  }
+}
+
+/* ---------------------------------------------------------------- dark palette */
+@layer base {
+  .dark {
+    color-scheme: dark;
+    --mf-surface: #060b19;
+    --mf-card: #0d1528;
+    --mf-shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 32px -18px rgb(0 0 0 / 0.8);
+
+    --color-slate-50: #121b33;
+    --color-slate-100: #17223e;
+    --color-slate-200: #22304f;
+    --color-slate-300: #34446b;
+    --color-slate-400: #6b7a9b;
+    --color-slate-500: #8b98b4;
+    --color-slate-600: #a8b3ca;
+    --color-slate-700: #c5cddd;
+    --color-slate-800: #dce2ee;
+    --color-slate-900: #eef2f9;
+    --color-slate-950: #f8fafc;
+
+    --color-brand-50: color-mix(in oklab, #2f6bff 16%, transparent);
+    --color-brand-100: color-mix(in oklab, #2f6bff 24%, transparent);
+    --color-brand-200: color-mix(in oklab, #2f6bff 36%, transparent);
+    --color-brand-700: #91b4ff;
+    --color-brand-800: #bed3ff;
+    --color-brand-900: #dce8ff;
+  }
+  @media (prefers-color-scheme: dark) {
+    .theme-system {
+      color-scheme: dark;
+      --mf-surface: #060b19;
+      --mf-card: #0d1528;
+      --mf-shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 32px -18px rgb(0 0 0 / 0.8);
+
+      --color-slate-50: #121b33;
+      --color-slate-100: #17223e;
+      --color-slate-200: #22304f;
+      --color-slate-300: #34446b;
+      --color-slate-400: #6b7a9b;
+      --color-slate-500: #8b98b4;
+      --color-slate-600: #a8b3ca;
+      --color-slate-700: #c5cddd;
+      --color-slate-800: #dce2ee;
+      --color-slate-900: #eef2f9;
+      --color-slate-950: #f8fafc;
+
+      --color-brand-50: color-mix(in oklab, #2f6bff 16%, transparent);
+      --color-brand-100: color-mix(in oklab, #2f6bff 24%, transparent);
+      --color-brand-200: color-mix(in oklab, #2f6bff 36%, transparent);
+      --color-brand-700: #91b4ff;
+      --color-brand-800: #bed3ff;
+      --color-brand-900: #dce8ff;
+    }
+  }
+}
+
+/* tinted status colours (badges, alerts): translucent backgrounds + light text in dark mode */
+@layer base {
+  .dark {
+    --color-emerald-50: color-mix(in oklab, var(--color-emerald-500) 14%, transparent);
+    --color-emerald-100: color-mix(in oklab, var(--color-emerald-500) 22%, transparent);
+    --color-emerald-200: color-mix(in oklab, var(--color-emerald-500) 34%, transparent);
+    --color-emerald-700: var(--color-emerald-300);
+    --color-emerald-800: var(--color-emerald-200);
+    --color-emerald-900: var(--color-emerald-100);
+    --color-sky-50: color-mix(in oklab, var(--color-sky-500) 14%, transparent);
+    --color-sky-100: color-mix(in oklab, var(--color-sky-500) 22%, transparent);
+    --color-sky-200: color-mix(in oklab, var(--color-sky-500) 34%, transparent);
+    --color-sky-700: var(--color-sky-300);
+    --color-sky-800: var(--color-sky-200);
+    --color-sky-900: var(--color-sky-100);
+    --color-rose-50: color-mix(in oklab, var(--color-rose-500) 14%, transparent);
+    --color-rose-100: color-mix(in oklab, var(--color-rose-500) 22%, transparent);
+    --color-rose-200: color-mix(in oklab, var(--color-rose-500) 34%, transparent);
+    --color-rose-700: var(--color-rose-300);
+    --color-rose-800: var(--color-rose-200);
+    --color-rose-900: var(--color-rose-100);
+    --color-amber-50: color-mix(in oklab, var(--color-amber-500) 14%, transparent);
+    --color-amber-100: color-mix(in oklab, var(--color-amber-500) 22%, transparent);
+    --color-amber-200: color-mix(in oklab, var(--color-amber-500) 34%, transparent);
+    --color-amber-700: var(--color-amber-300);
+    --color-amber-800: var(--color-amber-200);
+    --color-amber-900: var(--color-amber-100);
+    --color-violet-50: color-mix(in oklab, var(--color-violet-500) 14%, transparent);
+    --color-violet-100: color-mix(in oklab, var(--color-violet-500) 22%, transparent);
+    --color-violet-200: color-mix(in oklab, var(--color-violet-500) 34%, transparent);
+    --color-violet-700: var(--color-violet-300);
+    --color-violet-800: var(--color-violet-200);
+    --color-violet-900: var(--color-violet-100);
+    --color-teal-50: color-mix(in oklab, var(--color-teal-500) 14%, transparent);
+    --color-teal-100: color-mix(in oklab, var(--color-teal-500) 22%, transparent);
+    --color-teal-200: color-mix(in oklab, var(--color-teal-500) 34%, transparent);
+    --color-teal-700: var(--color-teal-300);
+    --color-teal-800: var(--color-teal-200);
+    --color-teal-900: var(--color-teal-100);
+  }
+  @media (prefers-color-scheme: dark) {
+    .theme-system {
+      --color-emerald-50: color-mix(in oklab, var(--color-emerald-500) 14%, transparent);
+      --color-emerald-100: color-mix(in oklab, var(--color-emerald-500) 22%, transparent);
+      --color-emerald-200: color-mix(in oklab, var(--color-emerald-500) 34%, transparent);
+      --color-emerald-700: var(--color-emerald-300);
+      --color-emerald-800: var(--color-emerald-200);
+      --color-emerald-900: var(--color-emerald-100);
+      --color-sky-50: color-mix(in oklab, var(--color-sky-500) 14%, transparent);
+      --color-sky-100: color-mix(in oklab, var(--color-sky-500) 22%, transparent);
+      --color-sky-200: color-mix(in oklab, var(--color-sky-500) 34%, transparent);
+      --color-sky-700: var(--color-sky-300);
+      --color-sky-800: var(--color-sky-200);
+      --color-sky-900: var(--color-sky-100);
+      --color-rose-50: color-mix(in oklab, var(--color-rose-500) 14%, transparent);
+      --color-rose-100: color-mix(in oklab, var(--color-rose-500) 22%, transparent);
+      --color-rose-200: color-mix(in oklab, var(--color-rose-500) 34%, transparent);
+      --color-rose-700: var(--color-rose-300);
+      --color-rose-800: var(--color-rose-200);
+      --color-rose-900: var(--color-rose-100);
+      --color-amber-50: color-mix(in oklab, var(--color-amber-500) 14%, transparent);
+      --color-amber-100: color-mix(in oklab, var(--color-amber-500) 22%, transparent);
+      --color-amber-200: color-mix(in oklab, var(--color-amber-500) 34%, transparent);
+      --color-amber-700: var(--color-amber-300);
+      --color-amber-800: var(--color-amber-200);
+      --color-amber-900: var(--color-amber-100);
+      --color-violet-50: color-mix(in oklab, var(--color-violet-500) 14%, transparent);
+      --color-violet-100: color-mix(in oklab, var(--color-violet-500) 22%, transparent);
+      --color-violet-200: color-mix(in oklab, var(--color-violet-500) 34%, transparent);
+      --color-violet-700: var(--color-violet-300);
+      --color-violet-800: var(--color-violet-200);
+      --color-violet-900: var(--color-violet-100);
+      --color-teal-50: color-mix(in oklab, var(--color-teal-500) 14%, transparent);
+      --color-teal-100: color-mix(in oklab, var(--color-teal-500) 22%, transparent);
+      --color-teal-200: color-mix(in oklab, var(--color-teal-500) 34%, transparent);
+      --color-teal-700: var(--color-teal-300);
+      --color-teal-800: var(--color-teal-200);
+      --color-teal-900: var(--color-teal-100);
+    }
+  }
+
+  /* printed-paper previews (invoice) always stay light */
+  .force-light {
+    color-scheme: light;
+    --mf-card: #ffffff;
+    --color-slate-50: #f8fafc;
+    --color-slate-100: #f1f5f9;
+    --color-slate-200: #e2e8f0;
+    --color-slate-300: #cbd5e1;
+    --color-slate-400: #94a3b8;
+    --color-slate-500: #64748b;
+    --color-slate-600: #475569;
+    --color-slate-700: #334155;
+    --color-slate-800: #1e293b;
+    --color-slate-900: #0f172a;
+    color: #0f172a;
+  }
 }
 
 body {
   background: var(--color-surface);
-  color: #0f172a;
+  color: var(--color-slate-900);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
 }
@@ -40,6 +228,22 @@ body {
 .font-display {
   font-family: var(--font-display);
   letter-spacing: -0.02em;
+}
+
+/* soft elevation used by cards */
+.shadow-card {
+  box-shadow: var(--mf-shadow);
+}
+
+/* brand gradients */
+.bg-brand-gradient {
+  background-image: linear-gradient(135deg, #2f6bff 0%, #1f53e6 45%, #1640c9 100%);
+}
+.text-brand-gradient {
+  background-image: linear-gradient(90deg, #5f8eff, #22d3ee);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 /* subtle grid used on the landing page and auth screens */
@@ -50,14 +254,30 @@ body {
   background-size: 44px 44px;
 }
 
+/* glow behind the main content area */
+.app-glow {
+  background-image:
+    radial-gradient(1200px 420px at 15% -10%, rgb(47 107 255 / 0.10), transparent 60%),
+    radial-gradient(900px 380px at 100% -15%, rgb(34 211 238 / 0.08), transparent 60%);
+}
+
 .glow {
-  box-shadow: 0 0 0 1px rgb(91 91 247 / 0.25), 0 20px 60px -15px rgb(91 91 247 / 0.55);
+  box-shadow: 0 0 0 1px rgb(47 107 255 / 0.3), 0 20px 60px -15px rgb(47 107 255 / 0.55);
 }
 
 /* Leaflet needs a height and its own CSS (imported in map components) */
 .leaflet-container {
   font-family: var(--font-sans);
   border-radius: inherit;
+}
+/* dark map tiles in dark mode */
+.dark .leaflet-tile-pane {
+  filter: brightness(0.62) invert(1) contrast(1.15) hue-rotate(195deg) saturate(0.45) brightness(0.9);
+}
+@media (prefers-color-scheme: dark) {
+  .theme-system .leaflet-tile-pane {
+    filter: brightness(0.62) invert(1) contrast(1.15) hue-rotate(195deg) saturate(0.45) brightness(0.9);
+  }
 }
 
 @keyframes pulse-ring {

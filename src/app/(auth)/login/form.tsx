@@ -33,7 +33,7 @@ export function LoginForm({ next, initialError, initialMessage }: { next: string
             key={m}
             type="button"
             onClick={() => setMode(m)}
-            className={cn("flex items-center justify-center gap-2 rounded-lg py-2 transition", mode === m ? "bg-white text-slate-900 shadow-sm" : "text-slate-500")}
+            className={cn("flex items-center justify-center gap-2 rounded-lg py-2 transition", mode === m ? "bg-card text-slate-900 shadow-sm" : "text-slate-500")}
           >
             {m === "password" ? <KeyRound className="h-4 w-4" /> : <Mail className="h-4 w-4" />}
             {t(m === "password" ? "withPassword" : "withMagicLink")}

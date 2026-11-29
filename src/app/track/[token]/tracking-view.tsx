@@ -74,7 +74,7 @@ export function TrackingView({ data }: { data: TrackingData }) {
   if (data.pickup_lat != null && data.pickup_lng != null) markers.push({ id: "p", kind: "pickup", lat: data.pickup_lat, lng: data.pickup_lng, label: data.pickup_city ?? "" });
   if (data.delivery_lat != null && data.delivery_lng != null) markers.push({ id: "d", kind: "delivery", lat: data.delivery_lat, lng: data.delivery_lng, label: data.delivery_city ?? "" });
   if (data.driver_lat != null && data.driver_lng != null)
-    markers.push({ id: "drv", kind: "driver", lat: data.driver_lat, lng: data.driver_lng, label: data.driver_first_name ?? "", live: true, color: "#5B5BF7" });
+    markers.push({ id: "drv", kind: "driver", lat: data.driver_lat, lng: data.driver_lng, label: data.driver_first_name ?? "", live: true, color: "#2F6BFF" });
 
   const headline = cancelled ? t("headline.cancelled") : done ? t("headline.delivered") : data.status === "in_transit" ? t("headline.onTheWay") : t("headline.scheduled");
   const eta =
@@ -125,7 +125,7 @@ export function TrackingView({ data }: { data: TrackingData }) {
 
       <main className="relative mx-auto -mt-16 max-w-3xl space-y-4 px-5 pb-10">
         {/* route summary + stepper */}
-        <section className="animate-fade-up rounded-2xl bg-white p-5 shadow-xl shadow-ink-900/5 ring-1 ring-slate-200/70">
+        <section className="animate-fade-up rounded-2xl bg-card p-5 shadow-xl shadow-ink-900/5 ring-1 ring-slate-200/70">
           <div className="flex items-center gap-3">
             <Place label={t("from")} city={data.pickup_city} ctry={data.pickup_country} />
             <div className="relative flex flex-1 items-center">
@@ -169,7 +169,7 @@ export function TrackingView({ data }: { data: TrackingData }) {
 
         {/* map */}
         {markers.length > 0 && !done && (
-          <section className="overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-slate-200/70">
+          <section className="overflow-hidden rounded-2xl bg-card shadow-sm ring-1 ring-slate-200/70">
             <MapView markers={markers} route={markers.length >= 2 && data.pickup_lat != null && data.delivery_lat != null ? [[data.pickup_lat, data.pickup_lng!], [data.delivery_lat, data.delivery_lng!]] : null} className="h-72 w-full sm:h-80" />
             {data.status === "in_transit" && (
               <div className="flex items-center justify-between px-4 py-3 text-xs text-slate-500">
@@ -206,14 +206,14 @@ export function TrackingView({ data }: { data: TrackingData }) {
 
         {/* destination + contact */}
         <section className="grid gap-4 sm:grid-cols-2">
-          <div className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200/70">
+          <div className="rounded-2xl bg-card p-5 shadow-sm ring-1 ring-slate-200/70">
             <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-500">
               <MapPin className="h-4 w-4 text-emerald-500" /> {t("deliveryTo")}
             </div>
             <div className="mt-2 font-medium text-slate-900">{[data.delivery_postcode, data.delivery_city].filter(Boolean).join(" ") || "—"}</div>
             <div className="text-sm text-slate-500">{country(data.delivery_country)?.name}</div>
           </div>
-          <div className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200/70">
+          <div className="rounded-2xl bg-card p-5 shadow-sm ring-1 ring-slate-200/70">
             <div className="text-xs font-semibold uppercase tracking-wider text-slate-500">{t("questions")}</div>
             <div className="mt-2 font-medium text-slate-900">{data.company}</div>
             {data.company_phone ? (

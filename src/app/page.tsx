@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { cookies } from "next/headers";
+import { THEME_COOKIE, parseTheme } from "@/lib/theme";
 import { getTranslations } from "next-intl/server";
 import {
   ArrowRight, Calculator, CheckCircle2, ClipboardCheck, FileText, Globe2, KanbanSquare, Link2,
@@ -31,8 +33,8 @@ export default async function LandingPage() {
   const t = await getTranslations("landing");
 
   return (
-    <div className="bg-white">
-      <LandingNav />
+    <div className="bg-card">
+      <LandingNav theme={parseTheme((await cookies()).get(THEME_COOKIE)?.value)} />
 
       {/* ------------------------------------------------------------ hero */}
       <section className="relative overflow-hidden bg-ink-900 pb-20 pt-32 sm:pt-36 lg:pb-28">
@@ -98,7 +100,7 @@ export default async function LandingPage() {
               <div
                 key={key}
                 className={`group relative overflow-hidden rounded-3xl p-6 ring-1 transition hover:-translate-y-1 hover:shadow-xl ${
-                  i === 0 || i === 4 ? "bg-ink-900 ring-ink-800 hover:shadow-brand-500/20" : "bg-slate-50 ring-slate-200/70 hover:bg-white hover:shadow-slate-200"
+                  i === 0 || i === 4 ? "bg-ink-900 ring-ink-800 hover:shadow-brand-500/20" : "bg-slate-50 ring-slate-200/70 hover:bg-card hover:shadow-slate-200"
                 }`}
               >
                 <div
@@ -266,11 +268,11 @@ function PhoneMock({ labels }: { labels: { title: string; stop: string; sign: st
             </div>
           </div>
           <div className="space-y-3 p-4">
-            <div className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200/70">
+            <div className="rounded-2xl bg-card p-4 shadow-sm ring-1 ring-slate-200/70">
               <div className="text-xs font-semibold uppercase text-slate-400">{labels.stop}</div>
               <div className="mt-1 text-sm font-medium text-slate-900">6 pallets · 1,840 kg</div>
             </div>
-            <div className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200/70">
+            <div className="rounded-2xl bg-card p-4 shadow-sm ring-1 ring-slate-200/70">
               <div className="flex items-center gap-2 text-xs font-semibold uppercase text-slate-400">
                 <PenLine className="h-3.5 w-3.5" /> {labels.sign}
               </div>
@@ -278,7 +280,7 @@ function PhoneMock({ labels }: { labels: { title: string; stop: string; sign: st
                 <path
                   d="M10 40 C 30 10, 45 55, 60 30 S 85 15, 95 38 S 120 50, 130 25 S 160 20, 170 40 S 200 45, 230 22"
                   fill="none"
-                  stroke="#4A44E6"
+                  stroke="#1F53E6"
                   strokeWidth="2.5"
                   strokeLinecap="round"
                   strokeDasharray="400"

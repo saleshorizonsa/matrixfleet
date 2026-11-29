@@ -91,5 +91,11 @@
       "rateLimited": "Trop d'e-mails envoyés au cours de la dernière heure. Réessayez plus tard.",
       "sendFailed": "L'e-mail n'a pas pu être envoyé. Veuillez réessayer."
     }
+  },
+  "theme": {
+    "label": "Apparence",
+    "light": "Clair",
+    "system": "Système",
+    "dark": "Sombre"
   }
 }

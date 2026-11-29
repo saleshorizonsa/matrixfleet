@@ -171,7 +171,7 @@ export function ShiftPanel({
           { label: t("today"), value: todayWork, limit: DAILY_LIMIT },
           { label: t("thisWeek"), value: weekWork, limit: WEEKLY_LIMIT },
         ].map((c) => (
-          <div key={c.label} className="rounded-2xl bg-white p-4 ring-1 ring-slate-200">
+          <div key={c.label} className="rounded-2xl bg-card p-4 ring-1 ring-slate-200">
             <div className="text-xs font-semibold uppercase tracking-wider text-slate-500">{c.label}</div>
             <div className="mt-1 font-display text-2xl font-bold text-slate-900">{hm(c.value)}</div>
             <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-slate-100">
@@ -186,7 +186,7 @@ export function ShiftPanel({
       </section>
 
       {open && !onBreak && (
-        <div className="rounded-2xl bg-white p-4 text-sm ring-1 ring-slate-200">
+        <div className="rounded-2xl bg-card p-4 text-sm ring-1 ring-slate-200">
           <div className="flex items-center justify-between">
             <span className="text-slate-600">{t("sinceBreak")}</span>
             <span className={cn("font-semibold", sinceBreak >= CONTINUOUS_LIMIT ? "text-rose-600" : "text-slate-900")}>
@@ -199,7 +199,7 @@ export function ShiftPanel({
       {week.filter((s) => s.ended_at).length > 0 && (
         <section>
           <h2 className="mb-2 text-xs font-bold uppercase tracking-wider text-slate-500">{t("history")}</h2>
-          <ul className="divide-y divide-slate-100 overflow-hidden rounded-2xl bg-white ring-1 ring-slate-200">
+          <ul className="divide-y divide-slate-100 overflow-hidden rounded-2xl bg-card ring-1 ring-slate-200">
             {week
               .filter((s) => s.ended_at)
               .map((s) => (

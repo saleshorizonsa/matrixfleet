@@ -48,3 +48,11 @@ export const STATUS_COLORS: Record<JobStatus, string> = {
   invoiced: "bg-teal-50 text-teal-700 ring-teal-200",
   cancelled: "bg-rose-50 text-rose-700 ring-rose-200",
 };
+
+/** Short money for KPI tiles: "SAR 23.3K", "£1.2M" (full amount belongs in a tooltip). */
+export function moneyCompact(amount: number | null | undefined, currency = "GBP", locale = "en-GB") {
+  if (amount === null || amount === undefined) return "—";
+  const n = Number(amount);
+  if (Math.abs(n) < 10000) return money(n, currency, locale).replace(/[.,]00(?=\D*$)/, "");
+  return new Intl.NumberFormat(locale, { style: "currency", currency, notation: "compact", maximumFractionDigits: 1 }).format(n);
+}

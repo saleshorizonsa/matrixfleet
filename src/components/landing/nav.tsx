@@ -5,12 +5,14 @@ import { useTranslations } from "next-intl";
 import { Menu, X } from "lucide-react";
 import { Logo } from "@/components/app/logo";
 import { LanguageSwitcher } from "@/components/app/client";
+import { ThemeSwitcher } from "@/components/app/theme-switcher";
+import type { ThemePref } from "@/lib/theme";
 import { buttonClass } from "@/components/ui";
 import { cn } from "@/lib/utils";
 
 const LINKS = ["features", "how", "pricing", "faq"] as const;
 
-export function LandingNav() {
+export function LandingNav({ theme }: { theme: ThemePref }) {
   const t = useTranslations("landing.nav");
   const [scrolled, setScrolled] = React.useState(false);
   const [open, setOpen] = React.useState(false);
@@ -41,6 +43,7 @@ export function LandingNav() {
           ))}
         </nav>
         <div className="hidden items-center gap-3 md:flex">
+          <ThemeSwitcher initial={theme} dark />
           <LanguageSwitcher dark />
           <Link href="/login" className="text-sm font-medium text-white/80 hover:text-white">
             {t("signIn")}
@@ -69,7 +72,10 @@ export function LandingNav() {
             <Link href="/login" className={buttonClass("dark", "lg", "w-full ring-1 ring-white/15")}>
               {t("signIn")}
             </Link>
-            <LanguageSwitcher dark className="justify-center pt-2" />
+            <div className="flex items-center justify-center gap-3 pt-2">
+              <LanguageSwitcher dark />
+              <ThemeSwitcher initial={theme} dark />
+            </div>
           </div>
         </div>
       )}

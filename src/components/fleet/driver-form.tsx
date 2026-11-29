@@ -8,7 +8,7 @@ import { SubmitButton } from "@/components/app/client";
 import type { Driver } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
-const COLOURS = ["#5B5BF7", "#0EA5E9", "#10B981", "#F59E0B", "#EF4444", "#EC4899", "#8B5CF6", "#14B8A6", "#F97316", "#0A1430"];
+const COLOURS = ["#2F6BFF", "#0EA5E9", "#10B981", "#F59E0B", "#EF4444", "#EC4899", "#8B5CF6", "#14B8A6", "#F97316", "#0A1128"];
 
 export function DriverForm({ driver }: { driver?: Driver }) {
   const t = useTranslations("fleet");

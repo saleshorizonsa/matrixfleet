@@ -8,13 +8,13 @@ import { GpsIndicator, GpsTracker } from "@/components/driver/gps";
 import { ServiceWorkerRegister } from "@/components/driver/pwa";
 
 export const metadata: Metadata = { title: "Driver", manifest: "/manifest.webmanifest" };
-export const viewport: Viewport = { themeColor: "#0a1430", width: "device-width", initialScale: 1, viewportFit: "cover" };
+export const viewport: Viewport = { themeColor: "#0A1128", width: "device-width", initialScale: 1, viewportFit: "cover" };
 
 export default async function DriverLayout({ children }: { children: React.ReactNode }) {
   const { driver, org } = await requireDriver();
   return (
     <div className="min-h-screen bg-surface">
-      <header className="sticky top-0 z-40 bg-ink-900 pt-[env(safe-area-inset-top)] text-white shadow-lg shadow-ink-900/20">
+      <header className="sticky top-0 z-40 bg-gradient-to-r from-ink-950 via-ink-900 to-brand-900 pt-[env(safe-area-inset-top)] text-white shadow-lg shadow-ink-900/30 ring-1 ring-white/5">
         <div className="mx-auto flex h-14 max-w-xl items-center justify-between gap-3 px-4">
           <Link href="/driver" className="flex min-w-0 items-center gap-2.5">
             <LogoMark size={28} />

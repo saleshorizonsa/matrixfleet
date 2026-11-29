@@ -132,7 +132,7 @@ export function GpsToggle() {
   const ago = lastSent ? Math.max(0, Math.round((Date.now() - lastSent) / 1000)) : null;
 
   return (
-    <div className={cn("rounded-2xl p-4 ring-1", enabled ? "bg-emerald-50 ring-emerald-200" : "bg-white ring-slate-200")}>
+    <div className={cn("rounded-2xl p-4 ring-1", enabled ? "bg-emerald-50 ring-emerald-200" : "bg-card ring-slate-200")}>
       <div className="flex items-center gap-3">
         <div className={cn("grid h-11 w-11 place-items-center rounded-xl", enabled ? "bg-emerald-500 text-white" : "bg-slate-100 text-slate-500")}>
           {enabled ? <MapPin className="h-5 w-5" /> : <MapPinOff className="h-5 w-5" />}
@@ -150,7 +150,7 @@ export function GpsToggle() {
           onClick={() => setGpsEnabled(!enabled)}
           className={cn("relative h-8 w-14 shrink-0 rounded-full transition", enabled ? "bg-emerald-500" : "bg-slate-300")}
         >
-          <span className={cn("absolute top-1 h-6 w-6 rounded-full bg-white shadow transition-all", enabled ? "left-7" : "left-1")} />
+          <span className={cn("absolute top-1 h-6 w-6 rounded-full bg-card shadow transition-all", enabled ? "left-7" : "left-1")} />
           <span className="sr-only">{t("toggle")}</span>
         </button>
       </div>

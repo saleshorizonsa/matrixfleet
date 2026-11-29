@@ -72,7 +72,7 @@ export function ComplianceTable({ items }: { items: ComplianceItem[] }) {
               onClick={() => setUrgency(u)}
               className={cn(
                 "rounded-full px-3 py-1 text-xs font-medium ring-1 transition",
-                urgency === u ? "bg-ink-900 text-white ring-ink-900" : "bg-white text-slate-600 ring-slate-200 hover:ring-slate-300",
+                urgency === u ? "bg-ink-900 text-white ring-ink-900" : "bg-card text-slate-600 ring-slate-200 hover:ring-slate-300",
               )}
             >
               {u === "all" ? t("compliance.all") : t(`urgency.${u}`)} <span className="opacity-60">{counts[u] ?? 0}</span>

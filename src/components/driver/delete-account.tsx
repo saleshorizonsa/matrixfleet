@@ -11,7 +11,7 @@ export function DeleteDriverAccount() {
   const [state, action] = React.useActionState(deleteDriverAccount, undefined);
   const [text, setText] = React.useState("");
   return (
-    <form action={action} className="space-y-3 rounded-2xl bg-white p-4 ring-1 ring-rose-200">
+    <form action={action} className="space-y-3 rounded-2xl bg-card p-4 ring-1 ring-rose-200">
       <div className="flex items-center gap-2 font-semibold text-rose-700">
         <Trash2 className="h-5 w-5" /> {t("deleteTitle")}
       </div>

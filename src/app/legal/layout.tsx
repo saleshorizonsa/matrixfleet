@@ -11,7 +11,7 @@ const PAGES = [
 
 export default function LegalLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-card">
       <header className="border-b border-slate-200 bg-ink-900">
         <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-5">
           <Link href="/">

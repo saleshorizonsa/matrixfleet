@@ -4,15 +4,18 @@ import { trialDaysLeft, isSubscriptionActive } from "@/lib/plans";
 import { getTranslations } from "next-intl/server";
 import Link from "next/link";
 import { AlertTriangle } from "lucide-react";
+import { cookies } from "next/headers";
+import { THEME_COOKIE, parseTheme } from "@/lib/theme";
 
 export default async function OfficeLayout({ children }: { children: React.ReactNode }) {
   const ctx = await requireOffice();
   const t = await getTranslations("nav");
   const { data: driver } = await ctx.supabase.from("hl_drivers").select("id").eq("user_id", ctx.user.id).maybeSingle();
   const active = isSubscriptionActive(ctx.org);
+  const theme = parseTheme((await cookies()).get(THEME_COOKIE)?.value);
 
   return (
-    <div className="min-h-screen">
+    <div className="app-glow min-h-screen">
       <Sidebar
         orgName={ctx.org.name}
         userName={ctx.membership.full_name || ctx.user.email}
@@ -20,6 +23,7 @@ export default async function OfficeLayout({ children }: { children: React.React
         isTrial={ctx.org.plan === "trial"}
         trialDaysLeft={trialDaysLeft(ctx.org)}
         hasDriverProfile={!!driver}
+        theme={theme}
       />
       <div className="lg:pl-64">
         {!active && (

@@ -266,7 +266,7 @@ export default async function JobDetailPage({ params }: { params: Promise<{ id: 
               <ol className="relative space-y-4 border-l-2 border-slate-100 pl-6">
                 {((events ?? []) as JobEvent[]).map((e) => (
                   <li key={e.id} className="relative">
-                    <span className="absolute -left-[33px] grid h-6 w-6 place-items-center rounded-full bg-white ring-2 ring-slate-100">
+                    <span className="absolute -left-[33px] grid h-6 w-6 place-items-center rounded-full bg-card ring-2 ring-slate-100">
                       {e.kind === "note" ? (
                         <MessageSquare className="h-3 w-3 text-slate-500" />
                       ) : e.kind === "assigned" ? (
@@ -437,7 +437,7 @@ function Stop({
   locale: string;
 }) {
   return (
-    <div className="bg-white p-5">
+    <div className="bg-card p-5">
       <div className="mb-2 flex items-center gap-2">
         <span className={`grid h-6 w-6 place-items-center rounded-full text-[11px] font-bold text-white ${tone}`}>{letter}</span>
         <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">{title}</span>

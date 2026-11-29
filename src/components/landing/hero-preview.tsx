@@ -25,12 +25,12 @@ const CITIES = [
 ];
 
 const ROUTES = [
-  { id: "r1", d: "M250 235 C 235 205, 215 200, 205 195 S 195 165, 190 150 S 165 95, 150 70", colour: "#C6F432", dur: "11s" },
-  { id: "r2", d: "M250 235 C 270 270, 290 290, 300 320 S 330 370, 345 395", colour: "#7F7BFB", dur: "9s" },
+  { id: "r1", d: "M250 235 C 235 205, 215 200, 205 195 S 195 165, 190 150 S 165 95, 150 70", colour: "#22D3EE", dur: "11s" },
+  { id: "r2", d: "M250 235 C 270 270, 290 290, 300 320 S 330 370, 345 395", colour: "#5F8EFF", dur: "9s" },
   { id: "r3", d: "M365 220 C 400 240, 430 260, 450 285 S 560 215, 610 205", colour: "#38BDF8", dur: "13s" },
   { id: "r4", d: "M300 320 C 260 380, 220 420, 175 470", colour: "#F59E0B", dur: "10s" },
-  { id: "r5", d: "M190 150 C 150 150, 120 150, 85 150", colour: "#C6F432", dur: "7s" },
-  { id: "r6", d: "M250 235 C 290 225, 330 215, 365 220", colour: "#7F7BFB", dur: "6s" },
+  { id: "r5", d: "M190 150 C 150 150, 120 150, 85 150", colour: "#22D3EE", dur: "7s" },
+  { id: "r6", d: "M250 235 C 290 225, 330 215, 365 220", colour: "#5F8EFF", dur: "6s" },
 ];
 
 const FEED = [
@@ -86,7 +86,7 @@ export function HeroPreview() {
             <defs>
               <radialGradient id="hp-land" cx="40%" cy="40%" r="70%">
                 <stop offset="0%" stopColor="#1B2A5A" />
-                <stop offset="100%" stopColor="#0A1430" />
+                <stop offset="100%" stopColor="#0A1128" />
               </radialGradient>
               <pattern id="hp-dots" width="14" height="14" patternUnits="userSpaceOnUse">
                 <circle cx="1.5" cy="1.5" r="1.1" fill="#ffffff" opacity="0.07" />
@@ -107,7 +107,7 @@ export function HeroPreview() {
                   <circle r="9" fill={r.colour} opacity="0.25">
                     <animateMotion dur={r.dur} repeatCount="indefinite" path={r.d} />
                   </circle>
-                  <circle r="4.5" fill={r.colour} stroke="#0A1430" strokeWidth="2">
+                  <circle r="4.5" fill={r.colour} stroke="#0A1128" strokeWidth="2">
                     <animateMotion dur={r.dur} repeatCount="indefinite" path={r.d} />
                   </circle>
                 </g>
