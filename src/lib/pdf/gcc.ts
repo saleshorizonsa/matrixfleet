@@ -56,22 +56,30 @@ export function arLeft(page: PDFPage, value: string, x: number, y: number, font:
 
 /** Vector QR code (no image needed). yTop is the top edge. */
 export function drawQr(page: PDFPage, payload: string, x: number, yTop: number, size: number) {
-  const qr = QRCode.create(payload, { errorCorrectionLevel: "M" });
+  // dense phase-2 payloads use level L (fewer, larger modules); short phase-1 ones keep M (more damage tolerance)
+  const qr = QRCode.create(payload, { errorCorrectionLevel: payload.length > 200 ? "L" : "M" });
   const n = qr.modules.size;
-  const quiet = 2;
-  const cell = size / (n + quiet * 2);
+  const quiet = 4; // the quiet zone the QR standard asks for
   page.drawRectangle({ x, y: yTop - size, width: size, height: size, color: rgb(1, 1, 1) });
+  // One path in module units: each row's dark runs become one rectangle. Filled as a single shape,
+  // so printers and screens show no hairline seams between modules (seams make dense codes unreadable).
+  let d = "";
   for (let r = 0; r < n; r++) {
-    for (let c = 0; c < n; c++) {
-      if (qr.modules.get(r, c)) {
-        page.drawRectangle({
-          x: x + (c + quiet) * cell,
-          y: yTop - (r + quiet + 1) * cell,
-          width: cell + 0.05,
-          height: cell + 0.05,
-          color: rgb(0, 0, 0),
-        });
+    for (let c = 0; c < n; ) {
+      if (!qr.modules.get(r, c)) {
+        c++;
+        continue;
       }
+      let end = c;
+      while (end < n && qr.modules.get(r, end)) end++;
+      d += `M${c + quiet} ${r + quiet}h${end - c}v1h${c - end}z`;
+      c = end;
     }
   }
+  page.drawSvgPath(d, { x, y: yTop, scale: size / (n + quiet * 2), color: rgb(0, 0, 0), borderWidth: 0 });
+}
+
+/** Print size for a QR payload: denser phase-2 codes (signature, keys) are printed larger. */
+export function qrPrintSize(payload: string) {
+  return payload.length > 200 ? 132 : 104; // points: about 46 mm / 37 mm
 }

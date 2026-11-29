@@ -7,7 +7,7 @@ import { addressLines, type BuyerSnapshot, type SellerSnapshot } from "@/lib/inv
 import type { Invoice, InvoiceLine } from "@/lib/types";
 import { country, hasVat, isGCC } from "@/lib/countries";
 import { nowKsa, phase1Qr } from "@/lib/zatca/xml";
-import { AR, arLeft, arRight, drawQr, hasArabic } from "./gcc";
+import { AR, arLeft, arRight, drawQr, hasArabic, qrPrintSize } from "./gcc";
 
 export interface InvoicePdfInput {
   invoice: Invoice;
@@ -208,7 +208,7 @@ export async function buildInvoicePdf({ invoice, lines, seller, buyer, logoBytes
         Number(invoice.total),
         Number(invoice.vat_amount),
       );
-    const qrSize = 104;
+    const qrSize = qrPrintSize(payload);
     drawQr(page, payload, M, totalsTop + 4, qrSize);
     y = Math.min(y, totalsTop - qrSize - 12);
   }
