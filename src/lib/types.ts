@@ -310,3 +310,21 @@ export interface AuditLog {
   details: Record<string, unknown>;
   created_at: string;
 }
+
+export type PieceStatus = "pending" | "collected" | "delivered" | "missing" | "damaged";
+
+export interface JobPiece {
+  id: string;
+  org_id: string;
+  job_id: string;
+  seq: number;
+  code: string;
+  external: boolean;
+  description: string | null;
+  status: PieceStatus;
+  collected_at: string | null;
+  delivered_at: string | null;
+  scanned_by: string | null;
+  note: string | null;
+  created_at: string;
+}

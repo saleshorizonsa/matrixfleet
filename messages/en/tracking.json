@@ -33,6 +33,9 @@
     "deliveryTo": "Delivering to",
     "questions": "Questions about this delivery?",
     "contactCarrier": "Please contact the carrier.",
-    "poweredBy": "Tracking by"
+    "poweredBy": "Tracking by",
+    "piecesTotal": "{total} pieces in this shipment",
+    "piecesCollected": "{n} of {total} pieces collected",
+    "piecesDelivered": "{n} of {total} pieces delivered"
   }
 }

@@ -73,14 +73,23 @@ async function renderInvoice(sb: Sb, org: Organization, id: string): Promise<Ren
 async function renderCmr(sb: Sb, org: Organization, jobId: string): Promise<RenderedDocument | null> {
   const { data: job } = await sb.from("hl_jobs").select("*").eq("id", jobId).eq("org_id", org.id).maybeSingle<Job>();
   if (!job) return null;
-  const [customerRes, driverRes, vehicleRes, signature, logo] = await Promise.all([
+  const [customerRes, driverRes, vehicleRes, signature, logo, piecesRes] = await Promise.all([
     job.customer_id ? sb.from("hl_customers").select("*").eq("id", job.customer_id).maybeSingle<Customer>() : Promise.resolve({ data: null }),
     job.driver_id ? sb.from("hl_drivers").select("full_name").eq("id", job.driver_id).maybeSingle<{ full_name: string }>() : Promise.resolve({ data: null }),
     job.vehicle_id ? sb.from("hl_vehicles").select("registration").eq("id", job.vehicle_id).maybeSingle<{ registration: string }>() : Promise.resolve({ data: null }),
     job.pod_signature_path ? downloadBytes(sb, job.pod_signature_path) : Promise.resolve(null),
     org.logo_url ? fetchBytes(org.logo_url) : Promise.resolve(null),
+    sb.from("hl_job_pieces").select("status").eq("job_id", job.id).returns<{ status: string }[]>(),
   ]);
   const customer = (customerRes.data as Customer | null) ?? null;
+  const ps = (piecesRes.data as { status: string }[] | null) ?? [];
+  const pieces = ps.length
+    ? {
+        total: ps.length,
+        collected: ps.filter((x) => x.status === "collected" || x.status === "delivered").length,
+        delivered: ps.filter((x) => x.status === "delivered").length,
+      }
+    : null;
   const bytes = await buildCmrPdf({
     job,
     org,
@@ -89,6 +98,7 @@ async function renderCmr(sb: Sb, org: Organization, jobId: string): Promise<Rend
     vehicleRegistration: (vehicleRes.data as { registration: string } | null)?.registration ?? null,
     signatureBytes: signature,
     logoBytes: logo,
+    pieces,
   });
   return {
     bytes,

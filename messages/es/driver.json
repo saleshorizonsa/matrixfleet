@@ -213,5 +213,35 @@
     "deleteButton": "Eliminar mi cuenta",
     "deleteMismatch": "Escribe DELETE en mayúsculas para confirmar.",
     "deleteFailed": "No hemos podido eliminar tu cuenta ahora mismo. Inténtalo de nuevo."
+  },
+  "pieces": {
+    "title": "Bultos",
+    "collectedOf": "{n} de {total} recogidos",
+    "deliveredOf": "{n} de {total} entregados",
+    "total": "{total} bultos",
+    "scanPickup": "Escanear en la recogida",
+    "scanDelivery": "Escanear en la entrega",
+    "noLabels": "Este servicio no tiene etiquetas. Puedes escanear los códigos del cliente en la recogida.",
+    "progress": "{n} de {total} escaneados",
+    "ok": "✓ {code}",
+    "already": "Ya escaneado: {code}",
+    "unknown": "No pertenece a este servicio: {code}",
+    "addCustomer": "Añadir como código del cliente",
+    "cameraError": "No se pudo iniciar la cámara. Permite el acceso a la cámara o escribe el código abajo.",
+    "manual": "Escribir código",
+    "manualPlaceholder": "Código de la etiqueta",
+    "enter": "OK",
+    "finish": "Listo",
+    "torch": "Linterna",
+    "close": "Cerrar",
+    "confirmUnscanned": "{n} bulto(s) sin escanear. ¿Continuar igualmente?",
+    "errors": {
+      "closed": "Este servicio está cerrado.",
+      "forbidden": "Este servicio no te está asignado.",
+      "wrong_stage": "Los códigos del cliente solo se pueden añadir en la recogida.",
+      "invalid": "Código no válido.",
+      "too_many": "Demasiados bultos en este servicio.",
+      "error": "No se pudo guardar el escaneo. Revisa la conexión."
+    }
   }
 }

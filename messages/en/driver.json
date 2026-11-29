@@ -213,5 +213,35 @@
     "deleteButton": "Delete my account",
     "deleteMismatch": "Type DELETE in capitals to confirm.",
     "deleteFailed": "Your account could not be deleted right now. Please try again."
+  },
+  "pieces": {
+    "title": "Pieces",
+    "collectedOf": "{n} of {total} collected",
+    "deliveredOf": "{n} of {total} delivered",
+    "total": "{total} pieces",
+    "scanPickup": "Scan at pickup",
+    "scanDelivery": "Scan at delivery",
+    "noLabels": "No labels on this job. You can scan the customer's own barcodes at pickup.",
+    "progress": "{n} of {total} scanned",
+    "ok": "✓ {code}",
+    "already": "Already scanned: {code}",
+    "unknown": "Not on this job: {code}",
+    "addCustomer": "Add as customer barcode",
+    "cameraError": "The camera could not start. Allow camera access, or type the code below.",
+    "manual": "Type a code",
+    "manualPlaceholder": "Code on the label",
+    "enter": "OK",
+    "finish": "Done",
+    "torch": "Torch",
+    "close": "Close",
+    "confirmUnscanned": "{n} piece(s) not scanned yet. Continue anyway?",
+    "errors": {
+      "closed": "This job is closed.",
+      "forbidden": "This job is not assigned to you.",
+      "wrong_stage": "Customer barcodes can only be added at pickup.",
+      "invalid": "Invalid code.",
+      "too_many": "Too many pieces on this job.",
+      "error": "Could not save the scan. Check your connection."
+    }
   }
 }

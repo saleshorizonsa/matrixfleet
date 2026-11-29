@@ -21,8 +21,20 @@ const STEP_ICON = {
 
 const ORDER = ["start", "arrived_pickup", "collected", "arrived_delivery", "deliver"] as const;
 
-export function JobFlow({ jobId, orgId, next }: { jobId: string; orgId: string; next: DriverStep | "deliver" }) {
+export function JobFlow({
+  jobId,
+  orgId,
+  next,
+  unscanned = 0,
+}: {
+  jobId: string;
+  orgId: string;
+  next: DriverStep | "deliver";
+  /** labelled pieces not scanned yet for this step (collected / deliver) */
+  unscanned?: number;
+}) {
   const t = useTranslations("driver.flow");
+  const tp = useTranslations("driver.pieces");
   const router = useRouter();
   const [pending, start] = React.useTransition();
   const [podOpen, setPodOpen] = React.useState(false);
@@ -32,6 +44,7 @@ export function JobFlow({ jobId, orgId, next }: { jobId: string; orgId: string; 
   const idx = ORDER.indexOf(next);
 
   const run = () => {
+    if (unscanned > 0 && !window.confirm(tp("confirmUnscanned", { n: unscanned }))) return;
     if (next === "deliver") return setPodOpen(true);
     start(async () => {
       const pos = await getCurrentPosition(4000);

@@ -14,6 +14,8 @@ export interface CmrPdfInput {
   vehicleRegistration?: string | null;
   signatureBytes?: Uint8Array | null;
   logoBytes?: Uint8Array | null;
+  /** labelled pieces and their scan counts */
+  pieces?: { total: number; collected: number; delivered: number } | null;
 }
 
 const M = 28;
@@ -117,10 +119,11 @@ export async function buildCmrPdf(input: CmrPdfInput) {
     job.goods_description,
     job.adr ? `${CMR_LABELS[loc].adr}${job.adr_un_number ? ` — UN ${job.adr_un_number}` : ""}` : null,
     job.temperature_controlled ? CMR_LABELS[loc].tempControlled : null,
+    input.pieces?.total ? `Scanned: ${input.pieces.collected}/${input.pieces.total} collected, ${input.pieces.delivered}/${input.pieces.total} delivered` : null,
   );
   const goodsValues: Record<string, string | null> = {
     b6: job.reference,
-    b7: job.pallets != null ? String(job.pallets) : null,
+    b7: input.pieces?.total ? String(input.pieces.total) : job.pallets != null ? String(job.pallets) : null,
     b8: job.pallets != null ? CMR_LABELS[loc].pallets : null,
     b9: nature,
     b10: null,

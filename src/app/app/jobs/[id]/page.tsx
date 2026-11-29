@@ -12,7 +12,8 @@ import { RouteMap } from "@/components/maps";
 import { country } from "@/lib/countries";
 import { APP_URL } from "@/lib/utils";
 import { dateTime, date as fmtDate, distance, intlLocale, money } from "@/lib/format";
-import type { Customer, Driver, Job, JobEvent, Vehicle } from "@/lib/types";
+import type { Customer, Driver, Job, JobEvent, JobPiece, Vehicle } from "@/lib/types";
+import { PiecesCard } from "@/components/jobs/pieces-card";
 import { DocumentToolbar } from "@/components/documents/document-toolbar";
 import { AssignForm, CopyLink, DangerActions, DuplicateButton, NoteForm, StatusControls } from "./job-actions";
 
@@ -42,11 +43,19 @@ export default async function JobDetailPage({ params }: { params: Promise<{ id: 
     .maybeSingle<Detail>();
   if (!job) notFound();
 
-  const [{ data: events }, { data: drivers }, { data: vehicles }] = await Promise.all([
+  const [{ data: events }, { data: drivers }, { data: vehicles }, { data: pieceRows }] = await Promise.all([
     ctx.supabase.from("hl_job_events").select("*").eq("job_id", job.id).order("created_at", { ascending: false }).limit(100),
     ctx.supabase.from("hl_drivers").select("id, full_name").eq("org_id", ctx.org.id).neq("status", "inactive").order("full_name"),
     ctx.supabase.from("hl_vehicles").select("id, registration, default_driver_id").eq("org_id", ctx.org.id).order("registration"),
+    ctx.supabase.from("hl_job_pieces").select("*").eq("job_id", job.id).order("seq").returns<JobPiece[]>(),
   ]);
+  const pieces = pieceRows ?? [];
+  // scan times formatted on the server (same text on server and client render)
+  const pieceTimes: Record<string, string> = {};
+  for (const pc of pieces) {
+    if (pc.collected_at) pieceTimes[`c-${pc.id}`] = `${t("pieces.collectedAt")} ${dateTime(pc.collected_at, locale)}`;
+    if (pc.delivered_at) pieceTimes[`d-${pc.id}`] = `${t("pieces.deliveredAt")} ${dateTime(pc.delivered_at, locale)}`;
+  }
 
   // Proof of delivery — private bucket, short-lived signed URLs
   const podPaths = [job.pod_signature_path, ...(job.pod_photo_paths ?? [])].filter(Boolean) as string[];
@@ -288,6 +297,16 @@ export default async function JobDetailPage({ params }: { params: Promise<{ id: 
 
         {/* Right column */}
         <div className="space-y-6">
+          {job.status !== "quote" && (
+            <PiecesCard
+              jobId={job.id}
+              pieces={pieces}
+              suggested={job.pallets ?? 1}
+              canEdit={canEdit}
+              closed={["delivered", "invoiced", "cancelled"].includes(job.status)}
+              fmt={pieceTimes}
+            />
+          )}
           {canEdit && (
             <Card>
               <CardHeader title={t("workflow")} />

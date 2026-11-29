@@ -143,5 +143,37 @@
   },
   "cmrEmailSubject": "CMR consignment note {reference} from {company}",
   "cmrEmailBody": "Hello,\n\nPlease find attached the CMR consignment note for job {reference}.\n\nKind regards,\n{company}",
-  "cmrWhatsapp": "Hello, here is the CMR consignment note for job {reference} from {company}:"
+  "cmrWhatsapp": "Hello, here is the CMR consignment note for job {reference} from {company}:",
+  "pieces": {
+    "title": "Pieces & labels",
+    "hint": "Print a barcode label for each pallet or parcel. Drivers scan them at pickup and delivery.",
+    "count": "Number of pieces",
+    "create": "Create labels",
+    "update": "Update",
+    "saved": "Pieces updated.",
+    "printA4": "Labels (A4 sheet)",
+    "print4x6": "Labels (4×6 thermal)",
+    "skip": "A4: skip used labels on the sheet",
+    "reprint": "Reprint this label",
+    "collected": "Collected",
+    "delivered": "Delivered",
+    "problems": "Problems",
+    "customerBarcode": "Customer barcode",
+    "collectedAt": "Collected",
+    "deliveredAt": "Delivered",
+    "status": {
+      "pending": "Not scanned",
+      "collected": "Collected",
+      "delivered": "Delivered",
+      "missing": "Missing",
+      "damaged": "Damaged"
+    },
+    "errors": {
+      "count": "Enter 1–500 pieces.",
+      "notFound": "Job not found.",
+      "closed": "This job is closed.",
+      "scanned": "Scanned pieces cannot be removed. Mark them missing instead.",
+      "generic": "Something went wrong. Please try again."
+    }
+  }
 }

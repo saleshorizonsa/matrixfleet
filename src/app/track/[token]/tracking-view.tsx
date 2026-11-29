@@ -15,6 +15,8 @@ import type { JobStatus } from "@/lib/types";
 const TZ = "Europe/London";
 
 export interface TrackingData {
+  /** piece / pallet scan counts (only when the job has labelled pieces) */
+  pieces?: { total: number; collected: number; delivered: number } | null;
   reference: string;
   status: JobStatus;
   company: string;
@@ -107,6 +109,15 @@ export function TrackingView({ data }: { data: TrackingData }) {
             <p className="mt-2 flex items-center gap-2 text-white/70">
               <Clock className="h-4 w-4 text-lime-signal" />
               {done ? t("deliveredOn", { date: fmtTime(data.delivered_at) ?? "" }) : eta ? t("expected", { eta }) : t("awaitingSchedule")}
+            </p>
+          )}
+          {!cancelled && data.pieces && data.pieces.total > 0 && (
+            <p className="mt-1 text-sm text-white/70">
+              {data.pieces.delivered > 0
+                ? t("piecesDelivered", { n: data.pieces.delivered, total: data.pieces.total })
+                : data.pieces.collected > 0
+                  ? t("piecesCollected", { n: data.pieces.collected, total: data.pieces.total })
+                  : t("piecesTotal", { total: data.pieces.total })}
             </p>
           )}
         </div>

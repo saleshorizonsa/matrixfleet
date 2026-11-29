@@ -143,5 +143,37 @@
   },
   "cmrEmailSubject": "Carta de porte CMR {reference} de {company}",
   "cmrEmailBody": "Hola:\n\nAdjuntamos la carta de porte CMR del servicio {reference}.\n\nUn saludo,\n{company}",
-  "cmrWhatsapp": "Hola, aquí tienes la carta de porte CMR del servicio {reference} de {company}:"
+  "cmrWhatsapp": "Hola, aquí tienes la carta de porte CMR del servicio {reference} de {company}:",
+  "pieces": {
+    "title": "Bultos y etiquetas",
+    "hint": "Imprime una etiqueta con código de barras por palé o paquete. Los conductores la escanean en la recogida y la entrega.",
+    "count": "Número de bultos",
+    "create": "Crear etiquetas",
+    "update": "Actualizar",
+    "saved": "Bultos actualizados.",
+    "printA4": "Etiquetas (hoja A4)",
+    "print4x6": "Etiquetas (térmica 4×6)",
+    "skip": "A4: saltar etiquetas ya usadas de la hoja",
+    "reprint": "Reimprimir esta etiqueta",
+    "collected": "Recogidos",
+    "delivered": "Entregados",
+    "problems": "Incidencias",
+    "customerBarcode": "Código del cliente",
+    "collectedAt": "Recogido",
+    "deliveredAt": "Entregado",
+    "status": {
+      "pending": "Sin escanear",
+      "collected": "Recogido",
+      "delivered": "Entregado",
+      "missing": "Falta",
+      "damaged": "Dañado"
+    },
+    "errors": {
+      "count": "Indica de 1 a 500 bultos.",
+      "notFound": "Servicio no encontrado.",
+      "closed": "Este servicio está cerrado.",
+      "scanned": "Los bultos escaneados no se pueden quitar. Márcalos como faltantes.",
+      "generic": "Algo salió mal. Inténtalo de nuevo."
+    }
+  }
 }

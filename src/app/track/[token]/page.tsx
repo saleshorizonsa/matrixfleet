@@ -11,8 +11,11 @@ export default async function PublicTrackingPage({ params }: { params: Promise<{
   const { token } = await params;
   const t = await getTranslations("tracking.public");
   const supabase = await createClient();
-  const { data } = await supabase.rpc("hl_get_tracking", { p_token: token.slice(0, 64) });
-  const tracking = data as TrackingData | null;
+  const [{ data }, { data: pieces }] = await Promise.all([
+    supabase.rpc("hl_get_tracking", { p_token: token.slice(0, 64) }),
+    supabase.rpc("hl_get_tracking_pieces", { p_token: token.slice(0, 64) }),
+  ]);
+  const tracking = data ? ({ ...(data as TrackingData), pieces: (pieces as TrackingData["pieces"]) ?? null } as TrackingData) : null;
 
   if (!tracking) {
     return (

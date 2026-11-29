@@ -33,6 +33,9 @@
     "deliveryTo": "Entrega en",
     "questions": "¿Preguntas sobre esta entrega?",
     "contactCarrier": "Ponte en contacto con el transportista.",
-    "poweredBy": "Seguimiento por"
+    "poweredBy": "Seguimiento por",
+    "piecesTotal": "{total} bultos en este envío",
+    "piecesCollected": "{n} de {total} bultos recogidos",
+    "piecesDelivered": "{n} de {total} bultos entregados"
   }
 }

@@ -213,5 +213,35 @@
     "deleteButton": "Supprimer mon compte",
     "deleteMismatch": "Tapez DELETE en majuscules pour confirmer.",
     "deleteFailed": "Votre compte n'a pas pu être supprimé pour le moment. Réessayez."
+  },
+  "pieces": {
+    "title": "Colis",
+    "collectedOf": "{n} sur {total} enlevés",
+    "deliveredOf": "{n} sur {total} livrés",
+    "total": "{total} colis",
+    "scanPickup": "Scanner à l'enlèvement",
+    "scanDelivery": "Scanner à la livraison",
+    "noLabels": "Aucune étiquette pour cette mission. Vous pouvez scanner les codes-barres du client à l'enlèvement.",
+    "progress": "{n} sur {total} scannés",
+    "ok": "✓ {code}",
+    "already": "Déjà scanné : {code}",
+    "unknown": "Pas dans cette mission : {code}",
+    "addCustomer": "Ajouter comme code client",
+    "cameraError": "La caméra n'a pas démarré. Autorisez l'accès à la caméra ou saisissez le code ci-dessous.",
+    "manual": "Saisir un code",
+    "manualPlaceholder": "Code sur l'étiquette",
+    "enter": "OK",
+    "finish": "Terminé",
+    "torch": "Lampe",
+    "close": "Fermer",
+    "confirmUnscanned": "{n} colis pas encore scanné(s). Continuer quand même ?",
+    "errors": {
+      "closed": "Cette mission est clôturée.",
+      "forbidden": "Cette mission ne vous est pas attribuée.",
+      "wrong_stage": "Les codes client ne peuvent être ajoutés qu'à l'enlèvement.",
+      "invalid": "Code invalide.",
+      "too_many": "Trop de colis dans cette mission.",
+      "error": "Le scan n'a pas pu être enregistré. Vérifiez la connexion."
+    }
   }
 }

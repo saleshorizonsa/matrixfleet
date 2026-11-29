@@ -213,5 +213,35 @@
     "deleteButton": "Mein Konto löschen",
     "deleteMismatch": "Bitte DELETE in Großbuchstaben eingeben.",
     "deleteFailed": "Ihr Konto konnte gerade nicht gelöscht werden. Bitte versuchen Sie es erneut."
+  },
+  "pieces": {
+    "title": "Packstücke",
+    "collectedOf": "{n} von {total} abgeholt",
+    "deliveredOf": "{n} von {total} zugestellt",
+    "total": "{total} Packstücke",
+    "scanPickup": "Bei Abholung scannen",
+    "scanDelivery": "Bei Zustellung scannen",
+    "noLabels": "Keine Etiketten für diesen Auftrag. Sie können die Barcodes des Kunden bei der Abholung scannen.",
+    "progress": "{n} von {total} gescannt",
+    "ok": "✓ {code}",
+    "already": "Bereits gescannt: {code}",
+    "unknown": "Nicht in diesem Auftrag: {code}",
+    "addCustomer": "Als Kunden-Barcode hinzufügen",
+    "cameraError": "Die Kamera konnte nicht starten. Kamerazugriff erlauben oder den Code unten eingeben.",
+    "manual": "Code eingeben",
+    "manualPlaceholder": "Code auf dem Etikett",
+    "enter": "OK",
+    "finish": "Fertig",
+    "torch": "Licht",
+    "close": "Schließen",
+    "confirmUnscanned": "{n} Packstück(e) noch nicht gescannt. Trotzdem fortfahren?",
+    "errors": {
+      "closed": "Dieser Auftrag ist abgeschlossen.",
+      "forbidden": "Dieser Auftrag ist Ihnen nicht zugewiesen.",
+      "wrong_stage": "Kunden-Barcodes können nur bei der Abholung hinzugefügt werden.",
+      "invalid": "Ungültiger Code.",
+      "too_many": "Zu viele Packstücke in diesem Auftrag.",
+      "error": "Scan konnte nicht gespeichert werden. Verbindung prüfen."
+    }
   }
 }

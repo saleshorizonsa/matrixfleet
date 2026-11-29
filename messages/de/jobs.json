@@ -143,5 +143,37 @@
   },
   "cmrEmailSubject": "CMR-Frachtbrief {reference} von {company}",
   "cmrEmailBody": "Guten Tag,\n\nanbei erhalten Sie den CMR-Frachtbrief für den Auftrag {reference}.\n\nMit freundlichen Grüßen\n{company}",
-  "cmrWhatsapp": "Guten Tag, hier ist der CMR-Frachtbrief für den Auftrag {reference} von {company}:"
+  "cmrWhatsapp": "Guten Tag, hier ist der CMR-Frachtbrief für den Auftrag {reference} von {company}:",
+  "pieces": {
+    "title": "Packstücke & Etiketten",
+    "hint": "Drucken Sie für jede Palette oder jedes Paket ein Barcode-Etikett. Fahrer scannen sie bei Abholung und Zustellung.",
+    "count": "Anzahl Packstücke",
+    "create": "Etiketten erstellen",
+    "update": "Aktualisieren",
+    "saved": "Packstücke aktualisiert.",
+    "printA4": "Etiketten (A4-Bogen)",
+    "print4x6": "Etiketten (4×6 Thermo)",
+    "skip": "A4: benutzte Etiketten auf dem Bogen überspringen",
+    "reprint": "Etikett neu drucken",
+    "collected": "Abgeholt",
+    "delivered": "Zugestellt",
+    "problems": "Probleme",
+    "customerBarcode": "Kunden-Barcode",
+    "collectedAt": "Abgeholt",
+    "deliveredAt": "Zugestellt",
+    "status": {
+      "pending": "Nicht gescannt",
+      "collected": "Abgeholt",
+      "delivered": "Zugestellt",
+      "missing": "Fehlt",
+      "damaged": "Beschädigt"
+    },
+    "errors": {
+      "count": "1–500 Packstücke eingeben.",
+      "notFound": "Auftrag nicht gefunden.",
+      "closed": "Dieser Auftrag ist abgeschlossen.",
+      "scanned": "Gescannte Packstücke können nicht entfernt werden. Markieren Sie sie als fehlend.",
+      "generic": "Etwas ist schiefgelaufen. Bitte erneut versuchen."
+    }
+  }
 }

@@ -143,5 +143,37 @@
   },
   "cmrEmailSubject": "List przewozowy CMR {reference} od {company}",
   "cmrEmailBody": "Dzień dobry,\n\nw załączeniu przesyłamy list przewozowy CMR dla zlecenia {reference}.\n\nZ poważaniem\n{company}",
-  "cmrWhatsapp": "Dzień dobry, przesyłamy list przewozowy CMR dla zlecenia {reference} od {company}:"
+  "cmrWhatsapp": "Dzień dobry, przesyłamy list przewozowy CMR dla zlecenia {reference} od {company}:",
+  "pieces": {
+    "title": "Sztuki i etykiety",
+    "hint": "Wydrukuj etykietę z kodem kreskowym dla każdej palety lub paczki. Kierowcy skanują je przy odbiorze i dostawie.",
+    "count": "Liczba sztuk",
+    "create": "Utwórz etykiety",
+    "update": "Aktualizuj",
+    "saved": "Zaktualizowano sztuki.",
+    "printA4": "Etykiety (arkusz A4)",
+    "print4x6": "Etykiety (termiczne 4×6)",
+    "skip": "A4: pomiń zużyte etykiety na arkuszu",
+    "reprint": "Wydrukuj ponownie",
+    "collected": "Odebrane",
+    "delivered": "Dostarczone",
+    "problems": "Problemy",
+    "customerBarcode": "Kod klienta",
+    "collectedAt": "Odebrano",
+    "deliveredAt": "Dostarczono",
+    "status": {
+      "pending": "Nie zeskanowano",
+      "collected": "Odebrana",
+      "delivered": "Dostarczona",
+      "missing": "Brak",
+      "damaged": "Uszkodzona"
+    },
+    "errors": {
+      "count": "Podaj od 1 do 500 sztuk.",
+      "notFound": "Nie znaleziono zlecenia.",
+      "closed": "To zlecenie jest zamknięte.",
+      "scanned": "Zeskanowanych sztuk nie można usunąć. Oznacz je jako brakujące.",
+      "generic": "Coś poszło nie tak. Spróbuj ponownie."
+    }
+  }
 }

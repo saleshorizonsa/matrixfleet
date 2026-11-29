@@ -10,6 +10,7 @@ import { Badge } from "@/components/ui";
 import { JobFlow } from "@/components/driver/job-flow";
 import { NavigateButtons } from "@/components/driver/navigate";
 import { WakeLock } from "@/components/driver/gps";
+import { PiecesPanel, type DriverPiece } from "@/components/driver/pieces-panel";
 import type { DriverStep } from "../../actions";
 
 export default async function DriverJobPage({ params }: { params: Promise<{ id: string }> }) {
@@ -21,13 +22,15 @@ export default async function DriverJobPage({ params }: { params: Promise<{ id: 
   const { data: job } = await supabase.from("hl_jobs").select("*").eq("id", id).eq("driver_id", driver.id).maybeSingle<Job>();
   if (!job) notFound();
 
-  const [{ data: eventsData }, { data: customer }] = await Promise.all([
+  const [{ data: eventsData }, { data: customer }, { data: pieceRows }] = await Promise.all([
     supabase.from("hl_job_events").select("*").eq("job_id", job.id).order("created_at", { ascending: true }),
     // drivers get the customer's name only (no access to customer contact/VAT records)
     job.customer_id
       ? supabase.rpc("hl_my_job_customer_name", { p_job: job.id }).then((r) => ({ data: r.data ? { name: r.data as string } : null }))
       : Promise.resolve({ data: null }),
+    supabase.from("hl_job_pieces").select("seq,code,status,external").eq("job_id", job.id).order("seq").returns<DriverPiece[]>(),
   ]);
+  const pieces = pieceRows ?? [];
   const events = (eventsData ?? []) as JobEvent[];
   const kinds = new Set(events.map((e) => e.kind));
 
@@ -179,6 +182,12 @@ export default async function DriverJobPage({ params }: { params: Promise<{ id: 
         </section>
       )}
 
+      <PiecesPanel
+        jobId={job.id}
+        stage={next === "done" ? null : next === "arrived_delivery" || next === "deliver" ? "delivered" : "collected"}
+        initial={pieces}
+      />
+
       {next === "done" ? (
         <section className="rounded-2xl bg-emerald-50 p-4 ring-1 ring-emerald-200">
           <div className="flex items-center gap-2 font-semibold text-emerald-800">
@@ -189,7 +198,18 @@ export default async function DriverJobPage({ params }: { params: Promise<{ id: 
           </p>
         </section>
       ) : (
-        <JobFlow jobId={job.id} orgId={org.id} next={next} />
+        <JobFlow
+          jobId={job.id}
+          orgId={org.id}
+          next={next}
+          unscanned={
+            next === "collected"
+              ? pieces.filter((pc) => pc.status === "pending").length
+              : next === "deliver"
+                ? pieces.filter((pc) => pc.status !== "delivered" && pc.status !== "missing").length
+                : 0
+          }
+        />
       )}
     </div>
   );

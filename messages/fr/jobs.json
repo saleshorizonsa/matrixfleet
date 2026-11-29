@@ -143,5 +143,37 @@
   },
   "cmrEmailSubject": "Lettre de voiture CMR {reference} de {company}",
   "cmrEmailBody": "Bonjour,\n\nVeuillez trouver ci-joint la lettre de voiture CMR de la mission {reference}.\n\nCordialement,\n{company}",
-  "cmrWhatsapp": "Bonjour, voici la lettre de voiture CMR de la mission {reference} de {company} :"
+  "cmrWhatsapp": "Bonjour, voici la lettre de voiture CMR de la mission {reference} de {company} :",
+  "pieces": {
+    "title": "Colis & étiquettes",
+    "hint": "Imprimez une étiquette code-barres par palette ou colis. Les chauffeurs les scannent à l'enlèvement et à la livraison.",
+    "count": "Nombre de colis",
+    "create": "Créer les étiquettes",
+    "update": "Mettre à jour",
+    "saved": "Colis mis à jour.",
+    "printA4": "Étiquettes (planche A4)",
+    "print4x6": "Étiquettes (thermique 4×6)",
+    "skip": "A4 : ignorer les étiquettes déjà utilisées",
+    "reprint": "Réimprimer cette étiquette",
+    "collected": "Enlevés",
+    "delivered": "Livrés",
+    "problems": "Problèmes",
+    "customerBarcode": "Code-barres client",
+    "collectedAt": "Enlevé",
+    "deliveredAt": "Livré",
+    "status": {
+      "pending": "Non scanné",
+      "collected": "Enlevé",
+      "delivered": "Livré",
+      "missing": "Manquant",
+      "damaged": "Endommagé"
+    },
+    "errors": {
+      "count": "Saisissez 1 à 500 colis.",
+      "notFound": "Mission introuvable.",
+      "closed": "Cette mission est clôturée.",
+      "scanned": "Les colis scannés ne peuvent pas être supprimés. Marquez-les manquants.",
+      "generic": "Une erreur est survenue. Veuillez réessayer."
+    }
+  }
 }

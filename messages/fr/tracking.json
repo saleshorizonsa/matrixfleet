@@ -33,6 +33,9 @@
     "deliveryTo": "Livraison à",
     "questions": "Une question sur cette livraison ?",
     "contactCarrier": "Veuillez contacter le transporteur.",
-    "poweredBy": "Suivi par"
+    "poweredBy": "Suivi par",
+    "piecesTotal": "{total} colis dans cet envoi",
+    "piecesCollected": "{n} colis sur {total} enlevés",
+    "piecesDelivered": "{n} colis sur {total} livrés"
   }
 }

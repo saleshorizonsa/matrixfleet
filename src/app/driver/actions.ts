@@ -241,3 +241,32 @@ export async function deleteDriverAccount(_: { error?: string } | undefined, fd:
   await ctx.supabase.auth.signOut();
   redirect("/?deleted=1");
 }
+
+export type ScanOutcome =
+  | { result: "ok" | "already"; piece: { seq: number; code: string; status: string } }
+  | { result: "unknown"; code: string }
+  | { result: "closed" | "forbidden" | "wrong_stage" | "invalid" | "too_many" | "error" };
+
+/** Scan a piece label at pickup ("collected") or delivery ("delivered"). */
+export async function scanPiece(jobId: string, code: string, stage: "collected" | "delivered"): Promise<ScanOutcome> {
+  const ctx = await requireDriver();
+  const clean = String(code ?? "").trim().slice(0, 80);
+  if (!clean || !/^[0-9a-f-]{36}$/i.test(jobId)) return { result: "invalid" };
+  const { data, error } = await ctx.supabase.rpc("hl_driver_scan_piece", { p_job: jobId, p_code: clean, p_stage: stage });
+  if (error) return { result: "error" };
+  revalidatePath(`/driver/jobs/${jobId}`);
+  return data as ScanOutcome;
+}
+
+/** Add the customer's own barcode as a new piece (at pickup). */
+export async function addCustomerPiece(jobId: string, code: string): Promise<ScanOutcome> {
+  const ctx = await requireDriver();
+  const clean = String(code ?? "").trim().slice(0, 80);
+  if (!clean || !/^[0-9a-f-]{36}$/i.test(jobId)) return { result: "invalid" };
+  const { data, error } = await ctx.supabase.rpc("hl_driver_add_piece", { p_job: jobId, p_code: clean });
+  if (error) return { result: "error" };
+  const r = data as ScanOutcome;
+  if (r.result === "ok") await audit(ctx, "job.piece_added", "job", jobId, { code: clean });
+  revalidatePath(`/driver/jobs/${jobId}`);
+  return r;
+}

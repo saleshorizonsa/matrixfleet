@@ -213,5 +213,35 @@
     "deleteButton": "Usuń moje konto",
     "deleteMismatch": "Wpisz DELETE wielkimi literami, aby potwierdzić.",
     "deleteFailed": "Nie udało się teraz usunąć konta. Spróbuj ponownie."
+  },
+  "pieces": {
+    "title": "Sztuki",
+    "collectedOf": "{n} z {total} odebranych",
+    "deliveredOf": "{n} z {total} dostarczonych",
+    "total": "{total} sztuk",
+    "scanPickup": "Skanuj przy odbiorze",
+    "scanDelivery": "Skanuj przy dostawie",
+    "noLabels": "To zlecenie nie ma etykiet. Przy odbiorze możesz zeskanować kody klienta.",
+    "progress": "Zeskanowano {n} z {total}",
+    "ok": "✓ {code}",
+    "already": "Już zeskanowano: {code}",
+    "unknown": "Nie należy do tego zlecenia: {code}",
+    "addCustomer": "Dodaj jako kod klienta",
+    "cameraError": "Nie udało się uruchomić aparatu. Zezwól na dostęp do aparatu lub wpisz kod poniżej.",
+    "manual": "Wpisz kod",
+    "manualPlaceholder": "Kod z etykiety",
+    "enter": "OK",
+    "finish": "Gotowe",
+    "torch": "Latarka",
+    "close": "Zamknij",
+    "confirmUnscanned": "{n} szt. jeszcze nie zeskanowano. Kontynuować mimo to?",
+    "errors": {
+      "closed": "To zlecenie jest zamknięte.",
+      "forbidden": "To zlecenie nie jest przypisane do Ciebie.",
+      "wrong_stage": "Kody klienta można dodać tylko przy odbiorze.",
+      "invalid": "Nieprawidłowy kod.",
+      "too_many": "Za dużo sztuk w tym zleceniu.",
+      "error": "Nie udało się zapisać skanu. Sprawdź połączenie."
+    }
   }
 }

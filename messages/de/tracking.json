@@ -33,6 +33,9 @@
     "deliveryTo": "Lieferung an",
     "questions": "Fragen zu dieser Lieferung?",
     "contactCarrier": "Bitte wenden Sie sich an den Spediteur.",
-    "poweredBy": "Sendungsverfolgung von"
+    "poweredBy": "Sendungsverfolgung von",
+    "piecesTotal": "{total} Packstücke in dieser Sendung",
+    "piecesCollected": "{n} von {total} Packstücken abgeholt",
+    "piecesDelivered": "{n} von {total} Packstücken zugestellt"
   }
 }
