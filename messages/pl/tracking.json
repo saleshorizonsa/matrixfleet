@@ -36,6 +36,7 @@
     "poweredBy": "Śledzenie przez",
     "piecesTotal": "{total} sztuk w tej przesyłce",
     "piecesCollected": "Odebrano {n} z {total} sztuk",
-    "piecesDelivered": "Dostarczono {n} z {total} sztuk"
+    "piecesDelivered": "Dostarczono {n} z {total} sztuk",
+    "container": "Kontener {no} · {size}′"
   }
 }

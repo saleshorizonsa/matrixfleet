@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 import {
-  LayoutDashboard, Package, KanbanSquare, MapPinned, Users, Truck, IdCard, ShieldCheck,
+  LayoutDashboard, Package, Container, KanbanSquare, MapPinned, Users, Truck, IdCard, ShieldCheck,
   Receipt, Settings, Menu, X, LogOut, Smartphone, Sparkles,
 } from "lucide-react";
 import { Logo, PoweredBy } from "./logo";
@@ -23,6 +23,7 @@ const SECTIONS: { key: string; items: NavItem[] }[] = [
     items: [
       { href: "/app", key: "dashboard", icon: LayoutDashboard },
       { href: "/app/jobs", key: "jobs", icon: Package },
+      { href: "/app/containers", key: "containers", icon: Container },
       { href: "/app/dispatch", key: "dispatch", icon: KanbanSquare, roles: ["owner", "admin", "dispatcher"] },
       { href: "/app/tracking", key: "tracking", icon: MapPinned },
     ],

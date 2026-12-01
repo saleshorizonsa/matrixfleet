@@ -12,7 +12,7 @@ import {
 import { SortableContext, arrayMove, sortableKeyboardCoordinates, useSortable, verticalListSortingStrategy } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import {
-  ArrowRight, CalendarDays, ChevronLeft, ChevronRight, Clock, Flame, GripVertical, Inbox, Loader2, Map as MapIcon, Radio, Route, Snowflake, Truck,
+  ArrowRight, CalendarDays, ChevronLeft, ChevronRight, Clock, Flame, GripVertical, Inbox, Loader2, Map as MapIcon, Radio, Route, Snowflake, Truck, Container as ContainerIcon,
 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { Avatar, Badge, Button, Card, Input } from "@/components/ui";
@@ -45,6 +45,7 @@ export interface BoardJob {
   price_net: number | null;
   currency: string;
   customer: { name: string } | null;
+  container?: { container_no: string | null; container_size: string } | null;
 }
 export interface BoardDriver {
   id: string;
@@ -398,6 +399,11 @@ function JobCard({ job, unit, day, overlay }: { job: BoardJob; unit: "km" | "mi"
         </div>
         <span className={cn("rounded-full px-2 py-0.5 text-[10px] font-medium ring-1 ring-inset", STATUS_COLORS[job.status])}>{ts(job.status)}</span>
       </div>
+      {job.container && (
+        <div className="mt-1.5 inline-flex items-center gap-1 rounded-md bg-brand-50 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-brand-700">
+          <ContainerIcon className="h-3 w-3" /> {job.container.container_no ?? "—"} · {job.container.container_size}′
+        </div>
+      )}
       <div className="mt-1.5 flex items-center gap-1 font-medium text-slate-900">
         <span className="truncate">{job.pickup_city || job.pickup_postcode || "—"}</span>
         <ArrowRight className="h-3.5 w-3.5 shrink-0 text-slate-400" />

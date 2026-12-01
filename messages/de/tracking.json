@@ -36,6 +36,7 @@
     "poweredBy": "Sendungsverfolgung von",
     "piecesTotal": "{total} Packstücke in dieser Sendung",
     "piecesCollected": "{n} von {total} Packstücken abgeholt",
-    "piecesDelivered": "{n} von {total} Packstücken zugestellt"
+    "piecesDelivered": "{n} von {total} Packstücken zugestellt",
+    "container": "Container {no} · {size}′"
   }
 }

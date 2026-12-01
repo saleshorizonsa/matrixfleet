@@ -21,6 +21,7 @@ export const metadata = { title: "Job" };
 
 type Detail = Job & {
   customer: Pick<Customer, "id" | "name" | "email" | "phone"> | null;
+  container: { id: string; reference: string; container_no: string | null; container_size: string } | null;
   driver: Pick<Driver, "id" | "full_name" | "colour" | "phone"> | null;
   vehicle: Pick<Vehicle, "id" | "registration" | "make" | "model"> | null;
 };
@@ -36,7 +37,7 @@ export default async function JobDetailPage({ params }: { params: Promise<{ id: 
   const { data: job } = await ctx.supabase
     .from("hl_jobs")
     .select(
-      "*, customer:hl_customers(id, name, email, phone), driver:hl_drivers(id, full_name, colour, phone), vehicle:hl_vehicles(id, registration, make, model)",
+      "*, customer:hl_customers(id, name, email, phone), driver:hl_drivers(id, full_name, colour, phone), vehicle:hl_vehicles(id, registration, make, model), container:hl_container_moves(id, reference, container_no, container_size)",
     )
     .eq("id", id)
     .eq("org_id", ctx.org.id)
@@ -81,6 +82,11 @@ export default async function JobDetailPage({ params }: { params: Promise<{ id: 
           <div className="flex flex-wrap items-center gap-3">
             <h1 className="font-mono text-2xl font-bold text-slate-900 sm:text-[28px]">{job.reference}</h1>
             <StatusBadge status={job.status} className="text-sm" />
+            {job.container && (
+              <Link href={`/app/containers/${job.container.id}`} className="inline-flex items-center gap-1 rounded-full bg-brand-50 px-2.5 py-0.5 font-mono text-xs font-semibold text-brand-700 ring-1 ring-inset ring-brand-200 hover:bg-brand-100">
+                {job.container.reference} · {job.container.container_no ?? "—"} · {job.container.container_size}′
+              </Link>
+            )}
             {job.adr && (
               <Badge tone="amber">
                 <Flame className="h-3 w-3" /> ADR {job.adr_un_number}

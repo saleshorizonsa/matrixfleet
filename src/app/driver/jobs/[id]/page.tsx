@@ -11,6 +11,8 @@ import { JobFlow } from "@/components/driver/job-flow";
 import { NavigateButtons } from "@/components/driver/navigate";
 import { WakeLock } from "@/components/driver/gps";
 import { PiecesPanel, type DriverPiece } from "@/components/driver/pieces-panel";
+import { ContainerCard } from "@/components/driver/container-card";
+import { legLoad, type ContainerMove, type LegKind } from "@/lib/containers";
 import type { DriverStep } from "../../actions";
 
 export default async function DriverJobPage({ params }: { params: Promise<{ id: string }> }) {
@@ -31,6 +33,10 @@ export default async function DriverJobPage({ params }: { params: Promise<{ id: 
     supabase.from("hl_job_pieces").select("seq,code,status,external").eq("job_id", job.id).order("seq").returns<DriverPiece[]>(),
   ]);
   const pieces = pieceRows ?? [];
+  const jobX = job as typeof job & { container_move_id: string | null; leg_kind: LegKind | null };
+  const { data: move } = jobX.container_move_id
+    ? await supabase.from("hl_container_moves").select("*").eq("id", jobX.container_move_id).maybeSingle<ContainerMove>()
+    : { data: null };
   const events = (eventsData ?? []) as JobEvent[];
   const kinds = new Set(events.map((e) => e.kind));
 
@@ -131,6 +137,26 @@ export default async function DriverJobPage({ params }: { params: Promise<{ id: 
           </div>
         </section>
       ))}
+
+      {move && (
+        <ContainerCard
+          jobId={job.id}
+          canEditSeal={!["delivered", "invoiced", "cancelled"].includes(job.status)}
+          c={{
+            container_no: move.container_no,
+            size: move.container_size,
+            type: move.container_type,
+            load: legLoad(jobX.leg_kind),
+            seal_no: move.seal_no,
+            release_no: jobX.leg_kind === "port_to_customer" || jobX.leg_kind === "depot_to_customer" || jobX.leg_kind === "one_way" ? move.release_no : null,
+            booking_ref: move.booking_ref,
+            bl_no: move.bl_no,
+            shipping_line: move.shipping_line,
+            vessel: [move.vessel, move.voyage].filter(Boolean).join(" / ") || null,
+            cutoff: jobX.leg_kind === "customer_to_port" && move.cutoff_at ? new Intl.DateTimeFormat(loc, { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }).format(new Date(move.cutoff_at)) : null,
+          }}
+        />
+      )}
 
       <section className="rounded-2xl bg-card p-4 shadow-sm ring-1 ring-slate-200">
         <div className="mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500">

@@ -243,5 +243,37 @@
       "too_many": "Demasiados bultos en este servicio.",
       "error": "No se pudo guardar el escaneo. Revisa la conexión."
     }
+  },
+  "container": {
+    "title": "Contenedor",
+    "noNumber": "Aún sin número de contenedor",
+    "load": {
+      "full": "Lleno",
+      "empty": "Vacío"
+    },
+    "type": {
+      "dry": "Dry",
+      "reefer": "Reefer",
+      "open_top": "Open top",
+      "flat_rack": "Flat rack",
+      "tank": "Tank",
+      "other": "Other"
+    },
+    "release": "Liberación / PIN",
+    "cutoff": "Cut-off del puerto: {at}",
+    "booking": "Reserva",
+    "bl": "B/L",
+    "line": "Naviera",
+    "vessel": "Buque",
+    "seal": "Número de precinto",
+    "sealPlaceholder": "Número de precinto",
+    "saveSeal": "Guardar",
+    "sealSaved": "Precinto guardado",
+    "errors": {
+      "invalid": "Precinto no válido.",
+      "forbidden": "Este servicio no te está asignado.",
+      "closed": "Este servicio está cerrado.",
+      "error": "No se pudo guardar."
+    }
   }
 }

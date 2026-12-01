@@ -1,0 +1,42 @@
+{
+  "title": "Conteneurs",
+  "new": "Nouveau transport conteneur",
+  "locations": "Ports & dépôts",
+  "unassigned": "non attribué",
+  "tabs": {
+    "active": "En cours",
+    "alerts": "À traiter",
+    "completed": "Terminés",
+    "all": "Tous"
+  },
+  "direction": {
+    "import": "Import",
+    "export": "Export",
+    "one_way": "Aller simple"
+  },
+  "state": {
+    "planned": "Planifié",
+    "at_port": "Au port",
+    "empty_at_depot": "Vide au dépôt",
+    "to_customer": "En route vers le client",
+    "at_customer": "Chez le client",
+    "returning_empty": "Retour à vide",
+    "to_port": "En route vers le port",
+    "returned": "Vide restitué",
+    "delivered_to_port": "Livré au port",
+    "in_transit": "En route",
+    "delivered": "Livré",
+    "cancelled": "Annulé"
+  },
+  "alert": {
+    "port_free_time": "Franchise au port jusqu'au {date} – enlever pour éviter les surestaries",
+    "port_free_time_over": "Franchise au port terminée le {date} – surestaries en cours",
+    "cutoff": "Cut-off port {date} – livrer le conteneur plein à temps",
+    "cutoff_missed": "Cut-off port dépassé ({date})",
+    "detention": "Chez le client depuis {hours} h – attente facturable"
+  },
+  "load": {
+    "full": "Plein",
+    "empty": "Vide"
+  }
+}

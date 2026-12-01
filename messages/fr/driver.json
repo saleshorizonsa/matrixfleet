@@ -243,5 +243,37 @@
       "too_many": "Trop de colis dans cette mission.",
       "error": "Le scan n'a pas pu être enregistré. Vérifiez la connexion."
     }
+  },
+  "container": {
+    "title": "Conteneur",
+    "noNumber": "Pas encore de numéro de conteneur",
+    "load": {
+      "full": "Plein",
+      "empty": "Vide"
+    },
+    "type": {
+      "dry": "Dry",
+      "reefer": "Reefer",
+      "open_top": "Open top",
+      "flat_rack": "Flat rack",
+      "tank": "Tank",
+      "other": "Other"
+    },
+    "release": "Bon de sortie / PIN",
+    "cutoff": "Cut-off port : {at}",
+    "booking": "Réservation",
+    "bl": "B/L",
+    "line": "Armateur",
+    "vessel": "Navire",
+    "seal": "Numéro de scellé",
+    "sealPlaceholder": "Numéro de scellé",
+    "saveSeal": "Enregistrer",
+    "sealSaved": "Scellé enregistré",
+    "errors": {
+      "invalid": "Numéro de scellé invalide.",
+      "forbidden": "Cette mission ne vous est pas attribuée.",
+      "closed": "Cette mission est clôturée.",
+      "error": "Enregistrement impossible."
+    }
   }
 }

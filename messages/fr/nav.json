@@ -26,5 +26,6 @@
     "dispatcher": "Exploitant",
     "driver": "Chauffeur",
     "accountant": "Comptable"
-  }
+  },
+  "containers": "Conteneurs"
 }

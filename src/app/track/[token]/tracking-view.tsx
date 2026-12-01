@@ -17,6 +17,8 @@ const TZ = "Europe/London";
 export interface TrackingData {
   /** piece / pallet scan counts (only when the job has labelled pieces) */
   pieces?: { total: number; collected: number; delivered: number } | null;
+  /** container shuttling: container number and size */
+  container?: { container_no: string | null; size: string; type: string; direction: string } | null;
   reference: string;
   status: JobStatus;
   company: string;
@@ -109,6 +111,11 @@ export function TrackingView({ data }: { data: TrackingData }) {
             <p className="mt-2 flex items-center gap-2 text-white/70">
               <Clock className="h-4 w-4 text-lime-signal" />
               {done ? t("deliveredOn", { date: fmtTime(data.delivered_at) ?? "" }) : eta ? t("expected", { eta }) : t("awaitingSchedule")}
+            </p>
+          )}
+          {data.container?.container_no && (
+            <p className="mt-1 font-mono text-sm text-white/80">
+              {t("container", { no: data.container.container_no.replace(/^([A-Z]{4})(\d{6})(\d)$/, "$1 $2 $3"), size: data.container.size })}
             </p>
           )}
           {!cancelled && data.pieces && data.pieces.total > 0 && (

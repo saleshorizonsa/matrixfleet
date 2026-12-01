@@ -36,6 +36,7 @@
     "poweredBy": "Suivi par",
     "piecesTotal": "{total} colis dans cet envoi",
     "piecesCollected": "{n} colis sur {total} enlevés",
-    "piecesDelivered": "{n} colis sur {total} livrés"
+    "piecesDelivered": "{n} colis sur {total} livrés",
+    "container": "Conteneur {no} · {size}′"
   }
 }

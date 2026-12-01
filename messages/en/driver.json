@@ -243,5 +243,37 @@
       "too_many": "Too many pieces on this job.",
       "error": "Could not save the scan. Check your connection."
     }
+  },
+  "container": {
+    "title": "Container",
+    "noNumber": "No container number yet",
+    "load": {
+      "full": "Full",
+      "empty": "Empty"
+    },
+    "type": {
+      "dry": "Dry",
+      "reefer": "Reefer",
+      "open_top": "Open top",
+      "flat_rack": "Flat rack",
+      "tank": "Tank",
+      "other": "Other"
+    },
+    "release": "Release / PIN",
+    "cutoff": "Port cut-off: {at}",
+    "booking": "Booking",
+    "bl": "B/L",
+    "line": "Shipping line",
+    "vessel": "Vessel",
+    "seal": "Seal number",
+    "sealPlaceholder": "Seal number",
+    "saveSeal": "Save",
+    "sealSaved": "Seal saved",
+    "errors": {
+      "invalid": "Invalid seal number.",
+      "forbidden": "This job is not assigned to you.",
+      "closed": "This job is closed.",
+      "error": "Could not save."
+    }
   }
 }

@@ -36,6 +36,7 @@
     "poweredBy": "Tracking by",
     "piecesTotal": "{total} pieces in this shipment",
     "piecesCollected": "{n} of {total} pieces collected",
-    "piecesDelivered": "{n} of {total} pieces delivered"
+    "piecesDelivered": "{n} of {total} pieces delivered",
+    "container": "Container {no} · {size}′"
   }
 }

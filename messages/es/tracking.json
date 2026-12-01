@@ -36,6 +36,7 @@
     "poweredBy": "Seguimiento por",
     "piecesTotal": "{total} bultos en este envío",
     "piecesCollected": "{n} de {total} bultos recogidos",
-    "piecesDelivered": "{n} de {total} bultos entregados"
+    "piecesDelivered": "{n} de {total} bultos entregados",
+    "container": "Contenedor {no} · {size}′"
   }
 }

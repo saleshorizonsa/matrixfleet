@@ -243,5 +243,37 @@
       "too_many": "Za dużo sztuk w tym zleceniu.",
       "error": "Nie udało się zapisać skanu. Sprawdź połączenie."
     }
+  },
+  "container": {
+    "title": "Kontener",
+    "noNumber": "Brak numeru kontenera",
+    "load": {
+      "full": "Pełny",
+      "empty": "Pusty"
+    },
+    "type": {
+      "dry": "Dry",
+      "reefer": "Reefer",
+      "open_top": "Open top",
+      "flat_rack": "Flat rack",
+      "tank": "Tank",
+      "other": "Other"
+    },
+    "release": "Zwolnienie / PIN",
+    "cutoff": "Cut-off w porcie: {at}",
+    "booking": "Booking",
+    "bl": "B/L",
+    "line": "Armator",
+    "vessel": "Statek",
+    "seal": "Numer plomby",
+    "sealPlaceholder": "Numer plomby",
+    "saveSeal": "Zapisz",
+    "sealSaved": "Plomba zapisana",
+    "errors": {
+      "invalid": "Nieprawidłowy numer plomby.",
+      "forbidden": "To zlecenie nie jest przypisane do Ciebie.",
+      "closed": "To zlecenie jest zamknięte.",
+      "error": "Nie udało się zapisać."
+    }
   }
 }

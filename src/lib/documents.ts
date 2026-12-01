@@ -81,6 +81,10 @@ async function renderCmr(sb: Sb, org: Organization, jobId: string): Promise<Rend
     org.logo_url ? fetchBytes(org.logo_url) : Promise.resolve(null),
     sb.from("hl_job_pieces").select("status").eq("job_id", job.id).returns<{ status: string }[]>(),
   ]);
+  const moveId = (job as Job & { container_move_id?: string | null }).container_move_id;
+  const { data: cm } = moveId
+    ? await sb.from("hl_container_moves").select("container_no, container_size, seal_no").eq("id", moveId).maybeSingle<{ container_no: string | null; container_size: string; seal_no: string | null }>()
+    : { data: null };
   const customer = (customerRes.data as Customer | null) ?? null;
   const ps = (piecesRes.data as { status: string }[] | null) ?? [];
   const pieces = ps.length
@@ -99,6 +103,7 @@ async function renderCmr(sb: Sb, org: Organization, jobId: string): Promise<Rend
     signatureBytes: signature,
     logoBytes: logo,
     pieces,
+    container: cm ? { no: cm.container_no, size: cm.container_size, seal: cm.seal_no } : null,
   });
   return {
     bytes,

@@ -1,0 +1,42 @@
+{
+  "title": "Contenedores",
+  "new": "Nuevo movimiento de contenedor",
+  "locations": "Puertos y depósitos",
+  "unassigned": "sin asignar",
+  "tabs": {
+    "active": "Activos",
+    "alerts": "Requieren atención",
+    "completed": "Completados",
+    "all": "Todos"
+  },
+  "direction": {
+    "import": "Importación",
+    "export": "Exportación",
+    "one_way": "Solo ida"
+  },
+  "state": {
+    "planned": "Planificado",
+    "at_port": "En el puerto",
+    "empty_at_depot": "Vacío en depósito",
+    "to_customer": "Hacia el cliente",
+    "at_customer": "En el cliente",
+    "returning_empty": "Volviendo vacío",
+    "to_port": "Hacia el puerto",
+    "returned": "Vacío devuelto",
+    "delivered_to_port": "Entregado en puerto",
+    "in_transit": "En ruta",
+    "delivered": "Entregado",
+    "cancelled": "Cancelado"
+  },
+  "alert": {
+    "port_free_time": "Los días libres en puerto terminan el {date}: retirar para evitar demoras",
+    "port_free_time_over": "Los días libres terminaron el {date}: corren demoras (demurrage)",
+    "cutoff": "Cut-off del puerto {date}: entregar el lleno a tiempo",
+    "cutoff_missed": "Cut-off del puerto superado ({date})",
+    "detention": "En el cliente desde hace {hours} h: la espera es facturable"
+  },
+  "load": {
+    "full": "Lleno",
+    "empty": "Vacío"
+  }
+}

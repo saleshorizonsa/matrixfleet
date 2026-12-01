@@ -1,0 +1,42 @@
+{
+  "title": "Container",
+  "new": "Neuer Containertransport",
+  "locations": "Häfen & Depots",
+  "unassigned": "nicht zugewiesen",
+  "tabs": {
+    "active": "Aktiv",
+    "alerts": "Handlungsbedarf",
+    "completed": "Abgeschlossen",
+    "all": "Alle"
+  },
+  "direction": {
+    "import": "Import",
+    "export": "Export",
+    "one_way": "Einzelfahrt"
+  },
+  "state": {
+    "planned": "Geplant",
+    "at_port": "Im Hafen",
+    "empty_at_depot": "Leer im Depot",
+    "to_customer": "Unterwegs zum Kunden",
+    "at_customer": "Beim Kunden",
+    "returning_empty": "Leer zurück",
+    "to_port": "Unterwegs zum Hafen",
+    "returned": "Leer zurückgegeben",
+    "delivered_to_port": "Im Hafen abgeliefert",
+    "in_transit": "Unterwegs",
+    "delivered": "Zugestellt",
+    "cancelled": "Storniert"
+  },
+  "alert": {
+    "port_free_time": "Freizeit im Hafen endet {date} – abholen, um Demurrage zu vermeiden",
+    "port_free_time_over": "Freizeit im Hafen endete {date} – Demurrage läuft",
+    "cutoff": "Hafen-Cut-off {date} – vollen Container rechtzeitig anliefern",
+    "cutoff_missed": "Hafen-Cut-off überschritten ({date})",
+    "detention": "Seit {hours} h beim Kunden – Standzeit wird berechnet"
+  },
+  "load": {
+    "full": "Voll",
+    "empty": "Leer"
+  }
+}

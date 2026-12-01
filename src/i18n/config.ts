@@ -17,6 +17,7 @@ export const LOCALE_LABELS: Record<Locale, string> = {
  */
 export const NAMESPACES = [
   "common",
+  "containers",
   "nav",
   "auth",
   "landing",

@@ -270,3 +270,13 @@ export async function addCustomerPiece(jobId: string, code: string): Promise<Sca
   revalidatePath(`/driver/jobs/${jobId}`);
   return r;
 }
+
+/** Record the container seal number (only for legs of a container move assigned to this driver). */
+export async function setContainerSeal(jobId: string, seal: string): Promise<{ result: string }> {
+  const ctx = await requireDriver();
+  if (!/^[0-9a-f-]{36}$/i.test(jobId)) return { result: "invalid" };
+  const { data, error } = await ctx.supabase.rpc("hl_driver_set_seal", { p_job: jobId, p_seal: String(seal ?? "").slice(0, 40) });
+  if (error) return { result: "error" };
+  revalidatePath(`/driver/jobs/${jobId}`);
+  return { result: String(data) };
+}

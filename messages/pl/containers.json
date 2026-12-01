@@ -1,0 +1,42 @@
+{
+  "title": "Kontenery",
+  "new": "Nowy przewóz kontenera",
+  "locations": "Porty i depoty",
+  "unassigned": "nieprzypisane",
+  "tabs": {
+    "active": "Aktywne",
+    "alerts": "Wymagają uwagi",
+    "completed": "Zakończone",
+    "all": "Wszystkie"
+  },
+  "direction": {
+    "import": "Import",
+    "export": "Eksport",
+    "one_way": "W jedną stronę"
+  },
+  "state": {
+    "planned": "Zaplanowany",
+    "at_port": "W porcie",
+    "empty_at_depot": "Pusty w depocie",
+    "to_customer": "W drodze do klienta",
+    "at_customer": "U klienta",
+    "returning_empty": "Powrót pusty",
+    "to_port": "W drodze do portu",
+    "returned": "Pusty zwrócony",
+    "delivered_to_port": "Dostarczony do portu",
+    "in_transit": "W drodze",
+    "delivered": "Dostarczony",
+    "cancelled": "Anulowany"
+  },
+  "alert": {
+    "port_free_time": "Czas wolny w porcie kończy się {date} – odbierz, aby uniknąć demurrage",
+    "port_free_time_over": "Czas wolny w porcie skończył się {date} – nalicza się demurrage",
+    "cutoff": "Cut-off w porcie {date} – dostarcz pełny kontener na czas",
+    "cutoff_missed": "Cut-off w porcie minął ({date})",
+    "detention": "U klienta od {hours} h – postój jest płatny"
+  },
+  "load": {
+    "full": "Pełny",
+    "empty": "Pusty"
+  }
+}

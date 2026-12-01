@@ -16,7 +16,7 @@ export default async function DispatchPage({ searchParams }: { searchParams: Pro
   const t = await getTranslations("dispatch");
   const day = sp.date && /^\d{4}-\d{2}-\d{2}$/.test(sp.date) ? sp.date : isoDay(new Date());
 
-  const cols = "id, reference, status, driver_id, sort_order, scheduled_date, pickup_city, pickup_postcode, delivery_city, delivery_postcode, distance_km, delivery_lat, delivery_lng, pallets, weight_kg, adr, temperature_controlled, pickup_from, delivery_to, price_net, currency, customer:hl_customers(name)";
+  const cols = "id, reference, status, driver_id, sort_order, scheduled_date, pickup_city, pickup_postcode, delivery_city, delivery_postcode, distance_km, delivery_lat, delivery_lng, pallets, weight_kg, adr, temperature_controlled, pickup_from, delivery_to, price_net, currency, customer:hl_customers(name), container:hl_container_moves(container_no, container_size)";
 
   const [{ data: drivers }, { data: vehicles }, { data: dayJobs }, { data: unscheduled }] = await Promise.all([
     ctx.supabase.from("hl_drivers").select("id, full_name, colour, status, last_seen_at").eq("org_id", ctx.org.id).eq("status", "active").order("full_name"),

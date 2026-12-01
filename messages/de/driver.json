@@ -243,5 +243,37 @@
       "too_many": "Zu viele Packstücke in diesem Auftrag.",
       "error": "Scan konnte nicht gespeichert werden. Verbindung prüfen."
     }
+  },
+  "container": {
+    "title": "Container",
+    "noNumber": "Noch keine Containernummer",
+    "load": {
+      "full": "Voll",
+      "empty": "Leer"
+    },
+    "type": {
+      "dry": "Dry",
+      "reefer": "Reefer",
+      "open_top": "Open top",
+      "flat_rack": "Flat rack",
+      "tank": "Tank",
+      "other": "Other"
+    },
+    "release": "Freigabe / PIN",
+    "cutoff": "Hafen-Cut-off: {at}",
+    "booking": "Buchung",
+    "bl": "B/L",
+    "line": "Reederei",
+    "vessel": "Schiff",
+    "seal": "Plombennummer",
+    "sealPlaceholder": "Plombennummer",
+    "saveSeal": "Speichern",
+    "sealSaved": "Plombe gespeichert",
+    "errors": {
+      "invalid": "Ungültige Plombennummer.",
+      "forbidden": "Dieser Auftrag ist Ihnen nicht zugewiesen.",
+      "closed": "Dieser Auftrag ist abgeschlossen.",
+      "error": "Konnte nicht gespeichert werden."
+    }
   }
 }

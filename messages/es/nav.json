@@ -26,5 +26,6 @@
     "dispatcher": "Planificador",
     "driver": "Conductor",
     "accountant": "Contable"
-  }
+  },
+  "containers": "Contenedores"
 }
