@@ -197,7 +197,8 @@ export function detention(move: Pick<ContainerMove, "direction" | "detention_fre
   if (!start) return null;
   const end = leave?.picked_up_at ?? null;
   const hours = Math.max(0, ((end ? new Date(end).getTime() : now) - new Date(start).getTime()) / 3_600_000);
-  const billableHours = Math.max(0, Math.ceil(hours - Number(move.detention_free_hours || 0)));
+  // each started hour after the free time, with a 5-minute grace so a few minutes over don't add an hour
+  const billableHours = Math.max(0, Math.ceil(hours - Number(move.detention_free_hours || 0) - 5 / 60));
   return {
     hours: Math.round(hours * 10) / 10,
     billableHours,

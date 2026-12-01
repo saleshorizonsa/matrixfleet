@@ -26,6 +26,14 @@ const side = (prefix: "pickup" | "delivery", p: Place) => ({
   [`${prefix}_country`]: p.country?.toUpperCase().slice(0, 2) ?? null, [`${prefix}_lat`]: p.lat, [`${prefix}_lng`]: p.lng,
 });
 
+/** "YYYY-MM-DDTHH:mm" typed in the user's browser (UTC offset in minutes, as getTimezoneOffset) → ISO UTC. */
+function localToIso(local: string, offsetMin: number | null) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})$/.exec(local);
+  if (!m) return null;
+  const utc = Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5]) + (offsetMin ?? 0) * 60_000;
+  return new Date(utc).toISOString();
+}
+
 /* ------------------------------------------------------------------ create / edit a move */
 
 export async function saveMove(_: MoveFormState, fd: FormData): Promise<MoveFormState> {
@@ -65,7 +73,7 @@ export async function saveMove(_: MoveFormState, fd: FormData): Promise<MoveForm
     vessel: str(fd, "vessel"),
     voyage: str(fd, "voyage"),
     release_no: str(fd, "release_no"),
-    cutoff_at: direction === "export" && cutoff ? new Date(cutoff).toISOString() : null,
+    cutoff_at: direction === "export" && cutoff ? localToIso(cutoff, num(fd, "tz_offset")) : null,
     port_free_until: direction === "import" ? str(fd, "port_free_until") : null,
     detention_free_hours: Math.max(0, num(fd, "detention_free_hours") ?? 2),
     detention_rate: Math.max(0, num(fd, "detention_rate") ?? 0),

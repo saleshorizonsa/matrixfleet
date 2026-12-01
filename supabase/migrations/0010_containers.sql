@@ -102,9 +102,6 @@ create policy office_select on hl_container_moves for select using (hl_is_office
 create policy office_insert on hl_container_moves for insert with check (hl_is_office(org_id) and hl_org_active(org_id));
 create policy office_update on hl_container_moves for update using (hl_is_office(org_id)) with check (hl_is_office(org_id));
 create policy office_delete on hl_container_moves for delete using (hl_has_role(org_id, array['owner','admin']::hl_role[]));
--- drivers see the container details of moves they drive a leg of
-create policy driver_select on hl_container_moves for select
-  using (exists (select 1 from hl_jobs j where j.container_move_id = hl_container_moves.id and j.driver_id in (select hl_my_driver_ids())));
 
 -- 3. Legs = jobs linked to a move
 alter table hl_jobs
@@ -115,6 +112,10 @@ alter table hl_jobs drop constraint if exists hl_jobs_leg_kind_chk;
 alter table hl_jobs add constraint hl_jobs_leg_kind_chk check (leg_kind is null or leg_kind in
   ('port_to_customer','customer_to_depot','depot_to_customer','customer_to_port','one_way'));
 create index if not exists hl_jobs_container_move_idx on hl_jobs(container_move_id) where container_move_id is not null;
+
+-- drivers see the container details of moves they drive a leg of
+create policy driver_select on hl_container_moves for select
+  using (exists (select 1 from hl_jobs j where j.container_move_id = hl_container_moves.id and j.driver_id in (select hl_my_driver_ids())));
 
 -- 4. Driver records the seal number (often only known when the container is loaded)
 create or replace function hl_driver_set_seal(p_job uuid, p_seal text)

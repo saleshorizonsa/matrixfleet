@@ -33,6 +33,8 @@ export function MoveForm({
   const [containerNo, setContainerNo] = React.useState(m?.container_no ?? "");
   const check = containerNo.trim() ? validateContainerNo(containerNo) : null;
   const leg = (n: number) => initial?.legs.find((l) => l.leg_seq === n);
+  // the cut-off is typed in the dispatcher's local time; the server converts it with this offset
+  const tzOffset = React.useSyncExternalStore(noopSubscribe, () => String(new Date().getTimezoneOffset()), () => "");
 
   const sel = { locations, places: initial?.places ?? {}, customerLabel: t("form.customerAddress"), chooseLabel: t("form.choose") };
   const portKinds = ["port", "terminal"];
@@ -224,7 +226,8 @@ export function MoveForm({
             )}
             {direction === "export" && (
               <Field label={t("form.cutoff")} hint={t("form.cutoffHint")}>
-                <Input name="cutoff_at" type="datetime-local" defaultValue={m?.cutoff_at ? m.cutoff_at.slice(0, 16) : ""} />
+                <Input name="cutoff_at" type="datetime-local" defaultValue={m?.cutoff_at ? toLocalInput(m.cutoff_at) : ""} />
+                <input type="hidden" name="tz_offset" value={tzOffset} />
               </Field>
             )}
             {direction !== "one_way" && (
@@ -305,3 +308,12 @@ function PlaceSelect({
     </Field>
   );
 }
+
+/** ISO timestamp → "YYYY-MM-DDTHH:mm" in the browser's local time (for datetime-local inputs). */
+function toLocalInput(iso: string) {
+  const d = new Date(iso);
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+}
+
+const noopSubscribe = () => () => {};
