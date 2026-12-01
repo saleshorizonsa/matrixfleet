@@ -59,7 +59,7 @@ export async function buildEirPdf(i: EirPdfInput) {
   box(page, M, y, W, 92, { fill: C.soft });
   text(page, "CONTAINER", M + 12, y - 10, { font: bold, size: 7.5, color: C.brand });
   text(page, i.move.container_no ? formatContainerNo(i.move.container_no) : "—", M + 12, y - 22, { font: bold, size: 22, color: C.ink });
-  text(page, `${i.move.container_size}' · ${i.move.container_type.replace("_", " ")}`, M + 12, y - 50, { font: regular, size: 10, color: C.text });
+  text(page, `${/^\d+$/.test(i.move.container_size) ? i.move.container_size + "'" : i.move.container_size} · ${i.move.container_type.replace("_", " ")}`, M + 12, y - 50, { font: regular, size: 10, color: C.text });
   const facts: [string, string | null][] = [
     ["Move", i.move.reference],
     ["Job", i.job.reference],

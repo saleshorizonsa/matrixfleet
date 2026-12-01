@@ -103,7 +103,7 @@ export async function renderClaim(sb: Sb, org: Organization, moveId: string) {
   const departureGps = det.end ? await near(b?.driver_id ?? a.driver_id, det.end) : { lat: null, lng: null };
 
   const timeline: ClaimEvent[] = ev
-    .filter((e) => e.kind !== "assigned" && e.kind !== "location")
+    .filter((e) => !["assigned", "location", "created"].includes(e.kind))
     .map((e) => ({
       at: e.created_at,
       label: LABEL[e.kind] ?? (e.kind === "status" ? `Status: ${String(e.status ?? "").replace("_", " ")}` : e.message ?? e.kind),

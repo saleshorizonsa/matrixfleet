@@ -51,7 +51,7 @@
       "ok": "Bez uszkodzeń",
       "damaged": "Stwierdzono uszkodzenie"
     },
-    "photos": "{n} zdjęć",
+    "photos": "{n, plural, one {# zdjęcie} few {# zdjęcia} many {# zdjęć} other {# zdjęcia}}",
     "signedBy": "podpisał(a) {name}",
     "emailSubject": "Kontrola kontenera (EIR) {container} – {company}",
     "emailBody": "Dzień dobry,\n\nw załączeniu raport kontroli (EIR) kontenera {container} ({stage}) ze zdjęciami, godziną i pozycją GPS.\n\nZ poważaniem\n{company}",

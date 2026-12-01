@@ -51,7 +51,7 @@
       "ok": "Keine Schäden",
       "damaged": "Schaden vermerkt"
     },
-    "photos": "{n} Fotos",
+    "photos": "{n, plural, one {# Foto} other {# Fotos}}",
     "signedBy": "unterschrieben von {name}",
     "emailSubject": "Containerprüfung (EIR) {container} – {company}",
     "emailBody": "Guten Tag,\n\nanbei der Prüfbericht (EIR) für Container {container} bei {stage}, mit Fotos, Uhrzeit und GPS-Position.\n\nMit freundlichen Grüßen\n{company}",

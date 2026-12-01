@@ -58,7 +58,7 @@ export async function buildClaimPdf(i: ClaimPdfInput) {
   y -= 46;
   text(page, "TO", M, y, { font: bold, size: 7.5, color: C.brand });
   text(page, i.customer, M, y - 11, { font: bold, size: 11, color: C.ink });
-  const refs = [i.move.booking_ref && `Booking ${i.move.booking_ref}`, i.move.bl_no && `B/L ${i.move.bl_no}`, `${i.move.container_size}' container`].filter(Boolean).join(" · ");
+  const refs = [i.move.booking_ref && `Booking ${i.move.booking_ref}`, i.move.bl_no && `B/L ${i.move.bl_no}`, `${/^\d+$/.test(i.move.container_size) ? i.move.container_size + "'" : i.move.container_size} container`].filter(Boolean).join(" · ");
   text(page, refs, M, y - 26, { font: regular, size: 9, color: C.text });
   y -= 50;
 

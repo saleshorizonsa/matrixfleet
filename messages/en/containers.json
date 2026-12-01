@@ -226,7 +226,7 @@
       "ok": "No damage",
       "damaged": "Damage noted"
     },
-    "photos": "{n} photos",
+    "photos": "{n, plural, one {# photo} other {# photos}}",
     "signedBy": "signed by {name}",
     "emailSubject": "Container inspection (EIR) {container} — {company}",
     "emailBody": "Hello,\n\nPlease find attached the inspection report (EIR) for container {container} at {stage}, with photos, time and GPS position.\n\nKind regards,\n{company}",

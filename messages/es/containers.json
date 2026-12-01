@@ -51,7 +51,7 @@
       "ok": "Sin daños",
       "damaged": "Daño anotado"
     },
-    "photos": "{n} fotos",
+    "photos": "{n, plural, one {# foto} other {# fotos}}",
     "signedBy": "firmado por {name}",
     "emailSubject": "Inspección de contenedor (EIR) {container} – {company}",
     "emailBody": "Hola:\n\nAdjuntamos el informe de inspección (EIR) del contenedor {container} en {stage}, con fotos, hora y posición GPS.\n\nUn saludo,\n{company}",
