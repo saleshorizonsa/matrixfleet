@@ -280,3 +280,38 @@ export async function setContainerSeal(jobId: string, seal: string): Promise<{ r
   revalidatePath(`/driver/jobs/${jobId}`);
   return { result: String(data) };
 }
+
+export interface EirInput {
+  stage: "pickup" | "delivery";
+  condition: "ok" | "damaged";
+  photos: { side: string; path: string; damaged: boolean; note: string | null }[];
+  seal: string | null;
+  sealPhoto: string | null;
+  signedBy: string | null;
+  signature: string | null;
+  notes: string | null;
+  lat: number | null;
+  lng: number | null;
+}
+
+/** Save a container EIR (photo inspection). Validated and made immutable by hl_driver_add_eir. */
+export async function addEir(jobId: string, input: EirInput): Promise<{ result: string; id?: string }> {
+  const ctx = await requireDriver();
+  if (!/^[0-9a-f-]{36}$/i.test(jobId)) return { result: "invalid" };
+  const { data, error } = await ctx.supabase.rpc("hl_driver_add_eir", {
+    p_job: jobId,
+    p_stage: input.stage,
+    p_condition: input.condition,
+    p_photos: input.photos.slice(0, 16).map((p) => ({ side: p.side, path: p.path, damaged: !!p.damaged, note: p.note ? String(p.note).slice(0, 300) : null })),
+    p_seal: input.seal ? String(input.seal).slice(0, 40) : null,
+    p_seal_photo: input.sealPhoto,
+    p_signed_by: input.signedBy ? String(input.signedBy).slice(0, 120) : null,
+    p_signature: input.signature,
+    p_notes: input.notes ? String(input.notes).slice(0, 1000) : null,
+    p_lat: input.lat,
+    p_lng: input.lng,
+  });
+  if (error) return { result: "error" };
+  revalidatePath(`/driver/jobs/${jobId}`);
+  return data as { result: string; id?: string };
+}

@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
-import { AlertTriangle, ArrowLeft, ArrowRight, Clock, ExternalLink, Ship, Truck, UserRound } from "lucide-react";
+import { AlertTriangle, ArrowLeft, ArrowRight, CheckCircle2, ClipboardCheck, Clock, ExternalLink, ShieldAlert, Ship, Truck, UserRound } from "lucide-react";
 import { requireOffice } from "@/lib/auth";
 import { Badge, Card, CardBody, CardHeader } from "@/components/ui";
 import { StatusBadge } from "@/components/app/status-badge";
 import { MoveActions } from "@/components/containers/move-actions";
+import { DocumentToolbar } from "@/components/documents/document-toolbar";
 import { containerState, detention, formatContainerNo, legLoad, moveAlerts } from "@/lib/containers";
 import { effectiveStatus, loadMoves } from "@/lib/containers-data";
 import { date, dateTime, intlLocale, money } from "@/lib/format";
@@ -28,6 +29,17 @@ export default async function MovePage({ params }: { params: Promise<{ id: strin
   const alerts = moveAlerts(move, legs);
   const det = detention(move, legs);
   const canEdit = ["owner", "admin", "dispatcher"].includes(ctx.membership.role);
+  const { data: eirs } = await ctx.supabase
+    .from("hl_container_eirs")
+    .select("id, job_id, stage, condition, signed_by, photos, created_at")
+    .eq("move_id", move.id)
+    .order("created_at")
+    .returns<{ id: string; job_id: string; stage: "pickup" | "delivery"; condition: "ok" | "damaged"; signed_by: string | null; photos: unknown[]; created_at: string }[]>();
+  const { data: cust } = move.customer_id
+    ? await ctx.supabase.from("hl_customers").select("email, phone").eq("id", move.customer_id).maybeSingle<{ email: string | null; phone: string | null }>()
+    : { data: null };
+  const company = ctx.org.legal_name || ctx.org.name;
+  const label = move.container_no ? formatContainerNo(move.container_no) : move.reference;
 
   const info: [string, React.ReactNode][] = [
     [t("form.shippingLine"), move.shipping_line],
@@ -144,6 +156,53 @@ export default async function MovePage({ params }: { params: Promise<{ id: strin
             <CardHeader
               title={
                 <span className="flex items-center gap-2">
+                  <ClipboardCheck className="h-4 w-4 text-brand-500" /> {t("eir.title")}
+                </span>
+              }
+              description={t("eir.hint")}
+            />
+            {(eirs ?? []).length === 0 ? (
+              <CardBody className="text-sm text-slate-500">{t("eir.none")}</CardBody>
+            ) : (
+              <ul className="divide-y divide-slate-100">
+                {(eirs ?? []).map((e) => {
+                  const leg = legs.find((l) => l.id === e.job_id);
+                  return (
+                    <li key={e.id} className="space-y-2 px-5 py-3">
+                      <div className="flex items-center gap-2 text-sm">
+                        {e.condition === "ok" ? <CheckCircle2 className="h-4 w-4 text-emerald-600" /> : <ShieldAlert className="h-4 w-4 text-rose-600" />}
+                        <span className="font-semibold text-slate-900">{t(`eir.stage.${e.stage}`)}</span>
+                        <Badge tone={e.condition === "ok" ? "green" : "red"}>{t(`eir.condition.${e.condition}`)}</Badge>
+                      </div>
+                      <div className="text-xs text-slate-500">
+                        {dateTime(e.created_at, loc)} · {leg?.reference ?? ""} · {t("eir.photos", { n: e.photos.length })}
+                        {e.signed_by ? ` · ${t("eir.signedBy", { name: e.signed_by })}` : ""}
+                      </div>
+                      <div className="flex flex-wrap gap-1.5 [&_button]:h-8 [&_button]:px-2.5 [&_button]:text-xs [&_a]:h-8 [&_a]:px-2.5 [&_a]:text-xs">
+                        <DocumentToolbar
+                          kind="eir"
+                          id={e.id}
+                          filename={`EIR-${move.container_no ?? move.reference}-${e.stage}.pdf`}
+                          shareable
+                          email={{
+                            to: cust?.email ?? "",
+                            subject: t("eir.emailSubject", { container: label, company }),
+                            message: t("eir.emailBody", { container: label, company, stage: t(`eir.stage.${e.stage}`) }),
+                          }}
+                          whatsapp={{ phone: cust?.phone ?? "", message: t("eir.whatsapp", { container: label, company }) }}
+                        />
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+          </Card>
+
+          <Card>
+            <CardHeader
+              title={
+                <span className="flex items-center gap-2">
                   <Ship className="h-4 w-4 text-brand-500" /> {t("detail.shipping")}
                 </span>
               }
@@ -187,6 +246,23 @@ export default async function MovePage({ params }: { params: Promise<{ id: strin
                     <div className="flex justify-between border-t border-slate-100 pt-2 font-semibold">
                       <span className="text-slate-700">{t("detail.charge")}</span>
                       <span className="text-slate-900">{money(det.charge, ctx.org.currency, loc)}</span>
+                    </div>
+                    <div className="pt-2">
+                      <div className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-slate-500">{t("claim.title")}</div>
+                      <div className="flex flex-wrap gap-1.5 [&_button]:h-8 [&_button]:px-2.5 [&_button]:text-xs [&_a]:h-8 [&_a]:px-2.5 [&_a]:text-xs">
+                        <DocumentToolbar
+                          kind="claim"
+                          id={move.id}
+                          filename={`Waiting-time-claim-${move.reference}.pdf`}
+                          shareable={move.status !== "cancelled"}
+                          email={{
+                            to: cust?.email ?? "",
+                            subject: t("claim.emailSubject", { ref: move.reference, container: label, company }),
+                            message: t("claim.emailBody", { container: label, company, hours: det.billableHours, amount: money(det.charge, ctx.org.currency, loc) }),
+                          }}
+                          whatsapp={{ phone: cust?.phone ?? "", message: t("claim.whatsapp", { container: label, amount: money(det.charge, ctx.org.currency, loc), company }) }}
+                        />
+                      </div>
                     </div>
                   </>
                 ) : (

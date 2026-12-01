@@ -24,10 +24,11 @@ export async function GET(_: Request, { params }: { params: Promise<{ token: str
   if (!ref) return notFound();
   try {
     const admin = createAdminClient();
-    const table = ref.kind === "invoice" ? "hl_invoices" : "hl_jobs";
-    const { data: row } = await admin.from(table).select("org_id,status").eq("id", ref.id).maybeSingle<{ org_id: string; status: string }>();
+    const table = { invoice: "hl_invoices", cmr: "hl_jobs", eir: "hl_container_eirs", claim: "hl_container_moves" }[ref.kind];
+    const cols = ref.kind === "eir" ? "org_id" : "org_id,status";
+    const { data: row } = await admin.from(table).select(cols).eq("id", ref.id).maybeSingle<{ org_id: string; status?: string }>();
     // drafts, voided invoices and quotes are never shared
-    if (!row || ["draft", "void", "quote", "cancelled"].includes(row.status)) return notFound();
+    if (!row || ["draft", "void", "quote", "cancelled"].includes(row.status ?? "")) return notFound();
     const { data: org } = await admin.from("hl_organizations").select("*").eq("id", row.org_id).maybeSingle<Organization>();
     if (!org) return notFound();
     const doc = await renderDocument(admin, org, ref.kind, ref.id);

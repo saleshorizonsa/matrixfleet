@@ -38,5 +38,29 @@
   "load": {
     "full": "Voll",
     "empty": "Leer"
+  },
+  "eir": {
+    "title": "Prüfungen (EIR)",
+    "hint": "Fotoprüfungen der Fahrer an Hafen, Depot oder beim Kunden.",
+    "none": "Noch keine Prüfungen – Fahrer werden bei Abholung oder Rückgabe dazu aufgefordert.",
+    "stage": {
+      "pickup": "Abholung / Gate-out",
+      "delivery": "Zustellung / Gate-in"
+    },
+    "condition": {
+      "ok": "Keine Schäden",
+      "damaged": "Schaden vermerkt"
+    },
+    "photos": "{n} Fotos",
+    "signedBy": "unterschrieben von {name}",
+    "emailSubject": "Containerprüfung (EIR) {container} – {company}",
+    "emailBody": "Guten Tag,\n\nanbei der Prüfbericht (EIR) für Container {container} bei {stage}, mit Fotos, Uhrzeit und GPS-Position.\n\nMit freundlichen Grüßen\n{company}",
+    "whatsapp": "Guten Tag, hier ist der Prüfbericht (EIR) für Container {container} von {company}:"
+  },
+  "claim": {
+    "title": "Standzeit-Nachweis",
+    "emailSubject": "Standzeitforderung {ref} ({container}) – {company}",
+    "emailBody": "Guten Tag,\n\nanbei unsere Standzeitforderung für Container {container}: {hours} berechnete Stunde(n), {amount}. Das PDF zeigt Ankunft und Abfahrt mit GPS-Positionen aus unserer Fahrer-App.\n\nMit freundlichen Grüßen\n{company}",
+    "whatsapp": "Guten Tag, hier ist unsere Standzeitforderung für Container {container} ({amount}) von {company}:"
   }
 }

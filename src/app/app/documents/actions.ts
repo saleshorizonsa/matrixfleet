@@ -10,7 +10,7 @@ import { logError } from "@/lib/safe-log";
 import type { Role } from "@/lib/types";
 
 const ROLES: Role[] = ["owner", "admin", "accountant", "dispatcher"];
-const KINDS: DocKind[] = ["invoice", "cmr"];
+const KINDS: DocKind[] = ["invoice", "cmr", "eir", "claim"];
 const NOT_SHAREABLE = ["draft", "void", "quote", "cancelled"];
 
 const emailList = z
@@ -20,7 +20,7 @@ const emailList = z
   .pipe(z.array(z.string().email().max(254)).max(5));
 
 const mailSchema = z.object({
-  kind: z.enum(["invoice", "cmr"]),
+  kind: z.enum(["invoice", "cmr", "eir", "claim"]),
   id: z.string().uuid(),
   to: emailList.pipe(z.array(z.string()).min(1)),
   cc: emailList.optional(),
@@ -73,10 +73,10 @@ export async function emailDocument(input: z.input<typeof mailSchema>): Promise<
 export async function shareDocumentLink(kind: DocKind, id: string): Promise<DocActionResult> {
   const ctx = await requireOffice(ROLES);
   if (!KINDS.includes(kind) || !/^[0-9a-f-]{36}$/i.test(id)) return { ok: false, error: "invalid" };
-  const table = kind === "invoice" ? "hl_invoices" : "hl_jobs";
-  const { data: row } = await ctx.supabase.from(table).select("status").eq("id", id).eq("org_id", ctx.org.id).maybeSingle<{ status: string }>();
+  const table = { invoice: "hl_invoices", cmr: "hl_jobs", eir: "hl_container_eirs", claim: "hl_container_moves" }[kind];
+  const { data: row } = await ctx.supabase.from(table).select(kind === "eir" ? "id" : "id,status").eq("id", id).eq("org_id", ctx.org.id).maybeSingle<{ status?: string }>();
   if (!row) return { ok: false, error: "notFound" };
-  if (NOT_SHAREABLE.includes(row.status)) return { ok: false, error: "notIssued" };
+  if (NOT_SHAREABLE.includes(row.status ?? "")) return { ok: false, error: "notIssued" };
   const link = createDocumentLink(kind, id);
   await audit(ctx, "document.link_created", kind, id, { expires: link.expiresAt.toISOString().slice(0, 10) });
   return { ok: true, url: link.url, expiresAt: link.expiresAt.toISOString() };

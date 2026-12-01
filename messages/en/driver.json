@@ -275,5 +275,48 @@
       "closed": "This job is closed.",
       "error": "Could not save."
     }
+  },
+  "eir": {
+    "start": "Inspect container ({stage})",
+    "stage": {
+      "pickup": "pickup",
+      "delivery": "delivery"
+    },
+    "doneOk": "Inspection at {stage} saved — no damage",
+    "doneDamaged": "Inspection at {stage} saved — damage noted",
+    "title": "Container inspection — {stage}",
+    "progress": "{n} of {total} photos",
+    "close": "Close",
+    "intro": "Photograph every side before you move the container. Mark any damage and add a note — this protects you against damage claims.",
+    "side": {
+      "doors": "Doors (rear)",
+      "front": "Front",
+      "left": "Left side",
+      "right": "Right side",
+      "roof": "Roof",
+      "inside": "Inside (empty)",
+      "damage": "Damage close-ups"
+    },
+    "required": "required",
+    "damageHere": "Damage on this side",
+    "damageNote": "What is damaged? (dent, hole, rust…)",
+    "addDamage": "Add damage close-up",
+    "retake": "Retake",
+    "takePhoto": "Take photo",
+    "sealTitle": "Seal",
+    "sealPlaceholder": "Seal number",
+    "sealPhoto": "Photo of the seal",
+    "signTitle": "Gate / customer signature",
+    "namePlaceholder": "Name of the person handing over",
+    "signHere": "Sign here",
+    "clear": "Clear",
+    "notesPlaceholder": "Notes (optional)",
+    "damageSummary": "{n} damage mark(s) — the EIR will show DAMAGE NOTED",
+    "save": "Save inspection",
+    "missingPhotos": "Missing photos: {sides}",
+    "nameRequired": "Enter the name of the person handing over.",
+    "signatureRequired": "A signature is needed.",
+    "saved": "Inspection saved",
+    "failed": "The inspection could not be saved"
   }
 }

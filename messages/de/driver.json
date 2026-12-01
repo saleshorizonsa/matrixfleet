@@ -275,5 +275,48 @@
       "closed": "Dieser Auftrag ist abgeschlossen.",
       "error": "Konnte nicht gespeichert werden."
     }
+  },
+  "eir": {
+    "start": "Container prüfen ({stage})",
+    "stage": {
+      "pickup": "Abholung",
+      "delivery": "Zustellung"
+    },
+    "doneOk": "Prüfung bei {stage} gespeichert – keine Schäden",
+    "doneDamaged": "Prüfung bei {stage} gespeichert – Schaden vermerkt",
+    "title": "Containerprüfung – {stage}",
+    "progress": "{n} von {total} Fotos",
+    "close": "Schließen",
+    "intro": "Fotografieren Sie jede Seite, bevor Sie den Container bewegen. Markieren Sie Schäden mit einer Notiz – das schützt Sie vor Schadensforderungen.",
+    "side": {
+      "doors": "Türen (hinten)",
+      "front": "Stirnseite",
+      "left": "Linke Seite",
+      "right": "Rechte Seite",
+      "roof": "Dach",
+      "inside": "Innen (leer)",
+      "damage": "Schadens-Nahaufnahmen"
+    },
+    "required": "erforderlich",
+    "damageHere": "Schaden an dieser Seite",
+    "damageNote": "Was ist beschädigt? (Delle, Loch, Rost…)",
+    "addDamage": "Schadensfoto hinzufügen",
+    "retake": "Neu aufnehmen",
+    "takePhoto": "Foto aufnehmen",
+    "sealTitle": "Plombe",
+    "sealPlaceholder": "Plombennummer",
+    "sealPhoto": "Foto der Plombe",
+    "signTitle": "Unterschrift Terminal / Kunde",
+    "namePlaceholder": "Name der übergebenden Person",
+    "signHere": "Hier unterschreiben",
+    "clear": "Löschen",
+    "notesPlaceholder": "Notizen (optional)",
+    "damageSummary": "{n} Schadensmarkierung(en) – der EIR zeigt SCHADEN VERMERKT",
+    "save": "Prüfung speichern",
+    "missingPhotos": "Fehlende Fotos: {sides}",
+    "nameRequired": "Bitte den Namen der übergebenden Person eingeben.",
+    "signatureRequired": "Eine Unterschrift ist erforderlich.",
+    "saved": "Prüfung gespeichert",
+    "failed": "Die Prüfung konnte nicht gespeichert werden"
   }
 }

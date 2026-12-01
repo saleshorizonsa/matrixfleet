@@ -6,8 +6,9 @@ import { buildInvoicePdf } from "@/lib/pdf/invoice";
 import { buildCmrPdf } from "@/lib/pdf/cmr";
 import { buyerSnapshot, sellerSnapshot, type BuyerSnapshot, type SellerSnapshot } from "@/lib/invoices";
 import type { Customer, Invoice, InvoiceLine, Job, Organization } from "@/lib/types";
+import { renderClaim, renderEir } from "@/lib/documents-containers";
 
-export type DocKind = "invoice" | "cmr";
+export type DocKind = "invoice" | "cmr" | "eir" | "claim";
 
 export interface RenderedDocument {
   bytes: Uint8Array;
@@ -33,6 +34,7 @@ type Sb = SupabaseClient<any, any, any>;
  */
 export async function renderDocument(sb: Sb, org: Organization, kind: DocKind, id: string): Promise<RenderedDocument | null> {
   if (!/^[0-9a-f-]{36}$/i.test(id)) return null;
+  if (kind === "eir" || kind === "claim") return renderContainerDoc(sb, org, kind, id);
   return kind === "invoice" ? renderInvoice(sb, org, id) : renderCmr(sb, org, id);
 }
 
@@ -132,4 +134,27 @@ async function fetchBytes(url: string) {
   } catch {
     return null;
   }
+}
+
+/** EIR / waiting-time claim, addressed to the move's customer. */
+async function renderContainerDoc(sb: Sb, org: Organization, kind: "eir" | "claim", id: string): Promise<RenderedDocument | null> {
+  const doc = kind === "eir" ? await renderEir(sb, org, id) : await renderClaim(sb, org, id);
+  if (!doc) return null;
+  let customerId: string | null = null;
+  if (kind === "claim") customerId = (doc as { customerId?: string | null }).customerId ?? null;
+  else {
+    const { data: e } = await sb.from("hl_container_eirs").select("move_id").eq("id", id).maybeSingle<{ move_id: string }>();
+    const { data: m } = e ? await sb.from("hl_container_moves").select("customer_id").eq("id", e.move_id).maybeSingle<{ customer_id: string | null }>() : { data: null };
+    customerId = m?.customer_id ?? null;
+  }
+  const { data: c } = customerId ? await sb.from("hl_customers").select("name, email, phone").eq("id", customerId).maybeSingle<{ name: string; email: string | null; phone: string | null }>() : { data: null };
+  return {
+    bytes: doc.bytes,
+    filename: doc.filename,
+    title: doc.title,
+    number: doc.number,
+    kind,
+    status: doc.status,
+    recipient: { name: c?.name ?? null, email: c?.email ?? null, phone: c?.phone ?? null },
+  };
 }

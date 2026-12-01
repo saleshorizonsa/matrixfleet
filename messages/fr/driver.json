@@ -275,5 +275,48 @@
       "closed": "Cette mission est clôturée.",
       "error": "Enregistrement impossible."
     }
+  },
+  "eir": {
+    "start": "Inspecter le conteneur ({stage})",
+    "stage": {
+      "pickup": "enlèvement",
+      "delivery": "livraison"
+    },
+    "doneOk": "Inspection à l'{stage} enregistrée – aucun dommage",
+    "doneDamaged": "Inspection à l'{stage} enregistrée – dommage constaté",
+    "title": "Inspection du conteneur – {stage}",
+    "progress": "{n} photos sur {total}",
+    "close": "Fermer",
+    "intro": "Photographiez chaque face avant de déplacer le conteneur. Signalez tout dommage avec une note – cela vous protège contre les réclamations.",
+    "side": {
+      "doors": "Portes (arrière)",
+      "front": "Avant",
+      "left": "Côté gauche",
+      "right": "Côté droit",
+      "roof": "Toit",
+      "inside": "Intérieur (vide)",
+      "damage": "Gros plans des dommages"
+    },
+    "required": "obligatoire",
+    "damageHere": "Dommage sur cette face",
+    "damageNote": "Quel dommage ? (bosse, trou, rouille…)",
+    "addDamage": "Ajouter un gros plan",
+    "retake": "Reprendre",
+    "takePhoto": "Prendre une photo",
+    "sealTitle": "Scellé",
+    "sealPlaceholder": "Numéro de scellé",
+    "sealPhoto": "Photo du scellé",
+    "signTitle": "Signature terminal / client",
+    "namePlaceholder": "Nom de la personne qui remet",
+    "signHere": "Signez ici",
+    "clear": "Effacer",
+    "notesPlaceholder": "Notes (facultatif)",
+    "damageSummary": "{n} dommage(s) signalé(s) – l'EIR indiquera DOMMAGE CONSTATÉ",
+    "save": "Enregistrer l'inspection",
+    "missingPhotos": "Photos manquantes : {sides}",
+    "nameRequired": "Saisissez le nom de la personne qui remet.",
+    "signatureRequired": "Une signature est nécessaire.",
+    "saved": "Inspection enregistrée",
+    "failed": "L'inspection n'a pas pu être enregistrée"
   }
 }

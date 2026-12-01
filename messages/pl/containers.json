@@ -38,5 +38,29 @@
   "load": {
     "full": "Pełny",
     "empty": "Pusty"
+  },
+  "eir": {
+    "title": "Kontrole (EIR)",
+    "hint": "Kontrole zdjęciowe kierowców w porcie, depocie lub u klienta.",
+    "none": "Brak kontroli – kierowcy są o nią proszeni przy odbiorze lub zwrocie kontenera.",
+    "stage": {
+      "pickup": "Odbiór / wyjazd",
+      "delivery": "Dostawa / wjazd"
+    },
+    "condition": {
+      "ok": "Bez uszkodzeń",
+      "damaged": "Stwierdzono uszkodzenie"
+    },
+    "photos": "{n} zdjęć",
+    "signedBy": "podpisał(a) {name}",
+    "emailSubject": "Kontrola kontenera (EIR) {container} – {company}",
+    "emailBody": "Dzień dobry,\n\nw załączeniu raport kontroli (EIR) kontenera {container} ({stage}) ze zdjęciami, godziną i pozycją GPS.\n\nZ poważaniem\n{company}",
+    "whatsapp": "Dzień dobry, przesyłamy raport kontroli (EIR) kontenera {container} od {company}:"
+  },
+  "claim": {
+    "title": "Dokumentacja roszczenia",
+    "emailSubject": "Roszczenie za postój {ref} ({container}) – {company}",
+    "emailBody": "Dzień dobry,\n\nw załączeniu nasze roszczenie za czas oczekiwania, kontener {container}: {hours} płatnych godzin, {amount}. PDF pokazuje przyjazd i odjazd z pozycjami GPS z naszej aplikacji kierowcy.\n\nZ poważaniem\n{company}",
+    "whatsapp": "Dzień dobry, przesyłamy roszczenie za postój dla kontenera {container} ({amount}) od {company}:"
   }
 }

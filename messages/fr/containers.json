@@ -38,5 +38,29 @@
   "load": {
     "full": "Plein",
     "empty": "Vide"
+  },
+  "eir": {
+    "title": "Inspections (EIR)",
+    "hint": "Inspections photo réalisées par les chauffeurs au port, au dépôt ou chez le client.",
+    "none": "Aucune inspection – les chauffeurs y sont invités à l'enlèvement ou à la restitution.",
+    "stage": {
+      "pickup": "Enlèvement / sortie",
+      "delivery": "Livraison / entrée"
+    },
+    "condition": {
+      "ok": "Aucun dommage",
+      "damaged": "Dommage constaté"
+    },
+    "photos": "{n} photos",
+    "signedBy": "signé par {name}",
+    "emailSubject": "Inspection conteneur (EIR) {container} – {company}",
+    "emailBody": "Bonjour,\n\nVeuillez trouver ci-joint le rapport d'inspection (EIR) du conteneur {container} ({stage}), avec photos, heure et position GPS.\n\nCordialement,\n{company}",
+    "whatsapp": "Bonjour, voici le rapport d'inspection (EIR) du conteneur {container} de {company} :"
+  },
+  "claim": {
+    "title": "Dossier de réclamation",
+    "emailSubject": "Réclamation d'attente {ref} ({container}) – {company}",
+    "emailBody": "Bonjour,\n\nVeuillez trouver ci-joint notre réclamation pour temps d'attente, conteneur {container} : {hours} heure(s) facturable(s), {amount}. Le PDF indique l'arrivée et le départ avec les positions GPS de notre application chauffeur.\n\nCordialement,\n{company}",
+    "whatsapp": "Bonjour, voici notre réclamation pour temps d'attente, conteneur {container} ({amount}), de {company} :"
   }
 }

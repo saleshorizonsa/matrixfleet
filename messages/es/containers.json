@@ -38,5 +38,29 @@
   "load": {
     "full": "Lleno",
     "empty": "Vacío"
+  },
+  "eir": {
+    "title": "Inspecciones (EIR)",
+    "hint": "Inspecciones con fotos de los conductores en puerto, depósito o cliente.",
+    "none": "Aún no hay inspecciones: se pide al conductor al recoger o devolver el contenedor.",
+    "stage": {
+      "pickup": "Recogida / salida",
+      "delivery": "Entrega / entrada"
+    },
+    "condition": {
+      "ok": "Sin daños",
+      "damaged": "Daño anotado"
+    },
+    "photos": "{n} fotos",
+    "signedBy": "firmado por {name}",
+    "emailSubject": "Inspección de contenedor (EIR) {container} – {company}",
+    "emailBody": "Hola:\n\nAdjuntamos el informe de inspección (EIR) del contenedor {container} en {stage}, con fotos, hora y posición GPS.\n\nUn saludo,\n{company}",
+    "whatsapp": "Hola, aquí tienes el informe de inspección (EIR) del contenedor {container} de {company}:"
+  },
+  "claim": {
+    "title": "Dossier de reclamación",
+    "emailSubject": "Reclamación por espera {ref} ({container}) – {company}",
+    "emailBody": "Hola:\n\nAdjuntamos nuestra reclamación por tiempo de espera del contenedor {container}: {hours} hora(s) facturable(s), {amount}. El PDF muestra la llegada y la salida con las posiciones GPS de nuestra app de conductores.\n\nUn saludo,\n{company}",
+    "whatsapp": "Hola, aquí tienes nuestra reclamación por espera del contenedor {container} ({amount}) de {company}:"
   }
 }

@@ -275,5 +275,48 @@
       "closed": "To zlecenie jest zamknięte.",
       "error": "Nie udało się zapisać."
     }
+  },
+  "eir": {
+    "start": "Sprawdź kontener ({stage})",
+    "stage": {
+      "pickup": "odbiór",
+      "delivery": "dostawa"
+    },
+    "doneOk": "Kontrola ({stage}) zapisana – bez uszkodzeń",
+    "doneDamaged": "Kontrola ({stage}) zapisana – stwierdzono uszkodzenie",
+    "title": "Kontrola kontenera – {stage}",
+    "progress": "{n} z {total} zdjęć",
+    "close": "Zamknij",
+    "intro": "Sfotografuj każdą stronę przed przemieszczeniem kontenera. Zaznacz uszkodzenia i dodaj notatkę – to chroni Cię przed roszczeniami.",
+    "side": {
+      "doors": "Drzwi (tył)",
+      "front": "Przód",
+      "left": "Lewa strona",
+      "right": "Prawa strona",
+      "roof": "Dach",
+      "inside": "Wnętrze (pusty)",
+      "damage": "Zbliżenia uszkodzeń"
+    },
+    "required": "wymagane",
+    "damageHere": "Uszkodzenie na tej stronie",
+    "damageNote": "Co jest uszkodzone? (wgniecenie, dziura, rdza…)",
+    "addDamage": "Dodaj zbliżenie uszkodzenia",
+    "retake": "Powtórz",
+    "takePhoto": "Zrób zdjęcie",
+    "sealTitle": "Plomba",
+    "sealPlaceholder": "Numer plomby",
+    "sealPhoto": "Zdjęcie plomby",
+    "signTitle": "Podpis terminalu / klienta",
+    "namePlaceholder": "Imię i nazwisko osoby przekazującej",
+    "signHere": "Podpisz tutaj",
+    "clear": "Wyczyść",
+    "notesPlaceholder": "Notatki (opcjonalnie)",
+    "damageSummary": "{n} oznaczeń uszkodzeń – EIR pokaże STWIERDZONO USZKODZENIE",
+    "save": "Zapisz kontrolę",
+    "missingPhotos": "Brakujące zdjęcia: {sides}",
+    "nameRequired": "Wpisz imię i nazwisko osoby przekazującej.",
+    "signatureRequired": "Wymagany jest podpis.",
+    "saved": "Kontrola zapisana",
+    "failed": "Nie udało się zapisać kontroli"
   }
 }

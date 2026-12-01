@@ -8,7 +8,7 @@ import { Button, Field, Input, Textarea, buttonClass } from "@/components/ui";
 import { Modal } from "@/components/app/client";
 
 export interface DocumentToolbarProps {
-  kind: "invoice" | "cmr";
+  kind: "invoice" | "cmr" | "eir" | "claim";
   id: string;
   filename: string;
   /** issued (not a draft / quote / void): email and WhatsApp allowed */
@@ -153,7 +153,7 @@ function EmailDialog({
   defaults,
   onClose,
 }: {
-  kind: "invoice" | "cmr";
+  kind: "invoice" | "cmr" | "eir" | "claim";
   id: string;
   filename: string;
   defaults: DocumentToolbarProps["email"];
@@ -228,7 +228,7 @@ function WhatsAppDialog({
   loadBlob,
   onClose,
 }: {
-  kind: "invoice" | "cmr";
+  kind: "invoice" | "cmr" | "eir" | "claim";
   id: string;
   filename: string;
   defaults: DocumentToolbarProps["whatsapp"];

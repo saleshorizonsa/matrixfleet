@@ -213,5 +213,29 @@
     "error": "Could not save. Check the details.",
     "add": "Add place",
     "saved": "Place saved"
+  },
+  "eir": {
+    "title": "Inspections (EIR)",
+    "hint": "Photo inspections the drivers made at the port, depot or customer.",
+    "none": "No inspections yet — drivers are asked for one when collecting or returning the container.",
+    "stage": {
+      "pickup": "Pickup / gate-out",
+      "delivery": "Delivery / gate-in"
+    },
+    "condition": {
+      "ok": "No damage",
+      "damaged": "Damage noted"
+    },
+    "photos": "{n} photos",
+    "signedBy": "signed by {name}",
+    "emailSubject": "Container inspection (EIR) {container} — {company}",
+    "emailBody": "Hello,\n\nPlease find attached the inspection report (EIR) for container {container} at {stage}, with photos, time and GPS position.\n\nKind regards,\n{company}",
+    "whatsapp": "Hello, here is the inspection report (EIR) for container {container} from {company}:"
+  },
+  "claim": {
+    "title": "Claim pack",
+    "emailSubject": "Waiting time claim {ref} ({container}) — {company}",
+    "emailBody": "Hello,\n\nPlease find attached our waiting-time claim for container {container}: {hours} chargeable hour(s), {amount}. The PDF shows the arrival and departure times with GPS positions recorded by our driver app.\n\nKind regards,\n{company}",
+    "whatsapp": "Hello, here is our waiting-time claim for container {container} ({amount}) from {company}:"
   }
 }

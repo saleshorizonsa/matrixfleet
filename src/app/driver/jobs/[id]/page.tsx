@@ -12,6 +12,7 @@ import { NavigateButtons } from "@/components/driver/navigate";
 import { WakeLock } from "@/components/driver/gps";
 import { PiecesPanel, type DriverPiece } from "@/components/driver/pieces-panel";
 import { ContainerCard } from "@/components/driver/container-card";
+import { EirButton, type EirSummary } from "@/components/driver/eir-capture";
 import { legLoad, type ContainerMove, type LegKind } from "@/lib/containers";
 import type { DriverStep } from "../../actions";
 
@@ -37,6 +38,10 @@ export default async function DriverJobPage({ params }: { params: Promise<{ id: 
   const { data: move } = jobX.container_move_id
     ? await supabase.from("hl_container_moves").select("*").eq("id", jobX.container_move_id).maybeSingle<ContainerMove>()
     : { data: null };
+  const { data: eirRows } = move
+    ? await supabase.from("hl_container_eirs").select("id, stage, condition, created_at").eq("job_id", job.id).order("created_at").returns<EirSummary[]>()
+    : { data: null };
+  const eirDone = (stage: "pickup" | "delivery") => (eirRows ?? []).filter((e) => e.stage === stage).at(-1) ?? null;
   const events = (eventsData ?? []) as JobEvent[];
   const kinds = new Set(events.map((e) => e.kind));
 
@@ -157,6 +162,24 @@ export default async function DriverJobPage({ params }: { params: Promise<{ id: 
           }}
         />
       )}
+
+      {move && (() => {
+        const kind = jobX.leg_kind;
+        const atTerminalPickup = kind === "port_to_customer" || kind === "depot_to_customer" || kind === "one_way";
+        const atTerminalDelivery = kind === "customer_to_depot" || kind === "customer_to_port" || kind === "one_way";
+        const pickupStage = next === "start" || next === "arrived_pickup" || next === "collected";
+        const deliveryStage = next === "arrived_delivery" || next === "deliver";
+        const empty = legLoad(kind) === "empty";
+        const items = [
+          atTerminalPickup && (pickupStage || eirDone("pickup")) ? (
+            <EirButton key="p" jobId={job.id} orgId={org.id} stage="pickup" empty={empty} sealNo={move.seal_no} done={eirDone("pickup")} />
+          ) : null,
+          atTerminalDelivery && (deliveryStage || eirDone("delivery")) ? (
+            <EirButton key="d" jobId={job.id} orgId={org.id} stage="delivery" empty={empty} sealNo={move.seal_no} done={eirDone("delivery")} />
+          ) : null,
+        ].filter(Boolean);
+        return items.length ? <div className="space-y-2">{items}</div> : null;
+      })()}
 
       <section className="rounded-2xl bg-card p-4 shadow-sm ring-1 ring-slate-200">
         <div className="mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500">

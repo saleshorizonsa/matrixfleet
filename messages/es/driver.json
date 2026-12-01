@@ -275,5 +275,48 @@
       "closed": "Este servicio está cerrado.",
       "error": "No se pudo guardar."
     }
+  },
+  "eir": {
+    "start": "Inspeccionar contenedor ({stage})",
+    "stage": {
+      "pickup": "recogida",
+      "delivery": "entrega"
+    },
+    "doneOk": "Inspección en {stage} guardada: sin daños",
+    "doneDamaged": "Inspección en {stage} guardada: daño anotado",
+    "title": "Inspección del contenedor – {stage}",
+    "progress": "{n} de {total} fotos",
+    "close": "Cerrar",
+    "intro": "Fotografía cada lado antes de mover el contenedor. Marca cualquier daño con una nota: te protege frente a reclamaciones.",
+    "side": {
+      "doors": "Puertas (trasera)",
+      "front": "Frontal",
+      "left": "Lado izquierdo",
+      "right": "Lado derecho",
+      "roof": "Techo",
+      "inside": "Interior (vacío)",
+      "damage": "Primeros planos de daños"
+    },
+    "required": "obligatorio",
+    "damageHere": "Daño en este lado",
+    "damageNote": "¿Qué está dañado? (abolladura, agujero, óxido…)",
+    "addDamage": "Añadir foto del daño",
+    "retake": "Repetir",
+    "takePhoto": "Hacer foto",
+    "sealTitle": "Precinto",
+    "sealPlaceholder": "Número de precinto",
+    "sealPhoto": "Foto del precinto",
+    "signTitle": "Firma de terminal / cliente",
+    "namePlaceholder": "Nombre de quien entrega",
+    "signHere": "Firma aquí",
+    "clear": "Borrar",
+    "notesPlaceholder": "Notas (opcional)",
+    "damageSummary": "{n} daño(s) marcado(s): el EIR indicará DAÑO ANOTADO",
+    "save": "Guardar inspección",
+    "missingPhotos": "Faltan fotos: {sides}",
+    "nameRequired": "Indica el nombre de quien entrega.",
+    "signatureRequired": "Se necesita una firma.",
+    "saved": "Inspección guardada",
+    "failed": "No se pudo guardar la inspección"
   }
 }
