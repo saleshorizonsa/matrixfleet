@@ -33,6 +33,8 @@ const nextConfig: NextConfig = {
   },
   // next/image is not used: allow no remote hosts (prevents the optimiser acting as an open proxy)
   images: { remotePatterns: [] },
+  // AI order intake uploads a PDF/photo through a server action (Vercel's own body cap is 4.5 MB)
+  experimental: { serverActions: { bodySizeLimit: "4mb" } },
   async headers() {
     return [{ source: "/(.*)", headers: SECURITY_HEADERS }];
   },

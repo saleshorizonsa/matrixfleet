@@ -4,7 +4,7 @@ export default function DpaPage() {
   return (
     <>
       <h1>Data Processing Agreement</h1>
-      <p className="text-sm text-slate-500">Last updated: 27 November 2026</p>
+      <p className="text-sm text-slate-500">Last updated: 1 December 2026</p>
       <p>
         This Data Processing Agreement (“DPA”) forms part of the MatrixFleet Terms of Service between the customer (“Controller”) and{" "}
         <strong>Matrix Infotech Ltd</strong> (“Processor”). It reflects the requirements of Article 28 of the UK GDPR and the EU
@@ -57,6 +57,7 @@ export default function DpaPage() {
           <tr><td>Stripe</td><td>Billing of the Controller’s subscription (Controller account data only)</td><td>EU/UK, USA</td></tr>
           <tr><td>OpenStreetMap-based geocoding, routing and tile services</td><td>Address lookup and route distance (address strings only)</td><td>UK/EU</td></tr>
           <tr><td>Zoho Corporation (Zoho Mail)</td><td>Sending account emails (sign-up confirmation, sign-in links, password resets): recipient email address and the link</td><td>USA (Zoho US data centre) — UK IDTA / EU SCCs</td></tr>
+          <tr><td>Anthropic, PBC (Claude API)</td><td>Only when a user clicks Read order: the transport order they upload or paste (it may contain names, addresses and phone numbers of contacts) is sent to be read and turned into job fields. Not stored by MatrixFleet; not used by Anthropic to train models</td><td>USA — UK IDTA / EU SCCs</td></tr>
           <tr><td>European Commission VIES and HMRC</td><td>Checking a customer&apos;s VAT number when you click Verify (VAT number only)</td><td>EU / UK</td></tr>
           <tr><td>Zakat, Tax and Customs Authority (ZATCA), Saudi Arabia</td><td>Only for companies in Saudi Arabia that connect e-invoicing: their tax invoices and credit notes (seller and buyer names, VAT/ID numbers, addresses, line items, amounts) are sent to ZATCA as Saudi e-invoicing law requires. ZATCA is a public authority receiving the data under that legal obligation, not our processor.</td><td>Saudi Arabia</td></tr>
           <tr><td>Google Maps / Waze</td><td>Only when a driver taps Navigate: the destination address or coordinates, sent from the driver&apos;s phone to the app they choose</td><td>Google: USA/global</td></tr>

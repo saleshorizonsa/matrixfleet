@@ -175,5 +175,32 @@
       "scanned": "Scanned pieces cannot be removed. Mark them missing instead.",
       "generic": "Something went wrong. Please try again."
     }
+  },
+  "intake": {
+    "title": "Read an order with AI",
+    "subtitle": "Drop the customer's transport order (PDF or photo) or paste the email — the form below is filled in for you to check.",
+    "drop": "Drop a PDF or photo here",
+    "choose": "Choose file",
+    "remove": "Remove file",
+    "pastePlaceholder": "…or paste the order email here",
+    "read": "Read order",
+    "reading": "Reading the order…",
+    "clear": "Clear",
+    "privacy": "The document is sent to Anthropic (Claude) to be read and is not stored by us.",
+    "check": "Filled in from the order — check every field before saving",
+    "customerNotFound": "Customer “{name}” isn't in your customer list yet — choose or add them.",
+    "priceCurrency": "The order states a price of {price}, in a different currency, so it was not filled in.",
+    "noGeo": "One address couldn't be found on the map — search it again so the distance and price can be calculated.",
+    "errors": {
+      "empty": "Add a file or paste the order text first.",
+      "too_large": "That file is too big (max 3.5 MB). Try a smaller PDF or a photo.",
+      "bad_type": "Use a PDF, JPG, PNG, WebP or GIF file.",
+      "not_order": "This doesn't look like a transport order.",
+      "refused": "The document couldn't be processed. Please enter the job manually.",
+      "busy": "The AI service is busy. Please try again in a minute.",
+      "limit": "You've reached the limit for reading orders. Try again in {minutes} min.",
+      "not_configured": "AI order reading isn't switched on.",
+      "failed": "The order couldn't be read. Please try again or enter the job manually."
+    }
   }
 }

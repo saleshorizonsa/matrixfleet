@@ -175,5 +175,32 @@
       "scanned": "Los bultos escaneados no se pueden quitar. Márcalos como faltantes.",
       "generic": "Algo salió mal. Inténtalo de nuevo."
     }
+  },
+  "intake": {
+    "title": "Leer un pedido con IA",
+    "subtitle": "Suelta la orden de transporte del cliente (PDF o foto) o pega el correo: el formulario de abajo se rellena para que lo revises.",
+    "drop": "Suelta aquí un PDF o una foto",
+    "choose": "Elegir archivo",
+    "remove": "Quitar archivo",
+    "pastePlaceholder": "…o pega aquí el correo del pedido",
+    "read": "Leer pedido",
+    "reading": "Leyendo el pedido…",
+    "clear": "Borrar",
+    "privacy": "El documento se envía a Anthropic (Claude) para leerlo y no lo guardamos.",
+    "check": "Rellenado a partir del pedido: revisa cada campo antes de guardar",
+    "customerNotFound": "El cliente «{name}» aún no está en tu lista de clientes: elígelo o añádelo.",
+    "priceCurrency": "El pedido indica un precio de {price} en otra moneda, por lo que no se ha rellenado.",
+    "noGeo": "No se encontró una dirección en el mapa: búscala de nuevo para calcular la distancia y el precio.",
+    "errors": {
+      "empty": "Primero añade un archivo o pega el texto del pedido.",
+      "too_large": "El archivo es demasiado grande (máx. 3,5 MB). Prueba con un PDF más pequeño o una foto.",
+      "bad_type": "Usa un archivo PDF, JPG, PNG, WebP o GIF.",
+      "not_order": "Esto no parece una orden de transporte.",
+      "refused": "No se pudo procesar el documento. Introduce el servicio manualmente.",
+      "busy": "El servicio de IA está ocupado. Inténtalo de nuevo en un minuto.",
+      "limit": "Has alcanzado el límite de lectura de pedidos. Inténtalo de nuevo en {minutes} min.",
+      "not_configured": "La lectura de pedidos con IA no está activada.",
+      "failed": "No se pudo leer el pedido. Inténtalo de nuevo o introdúcelo manualmente."
+    }
   }
 }

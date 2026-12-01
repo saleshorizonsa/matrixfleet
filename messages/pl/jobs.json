@@ -175,5 +175,32 @@
       "scanned": "Zeskanowanych sztuk nie można usunąć. Oznacz je jako brakujące.",
       "generic": "Coś poszło nie tak. Spróbuj ponownie."
     }
+  },
+  "intake": {
+    "title": "Odczytaj zlecenie za pomocą AI",
+    "subtitle": "Upuść zlecenie transportowe klienta (PDF lub zdjęcie) albo wklej e-mail — formularz poniżej zostanie wypełniony do sprawdzenia.",
+    "drop": "Upuść tutaj PDF lub zdjęcie",
+    "choose": "Wybierz plik",
+    "remove": "Usuń plik",
+    "pastePlaceholder": "…lub wklej tutaj e-mail ze zleceniem",
+    "read": "Odczytaj zlecenie",
+    "reading": "Odczytywanie zlecenia…",
+    "clear": "Wyczyść",
+    "privacy": "Dokument jest wysyłany do Anthropic (Claude) w celu odczytania i nie jest przez nas przechowywany.",
+    "check": "Wypełniono na podstawie zlecenia — sprawdź każde pole przed zapisaniem",
+    "customerNotFound": "Klienta „{name}” nie ma jeszcze na liście klientów — wybierz go lub dodaj.",
+    "priceCurrency": "Zlecenie podaje cenę {price} w innej walucie, więc nie została wpisana.",
+    "noGeo": "Nie znaleziono jednego adresu na mapie — wyszukaj go ponownie, aby obliczyć odległość i cenę.",
+    "errors": {
+      "empty": "Najpierw dodaj plik lub wklej treść zlecenia.",
+      "too_large": "Plik jest za duży (maks. 3,5 MB). Spróbuj mniejszego PDF-a lub zdjęcia.",
+      "bad_type": "Użyj pliku PDF, JPG, PNG, WebP lub GIF.",
+      "not_order": "To nie wygląda na zlecenie transportowe.",
+      "refused": "Nie udało się przetworzyć dokumentu. Wprowadź zlecenie ręcznie.",
+      "busy": "Usługa AI jest zajęta. Spróbuj ponownie za minutę.",
+      "limit": "Osiągnięto limit odczytywania zleceń. Spróbuj ponownie za {minutes} min.",
+      "not_configured": "Odczytywanie zleceń przez AI nie jest włączone.",
+      "failed": "Nie udało się odczytać zlecenia. Spróbuj ponownie lub wprowadź je ręcznie."
+    }
   }
 }

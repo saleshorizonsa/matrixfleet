@@ -175,5 +175,32 @@
       "scanned": "Les colis scannés ne peuvent pas être supprimés. Marquez-les manquants.",
       "generic": "Une erreur est survenue. Veuillez réessayer."
     }
+  },
+  "intake": {
+    "title": "Lire une commande avec l’IA",
+    "subtitle": "Déposez l’ordre de transport du client (PDF ou photo) ou collez l’e-mail : le formulaire ci-dessous est rempli pour que vous le vérifiiez.",
+    "drop": "Déposez un PDF ou une photo ici",
+    "choose": "Choisir un fichier",
+    "remove": "Retirer le fichier",
+    "pastePlaceholder": "…ou collez ici l’e-mail de commande",
+    "read": "Lire la commande",
+    "reading": "Lecture de la commande…",
+    "clear": "Effacer",
+    "privacy": "Le document est envoyé à Anthropic (Claude) pour être lu et n’est pas conservé par nous.",
+    "check": "Rempli à partir de la commande — vérifiez chaque champ avant d’enregistrer",
+    "customerNotFound": "Le client « {name} » n’est pas encore dans votre liste — choisissez-le ou ajoutez-le.",
+    "priceCurrency": "La commande indique un prix de {price} dans une autre devise ; il n’a donc pas été repris.",
+    "noGeo": "Une adresse n’a pas été trouvée sur la carte — recherchez-la à nouveau pour calculer la distance et le prix.",
+    "errors": {
+      "empty": "Ajoutez d’abord un fichier ou collez le texte de la commande.",
+      "too_large": "Fichier trop volumineux (3,5 Mo max.). Essayez un PDF plus petit ou une photo.",
+      "bad_type": "Utilisez un fichier PDF, JPG, PNG, WebP ou GIF.",
+      "not_order": "Cela ne ressemble pas à un ordre de transport.",
+      "refused": "Le document n’a pas pu être traité. Saisissez la mission manuellement.",
+      "busy": "Le service d’IA est occupé. Réessayez dans une minute.",
+      "limit": "Vous avez atteint la limite de lecture de commandes. Réessayez dans {minutes} min.",
+      "not_configured": "La lecture de commandes par IA n’est pas activée.",
+      "failed": "La commande n’a pas pu être lue. Réessayez ou saisissez-la manuellement."
+    }
   }
 }

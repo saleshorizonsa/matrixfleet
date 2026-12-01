@@ -5,6 +5,8 @@ import { requireOffice } from "@/lib/auth";
 import { PageHeader } from "@/components/ui";
 import { JobForm } from "@/components/jobs/job-form";
 import { loadJobFormData } from "../form-data";
+import { NewJobWithIntake } from "@/components/jobs/ai-intake";
+import { intakeEnabled } from "@/lib/ai/intake";
 
 export const metadata = { title: "New job" };
 
@@ -20,7 +22,11 @@ export default async function NewJobPage({ searchParams }: { searchParams: Promi
         <ArrowLeft className="h-4 w-4" /> {t("title")}
       </Link>
       <PageHeader title={isQuote ? t("newQuote") : t("newJob")} description={t("newJobSubtitle")} />
-      <JobForm {...data} defaultCustomerId={sp.customer} defaultQuote={isQuote} />
+      {intakeEnabled() ? (
+        <NewJobWithIntake {...data} defaultCustomerId={sp.customer} defaultQuote={isQuote} />
+      ) : (
+        <JobForm {...data} defaultCustomerId={sp.customer} defaultQuote={isQuote} />
+      )}
     </div>
   );
 }

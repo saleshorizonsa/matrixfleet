@@ -175,5 +175,32 @@
       "scanned": "Gescannte Packstücke können nicht entfernt werden. Markieren Sie sie als fehlend.",
       "generic": "Etwas ist schiefgelaufen. Bitte erneut versuchen."
     }
+  },
+  "intake": {
+    "title": "Auftrag mit KI einlesen",
+    "subtitle": "Transportauftrag des Kunden (PDF oder Foto) ablegen oder die E-Mail einfügen – das Formular unten wird zum Prüfen ausgefüllt.",
+    "drop": "PDF oder Foto hier ablegen",
+    "choose": "Datei wählen",
+    "remove": "Datei entfernen",
+    "pastePlaceholder": "…oder die Auftrags-E-Mail hier einfügen",
+    "read": "Auftrag einlesen",
+    "reading": "Auftrag wird gelesen…",
+    "clear": "Zurücksetzen",
+    "privacy": "Das Dokument wird zum Lesen an Anthropic (Claude) gesendet und von uns nicht gespeichert.",
+    "check": "Aus dem Auftrag ausgefüllt – bitte jedes Feld vor dem Speichern prüfen",
+    "customerNotFound": "Kunde „{name}“ ist noch nicht in Ihrer Kundenliste – bitte auswählen oder anlegen.",
+    "priceCurrency": "Der Auftrag nennt einen Preis von {price} in einer anderen Währung, daher wurde er nicht übernommen.",
+    "noGeo": "Eine Adresse wurde auf der Karte nicht gefunden – bitte erneut suchen, damit Strecke und Preis berechnet werden.",
+    "errors": {
+      "empty": "Bitte zuerst eine Datei hinzufügen oder den Auftragstext einfügen.",
+      "too_large": "Die Datei ist zu groß (max. 3,5 MB). Versuchen Sie ein kleineres PDF oder ein Foto.",
+      "bad_type": "Bitte eine PDF-, JPG-, PNG-, WebP- oder GIF-Datei verwenden.",
+      "not_order": "Das sieht nicht nach einem Transportauftrag aus.",
+      "refused": "Das Dokument konnte nicht verarbeitet werden. Bitte den Auftrag manuell erfassen.",
+      "busy": "Der KI-Dienst ist ausgelastet. Bitte in einer Minute erneut versuchen.",
+      "limit": "Das Limit zum Einlesen von Aufträgen ist erreicht. Bitte in {minutes} Min. erneut versuchen.",
+      "not_configured": "Das Einlesen von Aufträgen mit KI ist nicht aktiviert.",
+      "failed": "Der Auftrag konnte nicht gelesen werden. Bitte erneut versuchen oder manuell erfassen."
+    }
   }
 }

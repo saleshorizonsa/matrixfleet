@@ -67,6 +67,7 @@ export function JobForm({
   job,
   defaultCustomerId,
   defaultQuote,
+  draft,
 }: {
   org: { currency: string; distance_unit: "km" | "mi"; pricing: PricingSettings; country: string };
   customers: JobFormCustomer[];
@@ -75,23 +76,26 @@ export function JobForm({
   job?: Job;
   defaultCustomerId?: string;
   defaultQuote?: boolean;
+  /** pre-fill for a new job (e.g. from AI order intake); not an existing job */
+  draft?: Partial<Job>;
 }) {
   const t = useTranslations("jobs");
   const tc = useTranslations("common");
+  const seed: Partial<Job> | undefined = job ?? draft;
   const [state, action] = React.useActionState(saveJob, undefined);
   const [customers, setCustomers] = React.useState(initialCustomers);
-  const [customerId, setCustomerId] = React.useState(job?.customer_id ?? defaultCustomerId ?? "");
-  const [pickup, setPickup] = React.useState<Side>(() => sideFrom(job, "pickup", org.country));
-  const [delivery, setDelivery] = React.useState<Side>(() => sideFrom(job, "delivery", org.country));
-  const [pallets, setPallets] = React.useState<string>(job?.pallets?.toString() ?? "");
-  const [adr, setAdr] = React.useState(job?.adr ?? false);
-  const [distanceKm, setDistanceKm] = React.useState<number | null>(job?.distance_km ?? null);
-  const [durationMin, setDurationMin] = React.useState<number | null>(job?.duration_min ?? null);
+  const [customerId, setCustomerId] = React.useState(seed?.customer_id ?? defaultCustomerId ?? "");
+  const [pickup, setPickup] = React.useState<Side>(() => sideFrom(seed, "pickup", org.country));
+  const [delivery, setDelivery] = React.useState<Side>(() => sideFrom(seed, "delivery", org.country));
+  const [pallets, setPallets] = React.useState<string>(seed?.pallets?.toString() ?? "");
+  const [adr, setAdr] = React.useState(seed?.adr ?? false);
+  const [distanceKm, setDistanceKm] = React.useState<number | null>(seed?.distance_km ?? null);
+  const [durationMin, setDurationMin] = React.useState<number | null>(seed?.duration_min ?? null);
   const [estimated, setEstimated] = React.useState(false);
   const [routing, setRouting] = React.useState(false);
-  const [price, setPrice] = React.useState<string>(job?.price_net?.toString() ?? "");
-  const [driverId, setDriverId] = React.useState(job?.driver_id ?? "");
-  const [vehicleId, setVehicleId] = React.useState(job?.vehicle_id ?? "");
+  const [price, setPrice] = React.useState<string>(seed?.price_net?.toString() ?? "");
+  const [driverId, setDriverId] = React.useState(seed?.driver_id ?? "");
+  const [vehicleId, setVehicleId] = React.useState(seed?.vehicle_id ?? "");
   const [showAddCustomer, setShowAddCustomer] = React.useState(false);
   const isQuote = job ? job.status === "quote" : !!defaultQuote;
 
@@ -100,7 +104,7 @@ export function JobForm({
   const firstRoute = React.useRef(true);
   React.useEffect(() => {
     if (!routeKey) return;
-    if (firstRoute.current && job?.distance_km) {
+    if (firstRoute.current && seed?.distance_km) {
       firstRoute.current = false;
       return; // keep stored distance on first render of an existing job
     }
@@ -176,7 +180,7 @@ export function JobForm({
               <Plus className="h-4 w-4" /> {t("form.newCustomer")}
             </Button>
             <Field label={t("form.customerRef")}>
-              <Input name="customer_ref" defaultValue={job?.customer_ref ?? ""} placeholder="PO-12345" />
+              <Input name="customer_ref" defaultValue={seed?.customer_ref ?? ""} placeholder="PO-12345" />
             </Field>
           </CardBody>
         </Card>
@@ -185,7 +189,7 @@ export function JobForm({
         <Card>
           <CardHeader title={t("form.route")} description={t("form.routeHint")} />
           <CardBody className="space-y-2">
-            <AddressBlock prefix="pickup" side={pickup} setSide={setPickup} defaultFrom={job?.pickup_from} defaultTo={job?.pickup_to} />
+            <AddressBlock prefix="pickup" side={pickup} setSide={setPickup} defaultFrom={seed?.pickup_from} defaultTo={seed?.pickup_to} />
             <div className="flex justify-center">
               <button
                 type="button"
@@ -196,7 +200,7 @@ export function JobForm({
                 <ArrowDown className="h-4 w-4" />
               </button>
             </div>
-            <AddressBlock prefix="delivery" side={delivery} setSide={setDelivery} defaultFrom={job?.delivery_from} defaultTo={job?.delivery_to} />
+            <AddressBlock prefix="delivery" side={delivery} setSide={setDelivery} defaultFrom={seed?.delivery_from} defaultTo={seed?.delivery_to} />
           </CardBody>
         </Card>
 
@@ -205,19 +209,19 @@ export function JobForm({
           <CardHeader title={t("form.goods")} />
           <CardBody className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <Field label={t("form.goodsDescription")} className="sm:col-span-2 lg:col-span-4">
-              <Input name="goods_description" defaultValue={job?.goods_description ?? ""} placeholder={t("form.goodsPlaceholder")} />
+              <Input name="goods_description" defaultValue={seed?.goods_description ?? ""} placeholder={t("form.goodsPlaceholder")} />
             </Field>
             <Field label={t("form.weight")}>
-              <Input name="weight_kg" type="number" step="0.1" min="0" defaultValue={job?.weight_kg ?? ""} />
+              <Input name="weight_kg" type="number" step="0.1" min="0" defaultValue={seed?.weight_kg ?? ""} />
             </Field>
             <Field label={t("form.pallets")}>
               <Input name="pallets" type="number" min="0" value={pallets} onChange={(e) => setPallets(e.target.value)} />
             </Field>
             <Field label={t("form.volume")}>
-              <Input name="volume_m3" type="number" step="0.1" min="0" defaultValue={job?.volume_m3 ?? ""} />
+              <Input name="volume_m3" type="number" step="0.1" min="0" defaultValue={seed?.volume_m3 ?? ""} />
             </Field>
             <Field label={t("form.scheduledDate")}>
-              <Input name="scheduled_date" type="date" defaultValue={job?.scheduled_date ?? ""} />
+              <Input name="scheduled_date" type="date" defaultValue={seed?.scheduled_date ?? ""} />
             </Field>
             <div className="flex flex-wrap items-center gap-6 sm:col-span-2 lg:col-span-4">
               <Checkbox
@@ -232,7 +236,7 @@ export function JobForm({
               />
               <Checkbox
                 name="temperature_controlled"
-                defaultChecked={job?.temperature_controlled}
+                defaultChecked={seed?.temperature_controlled}
                 label={
                   <span className="inline-flex items-center gap-1.5">
                     <Snowflake className="h-4 w-4 text-sky-500" /> {t("form.temperature")}
@@ -240,7 +244,7 @@ export function JobForm({
                 }
               />
               {adr && (
-                <Input name="adr_un_number" defaultValue={job?.adr_un_number ?? ""} placeholder={t("form.unNumber")} className="w-40" />
+                <Input name="adr_un_number" defaultValue={seed?.adr_un_number ?? ""} placeholder={t("form.unNumber")} className="w-40" />
               )}
             </div>
           </CardBody>
@@ -279,7 +283,7 @@ export function JobForm({
               </Select>
             </Field>
             <Field label={t("form.notes")} className="sm:col-span-2" hint={t("form.notesHint")}>
-              <Textarea name="notes" defaultValue={job?.notes ?? ""} />
+              <Textarea name="notes" defaultValue={seed?.notes ?? ""} />
             </Field>
           </CardBody>
         </Card>
@@ -360,7 +364,7 @@ export function JobForm({
               </div>
             </Field>
             <Field label={t("form.cost", { currency: org.currency })} hint={t("form.costHint")}>
-              <Input name="cost_estimate" type="number" step="0.01" min="0" defaultValue={job?.cost_estimate ?? ""} />
+              <Input name="cost_estimate" type="number" step="0.01" min="0" defaultValue={seed?.cost_estimate ?? ""} />
             </Field>
 
             {state?.error && (
