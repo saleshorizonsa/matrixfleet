@@ -48,7 +48,7 @@ export function PricingSection() {
             <div className={cn("font-display text-xl font-semibold", plan.highlight ? "text-white" : "text-slate-900")}>{plan.name}</div>
             <p className={cn("mt-1 text-sm", plan.highlight ? "text-white/60" : "text-slate-500")}>{t(`desc.${plan.id}`)}</p>
             <div className="mt-6 flex items-baseline gap-1">
-              <span className="font-display text-5xl font-bold">{priceLabel(plan.price[currency], currency, locale)}</span>
+              <span className="font-display text-5xl font-bold">{priceLabel(m.priceOf(plan.id).price, currency, locale)}</span>
               <span className={cn("text-sm", plan.highlight ? "text-white/60" : "text-slate-500")}>{tb("perMonth")}</span>
             </div>
             <div className={cn("text-xs", plan.highlight ? "text-white/45" : "text-slate-400")}>{vatNote}</div>
@@ -65,7 +65,7 @@ export function PricingSection() {
                   <span>
                     {tb("includesVehicles", { n: plan.includedVehicles })}
                     <span className={cn("block text-xs", plan.highlight ? "text-white/55" : "text-slate-500")}>
-                      {tb("extraVehicle", { price: priceLabel(plan.extraVehiclePrice[currency], currency, locale) })}
+                      {tb("extraVehicle", { price: priceLabel(m.priceOf(plan.id).extra ?? 0, currency, locale) })}
                     </span>
                   </span>
                 ) : (

@@ -67,17 +67,6 @@ export const TRIAL_DAYS = 14;
 /** Vehicle cap during the free trial (trials get Growth features, but nothing is billed yet). */
 export const TRIAL_MAX_VEHICLES = 30;
 
-/**
- * Currency a company is billed in (server only — reads the Stripe price env vars). Its own currency once
- * the Stripe prices for it are configured (STRIPE_PRICE_STARTER_<CUR> etc.), otherwise GBP for GBP and
- * EUR for everything else, as before.
- */
-export function billingCurrency(currency: string): Currency {
-  if (currency === "GBP") return "GBP";
-  if (isPriceCurrency(currency) && PLANS.every((p) => envValue(`STRIPE_PRICE_${p.id.toUpperCase()}_${currency}`)?.startsWith("price_"))) return currency;
-  return "EUR";
-}
-
 /** Most vehicles a plan allows (Infinity when extra vehicles are billed instead of blocked). */
 export function maxVehicles(plan: Plan) {
   return plan.extraVehiclePrice ? Infinity : plan.includedVehicles;
@@ -88,16 +77,23 @@ export function extraVehicles(plan: Plan, vehicleCount: number) {
   return plan.extraVehiclePrice ? Math.max(0, vehicleCount - plan.includedVehicles) : 0;
 }
 
-/** Monthly cost (excl. VAT) for a fleet on a plan. */
-export function monthlyCost(plan: Plan, vehicleCount: number, currency: string) {
+/** Live price list from Matrix HQ: plan → currency → monthly price and extra-vehicle price (excl. VAT). */
+export type PriceBook = Record<Plan["id"], Record<string, { price: number; extra: number | null }>>;
+
+/** Monthly cost (excl. VAT) for a fleet on a plan; uses the live price list when given. */
+export function monthlyCost(plan: Plan, vehicleCount: number, currency: string, book?: PriceBook) {
   const cur = priceCurrency(currency);
-  return plan.price[cur] + extraVehicles(plan, vehicleCount) * (plan.extraVehiclePrice?.[cur] ?? 0);
+  const p = book?.[plan.id]?.[cur];
+  const base = p?.price ?? plan.price[cur];
+  const extra = p ? (p.extra ?? 0) : (plan.extraVehiclePrice?.[cur] ?? 0);
+  return base + extraVehicles(plan, vehicleCount) * extra;
 }
 
 /** Cheapest plan for a fleet of this size (e.g. Pro beats Growth with extras from ~28 vehicles). */
-export function planForFleet(vehicleCount: number, currency = "GBP"): Plan {
+export function planForFleet(vehicleCount: number, currency = "GBP", book?: PriceBook): Plan {
   const fits = PLANS.filter((p) => vehicleCount <= maxVehicles(p));
-  return fits.reduce((best, p) => (monthlyCost(p, vehicleCount, currency) < monthlyCost(best, vehicleCount, currency) ? p : best), fits[0]);
+  const cost = (p: Plan) => monthlyCost(p, vehicleCount, currency, book);
+  return fits.reduce((best, p) => (cost(p) < cost(best) ? p : best), fits[0]);
 }
 
 /** Limits that apply right now. A trial gets Growth features and users, capped at TRIAL_MAX_VEHICLES vehicles. */
@@ -121,40 +117,4 @@ export function isSubscriptionActive(org: Pick<Organization, "plan" | "subscript
 export function trialDaysLeft(org: Pick<Organization, "trial_ends_at">) {
   const ms = new Date(org.trial_ends_at).getTime() - Date.now();
   return Math.max(0, Math.ceil(ms / 86_400_000));
-}
-
-/** Raw env value, trimmed. */
-function envValue(name: string) {
-  const v = process.env[name]?.trim();
-  return v ? v : undefined;
-}
-
-/** Only real Stripe price ids count; anything else (e.g. an amount like "£39") is treated as not set. */
-function priceIdFromEnv(name: string) {
-  const v = envValue(name);
-  if (v && !v.startsWith("price_")) {
-    console.error(`[billing] ${name} is not a Stripe price id (must start with "price_"); plan disabled`);
-    return undefined;
-  }
-  return v;
-}
-
-/** True when a price variable is set but is not a Stripe price id (misconfiguration). */
-export function priceEnvInvalid(plan: Plan["id"], currency: string) {
-  const v = envValue(`STRIPE_PRICE_${plan.toUpperCase()}_${billingCurrency(currency)}`);
-  return !!v && !v.startsWith("price_");
-}
-
-/** Stripe price id for a plan's monthly base fee. */
-export function stripePriceId(plan: Plan["id"], currency: string) {
-  return priceIdFromEnv(`STRIPE_PRICE_${plan.toUpperCase()}_${billingCurrency(currency)}`);
-}
-
-/**
- * Stripe price id for one extra vehicle per month on a plan, e.g. STRIPE_PRICE_GROWTH_EXTRA_VEHICLE_GBP.
- * Pass `billedIn` (an existing subscription's currency) to match it exactly — Stripe can't mix currencies.
- */
-export function stripeExtraVehiclePriceId(plan: Plan["id"], currency: string, billedIn?: string) {
-  const cur = billedIn ? billedIn.toUpperCase() : billingCurrency(currency);
-  return priceIdFromEnv(`STRIPE_PRICE_${plan.toUpperCase()}_EXTRA_VEHICLE_${cur}`);
 }

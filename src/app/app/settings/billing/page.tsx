@@ -1,7 +1,8 @@
 import { getTranslations, getLocale } from "next-intl/server";
 import { CheckCircle2, CreditCard, Info, Sparkles } from "lucide-react";
 import { requireOffice, ADMIN_ROLES } from "@/lib/auth";
-import { PLANS, billingCurrency, extraVehicles, limitsFor, trialDaysLeft, isSubscriptionActive, stripePriceId } from "@/lib/plans";
+import { PLANS, priceCurrency, extraVehicles, limitsFor, trialDaysLeft, isSubscriptionActive } from "@/lib/plans";
+import { getPriceBook } from "@/lib/price-book";
 import { billingConfigured } from "@/lib/stripe";
 import { Badge, Card, CardBody, CardHeader } from "@/components/ui";
 import { SubmitButton } from "@/components/app/client";
@@ -24,7 +25,8 @@ export default async function BillingPage({
   const org = ctx.org;
   const isAdmin = ADMIN_ROLES.includes(ctx.membership.role);
   const configured = billingConfigured();
-  const cur = billingCurrency(org.currency);
+  const cur = priceCurrency(org.currency);
+  const book = await getPriceBook();
   const limits = limitsFor(org);
   const active = isSubscriptionActive(org);
 
@@ -84,9 +86,9 @@ export default async function BillingPage({
                   ? t("extraVehiclesBilled", {
                       n: extraVehicles(limits.plan, vehicles ?? 0),
                       included: limits.includedVehicles,
-                      price: priceLabel(limits.plan.extraVehiclePrice[cur], cur, locale),
+                      price: priceLabel(book[limits.plan.id][cur].extra ?? 0, cur, locale),
                     })
-                  : t("includedVehiclesNote", { included: limits.includedVehicles, price: priceLabel(limits.plan.extraVehiclePrice[cur], cur, locale) })}
+                  : t("includedVehiclesNote", { included: limits.includedVehicles, price: priceLabel(book[limits.plan.id][cur].extra ?? 0, cur, locale) })}
               </p>
             )}
             <UsageBar label={t("users")} used={users ?? 0} limit={limits.users} unlimited={t("unlimited")} />
@@ -115,7 +117,7 @@ export default async function BillingPage({
         <div className="grid gap-5 md:grid-cols-3">
           {PLANS.map((plan) => {
             const isCurrent = org.plan === plan.id;
-            const purchasable = configured && !!stripePriceId(plan.id, org.currency);
+            const purchasable = configured && !!book[plan.id][cur];
             return (
               <Card
                 key={plan.id}
@@ -128,7 +130,7 @@ export default async function BillingPage({
                 )}
                 <div className="font-display text-lg font-semibold">{plan.name}</div>
                 <div className="mt-2 flex items-baseline gap-1">
-                  <span className="font-display text-4xl font-bold">{priceLabel(plan.price[cur], cur, locale)}</span>
+                  <span className="font-display text-4xl font-bold">{priceLabel(book[plan.id][cur].price, cur, locale)}</span>
                   <span className="text-sm text-slate-500">{t("perMonth")}</span>
                 </div>
                 <div className="text-xs text-slate-500">{t("exclVat")}</div>
@@ -138,7 +140,7 @@ export default async function BillingPage({
                     {plan.extraVehiclePrice ? (
                       <span>
                         {t("includesVehicles", { n: plan.includedVehicles })}
-                        <span className="block text-xs text-slate-500">{t("extraVehicle", { price: priceLabel(plan.extraVehiclePrice[cur], cur, locale) })}</span>
+                        <span className="block text-xs text-slate-500">{t("extraVehicle", { price: priceLabel(book[plan.id][cur].extra ?? 0, cur, locale) })}</span>
                       </span>
                     ) : (
                       t("upToVehicles", { n: plan.includedVehicles })

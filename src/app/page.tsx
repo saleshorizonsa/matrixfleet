@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { cookies, headers } from "next/headers";
 import { MARKET_COOKIE, resolveMarket } from "@/lib/market";
+import { getPriceBook } from "@/lib/price-book";
 import { MarketProvider } from "@/components/landing/market";
 import { THEME_COOKIE, parseTheme } from "@/lib/theme";
 import { getTranslations } from "next-intl/server";
@@ -37,7 +38,7 @@ export default async function LandingPage() {
   const market = resolveMarket(jar.get(MARKET_COOKIE)?.value, (await headers()).get("x-vercel-ip-country"));
 
   return (
-    <MarketProvider initial={market}>
+    <MarketProvider initial={market} prices={await getPriceBook()}>
     <div className="bg-card">
       <LandingNav theme={parseTheme(jar.get(THEME_COOKIE)?.value)} />
 

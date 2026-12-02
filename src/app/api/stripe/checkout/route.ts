@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { getContext, ADMIN_ROLES } from "@/lib/auth";
-import { PLANS, extraVehicles, priceEnvInvalid, stripeExtraVehiclePriceId, stripePriceId } from "@/lib/plans";
+import { PLANS, extraVehicles, priceCurrency } from "@/lib/plans";
+import { activePrice, ensureStripePrices } from "@/lib/price-book";
 import { billingConfigured, getStripe } from "@/lib/stripe";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { audit } from "@/lib/audit";
@@ -22,24 +23,25 @@ export async function POST(request: NextRequest) {
   const form = await request.formData();
   const planId = String(form.get("plan") ?? "");
   const plan = PLANS.find((p) => p.id === planId);
-  const price = plan ? stripePriceId(plan.id, ctx.org.currency) : undefined;
-  if (!plan || !price) {
-    back.searchParams.set("error", plan && priceEnvInvalid(plan.id, ctx.org.currency) ? "price_invalid" : "price_missing");
+  // customers are billed in their own currency, at today's price from Matrix HQ
+  const row = plan ? await activePrice(plan.id, priceCurrency(ctx.org.currency)) : null;
+  if (!plan || !row) {
+    back.searchParams.set("error", "price_missing");
     return NextResponse.redirect(back, { status: 303 });
   }
 
   // Growth and Pro bill each vehicle above the included ones; charge for the current fleet from day one.
   const { count: vehicleCount } = await ctx.supabase.from("hl_vehicles").select("id", { count: "exact", head: true }).eq("org_id", ctx.org.id);
   const extra = extraVehicles(plan, vehicleCount ?? 0);
-  const extraPrice = stripeExtraVehiclePriceId(plan.id, ctx.org.currency);
-  if (extra > 0 && !extraPrice) {
-    back.searchParams.set("error", "price_missing");
-    return NextResponse.redirect(back, { status: 303 });
-  }
-  const lineItems = [{ price, quantity: 1 }, ...(extra > 0 ? [{ price: extraPrice!, quantity: extra }] : [])];
 
   try {
   const stripe = getStripe();
+  const priced = await ensureStripePrices(row, stripe);
+  if (extra > 0 && !priced.stripe_extra_price_id) {
+    back.searchParams.set("error", "price_missing");
+    return NextResponse.redirect(back, { status: 303 });
+  }
+  const lineItems = [{ price: priced.stripe_price_id!, quantity: 1 }, ...(extra > 0 ? [{ price: priced.stripe_extra_price_id!, quantity: extra }] : [])];
   let customerId = ctx.org.stripe_customer_id;
   if (!customerId) {
     const customer = await stripe.customers.create({

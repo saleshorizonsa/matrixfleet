@@ -10,8 +10,14 @@ async function syncSubscription(sub: Stripe.Subscription, fallbackOrgId?: string
   const admin = createAdminClient();
   const customerId = typeof sub.customer === "string" ? sub.customer : sub.customer.id;
   // the base plan line (a Pro subscription may also carry an "extra vehicles" line)
-  const item = sub.items.data.find((i) => !isExtraVehiclePrice(i.price?.id)) ?? sub.items.data[0];
-  const plan = planFromSubscription(sub) ?? (sub.metadata?.plan as "starter" | "growth" | "pro" | undefined) ?? null;
+  let item = sub.items.data[0];
+  for (const i of sub.items.data) {
+    if (!(await isExtraVehiclePrice(i.price?.id))) {
+      item = i;
+      break;
+    }
+  }
+  const plan = (await planFromSubscription(sub)) ?? (sub.metadata?.plan as "starter" | "growth" | "pro" | undefined) ?? null;
   const periodEnd = item?.current_period_end ? new Date(item.current_period_end * 1000).toISOString() : null;
   const ended = sub.status === "canceled" || sub.status === "incomplete_expired";
 

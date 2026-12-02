@@ -5,25 +5,34 @@ import { ChevronDown } from "lucide-react";
 import { MARKET_COOKIE, MARKET_GROUPS, flag, marketInfo } from "@/lib/market";
 import { intlLocale } from "@/lib/format";
 import { cn } from "@/lib/utils";
+import { PLANS, type PriceBook } from "@/lib/plans";
 
-type Ctx = { country: string; setCountry: (code: string) => void };
+type Ctx = { country: string; setCountry: (code: string) => void; prices?: PriceBook };
 const MarketContext = React.createContext<Ctx>({ country: "GB", setCountry: () => {} });
 
 /** Holds the visitor's chosen country for the landing page; the server passes the detected/saved one. */
-export function MarketProvider({ initial, children }: { initial: string; children: React.ReactNode }) {
+export function MarketProvider({ initial, prices, children }: { initial: string; prices?: PriceBook; children: React.ReactNode }) {
   const [country, setState] = React.useState(initial);
   const setCountry = React.useCallback((code: string) => {
     setState(code);
     // preference cookie (1 year): read by the landing page and pre-fills the sign-up country
     document.cookie = `${MARKET_COOKIE}=${code}; path=/; max-age=31536000; samesite=lax${location.protocol === "https:" ? "; secure" : ""}`;
   }, []);
-  const value = React.useMemo(() => ({ country, setCountry }), [country, setCountry]);
+  const value = React.useMemo(() => ({ country, setCountry, prices }), [country, setCountry, prices]);
   return <MarketContext.Provider value={value}>{children}</MarketContext.Provider>;
 }
 
 export function useMarket() {
-  const { country, setCountry } = React.useContext(MarketContext);
-  return { ...marketInfo(country), setCountry };
+  const { country, setCountry, prices } = React.useContext(MarketContext);
+  const info = marketInfo(country);
+  /** Live price of a plan in this market's currency (falls back to the built-in list). */
+  const priceOf = (planId: string) => {
+    const live = prices?.[planId as keyof PriceBook]?.[info.priceCurrency];
+    if (live) return live;
+    const p = PLANS.find((x) => x.id === planId)!;
+    return { price: p.price[info.priceCurrency], extra: p.extraVehiclePrice?.[info.priceCurrency] ?? null };
+  };
+  return { ...info, setCountry, prices, priceOf };
 }
 
 /** Localised country name (falls back to the English name). */

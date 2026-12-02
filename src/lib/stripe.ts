@@ -1,6 +1,7 @@
 import "server-only";
 import Stripe from "stripe";
-import { PLANS, PRICE_CURRENCIES, extraVehicles, stripeExtraVehiclePriceId, type Plan } from "@/lib/plans";
+import { PLANS, extraVehicles, type Plan } from "@/lib/plans";
+import { activePrice, ensureStripePrices, priceInfo } from "@/lib/price-book";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { logError } from "@/lib/safe-log";
 
@@ -21,27 +22,16 @@ export function getStripe(): Stripe {
   return _stripe;
 }
 
-/** Reverse-map a Stripe price id to our plan id using the STRIPE_PRICE_* env vars. */
-export function planFromPriceId(priceId: string | null | undefined): Plan["id"] | null {
-  if (!priceId) return null;
-  for (const plan of PLANS) {
-    for (const cur of PRICE_CURRENCIES) {
-      if (process.env[`STRIPE_PRICE_${plan.id.toUpperCase()}_${cur}`] === priceId) return plan.id;
-    }
-  }
-  return null;
-}
-
-/** True when the price id is one of the per-extra-vehicle prices (any plan, any currency). */
-export function isExtraVehiclePrice(priceId: string | null | undefined) {
-  return !!priceId && PLANS.some((p) => PRICE_CURRENCIES.some((cur) => stripeExtraVehiclePriceId(p.id, cur, cur) === priceId));
+/** True when the price id is a per-extra-vehicle price (any plan, currency or price version). */
+export async function isExtraVehiclePrice(priceId: string | null | undefined) {
+  return (await priceInfo(priceId))?.extra ?? false;
 }
 
 /** The plan of a subscription, looking past the extra-vehicle line item. */
-export function planFromSubscription(sub: Stripe.Subscription): Plan["id"] | null {
+export async function planFromSubscription(sub: Stripe.Subscription): Promise<Plan["id"] | null> {
   for (const item of sub.items.data) {
-    const plan = planFromPriceId(item.price?.id);
-    if (plan) return plan;
+    const info = await priceInfo(item.price?.id);
+    if (info && !info.extra) return info.plan;
   }
   return null;
 }
@@ -49,7 +39,8 @@ export function planFromSubscription(sub: Stripe.Subscription): Plan["id"] | nul
 /**
  * Keep the "extra vehicles" line on a Growth or Pro subscription equal to the fleet size above the
  * included vehicles. Adds, updates or removes the line item; Stripe prorates the difference.
- * Also swaps the line to the right price when the plan changes (Growth £9 → Pro £7).
+ * A subscriber keeps the extra-vehicle price they signed up at (only the quantity changes); the line
+ * moves to the current price only when the plan itself changes (Growth → Pro).
  * Safe to call any time: it does nothing when billing is off, there is no paid subscription,
  * or the line is already right. Never throws.
  */
@@ -71,27 +62,39 @@ export async function syncExtraVehicles(orgId: string): Promise<{ extra: number;
     const stripe = getStripe();
     const sub = await stripe.subscriptions.retrieve(org.stripe_subscription_id);
     if (["canceled", "incomplete_expired"].includes(sub.status)) return null;
-    // the extra-vehicle line must be in the subscription's own currency
-    const extraPrice = plan ? stripeExtraVehiclePriceId(plan.id, org.currency, sub.currency) : undefined;
-    const item = sub.items.data.find((i) => isExtraVehiclePrice(i.price?.id));
+    let item: Stripe.SubscriptionItem | undefined;
+    let itemPlan: string | null = null;
+    for (const i of sub.items.data) {
+      const info = await priceInfo(i.price?.id);
+      if (info?.extra) {
+        item = i;
+        itemPlan = info.plan;
+        break;
+      }
+    }
 
-    if (extra > 0 && !extraPrice) {
-      console.error(`[billing] STRIPE_PRICE_${plan?.id.toUpperCase()}_EXTRA_VEHICLE_* is not set; extra vehicles are not billed`);
-      return { extra, changed: false };
-    }
-    if (extra > 0 && !item) {
-      await stripe.subscriptionItems.create({ subscription: sub.id, price: extraPrice!, quantity: extra });
+    if (extra > 0 && item && itemPlan === plan?.id) {
+      // same plan: keep the subscriber's price, only correct the quantity
+      if (item.quantity === extra) return { extra, changed: false };
+      await stripe.subscriptionItems.update(item.id, { quantity: extra });
       return { extra, changed: true };
     }
-    if (extra > 0 && item && (item.quantity !== extra || item.price?.id !== extraPrice)) {
-      await stripe.subscriptionItems.update(item.id, { price: extraPrice!, quantity: extra });
-      return { extra, changed: true };
-    }
-    if (extra === 0 && item) {
+    if (extra === 0) {
+      if (!item) return { extra, changed: false };
       await stripe.subscriptionItems.del(item.id);
       return { extra, changed: true };
     }
-    return { extra, changed: false };
+
+    // new line, or the plan changed: use today's extra-vehicle price in the subscription's own currency
+    const row = plan ? await activePrice(plan.id, sub.currency.toUpperCase()) : null;
+    const extraPrice = row ? (await ensureStripePrices(row, stripe)).stripe_extra_price_id : null;
+    if (!extraPrice) {
+      console.error(`[billing] no extra-vehicle price for ${plan?.id} in ${sub.currency}; extra vehicles are not billed`);
+      return { extra, changed: false };
+    }
+    if (item) await stripe.subscriptionItems.update(item.id, { price: extraPrice, quantity: extra });
+    else await stripe.subscriptionItems.create({ subscription: sub.id, price: extraPrice, quantity: extra });
+    return { extra, changed: true };
   } catch (err) {
     logError("[billing] syncExtraVehicles failed", err);
     return null;

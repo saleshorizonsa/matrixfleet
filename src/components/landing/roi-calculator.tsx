@@ -29,8 +29,8 @@ export function RoiCalculator() {
   const hoursSaved = (jobs * minutesPerJob * 0.7) / 60;
   const adminSaving = hoursSaved * hourly;
   const invoiceSpeedup = jobs * hourly * 0.05; // faster invoicing / fewer missed charges per job (≈ £0.90 at £18/h)
-  const plan = planForFleet(vehicles, currency);
-  const cost = monthlyCost(plan, vehicles, currency);
+  const plan = planForFleet(vehicles, currency, market.prices);
+  const cost = monthlyCost(plan, vehicles, currency, market.prices);
   const net = adminSaving + invoiceSpeedup - cost;
   const m = (v: number) => priceLabel(v >= 100 ? Math.round(v) : Math.round(v * 10) / 10, currency, locale);
   const symbol = new Intl.NumberFormat(locale, { style: "currency", currency }).formatToParts(0).find((x) => x.type === "currency")?.value ?? currency;

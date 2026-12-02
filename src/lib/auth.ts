@@ -1,7 +1,8 @@
 import "server-only";
 import { cache } from "react";
-import { redirect } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
+import { createAdminClient } from "@/lib/supabase/admin";
 import type { Driver, Membership, Organization, Role } from "@/lib/types";
 
 export interface AppContext {
@@ -34,7 +35,7 @@ export const getContext = cache(async (): Promise<AppContext> => {
     .order("created_at", { ascending: true })
     .limit(1)
     .maybeSingle<Membership>();
-  if (!membership) redirect("/onboarding");
+  if (!membership) redirect((await isPlatformAdmin(auth.user.id)) ? "/hq" : "/onboarding");
 
   const { data: org } = await supabase
     .from("hl_organizations")
@@ -75,4 +76,18 @@ export async function requireDriver() {
 
 export function canManage(role: Role) {
   return ADMIN_ROLES.includes(role);
+}
+
+/** Matrix Infotech staff allowed into Matrix HQ (hl_platform_admins; readable by the service role only). */
+export const isPlatformAdmin = cache(async (userId: string) => {
+  const { data, error } = await createAdminClient().from("hl_platform_admins").select("user_id").eq("user_id", userId).maybeSingle();
+  return !error && !!data;
+});
+
+/** For /hq pages and actions. Anyone else gets a plain 404, so the area isn't advertised. */
+export async function requirePlatformAdmin() {
+  const user = await getUser();
+  if (!user) redirect("/login?next=/hq");
+  if (!(await isPlatformAdmin(user.id))) notFound();
+  return { id: user.id, email: user.email ?? "" };
 }
