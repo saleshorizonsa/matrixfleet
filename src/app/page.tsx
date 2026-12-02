@@ -1,5 +1,7 @@
 import Link from "next/link";
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
+import { MARKET_COOKIE, resolveMarket } from "@/lib/market";
+import { MarketProvider } from "@/components/landing/market";
 import { THEME_COOKIE, parseTheme } from "@/lib/theme";
 import { getTranslations } from "next-intl/server";
 import {
@@ -31,10 +33,13 @@ const FAQ = ["q1", "q2", "q9", "q3", "q4", "q5", "q6", "q7", "q8"] as const;
 
 export default async function LandingPage() {
   const t = await getTranslations("landing");
+  const jar = await cookies();
+  const market = resolveMarket(jar.get(MARKET_COOKIE)?.value, (await headers()).get("x-vercel-ip-country"));
 
   return (
+    <MarketProvider initial={market}>
     <div className="bg-card">
-      <LandingNav theme={parseTheme((await cookies()).get(THEME_COOKIE)?.value)} />
+      <LandingNav theme={parseTheme(jar.get(THEME_COOKIE)?.value)} />
 
       {/* ------------------------------------------------------------ hero */}
       <section className="relative overflow-hidden bg-ink-900 pb-20 pt-32 sm:pt-36 lg:pb-28">
@@ -241,6 +246,7 @@ export default async function LandingPage() {
 
       <LandingFooter />
     </div>
+    </MarketProvider>
   );
 }
 

@@ -1,6 +1,17 @@
 import type { Organization, PlanId } from "./types";
 
-export type Currency = "GBP" | "EUR";
+/** Currencies with a fixed price list (every currency a company can use in MatrixFleet). */
+export const PRICE_CURRENCIES = ["GBP", "EUR", "PLN", "SEK", "DKK", "CZK", "HUF", "RON", "NOK", "CHF", "SAR", "AED", "BHD", "OMR", "QAR", "KWD"] as const;
+export type Currency = (typeof PRICE_CURRENCIES)[number];
+
+export function isPriceCurrency(c: string | null | undefined): c is Currency {
+  return !!c && (PRICE_CURRENCIES as readonly string[]).includes(c);
+}
+
+/** Currency the price list is shown in: the company's own currency when we have prices for it, else EUR. */
+export function priceCurrency(currency: string | null | undefined): Currency {
+  return isPriceCurrency(currency) ? currency : "EUR";
+}
 
 export interface Plan {
   id: Exclude<PlanId, "trial">;
@@ -20,7 +31,8 @@ export const PLANS: Plan[] = [
   {
     id: "starter",
     name: "Starter",
-    price: { GBP: 39, EUR: 45 },
+    // prettier-ignore
+    price: { GBP: 39, EUR: 45, PLN: 189, SEK: 499, DKK: 339, CZK: 1129, HUF: 17900, RON: 229, NOK: 529, CHF: 42, SAR: 189, AED: 179, BHD: 19, OMR: 19, QAR: 179, KWD: 15 },
     includedVehicles: 3,
     extraVehiclePrice: null,
     users: 3,
@@ -29,9 +41,11 @@ export const PLANS: Plan[] = [
   {
     id: "growth",
     name: "Growth",
-    price: { GBP: 119, EUR: 139 },
+    // prettier-ignore
+    price: { GBP: 119, EUR: 139, PLN: 589, SEK: 1549, DKK: 1039, CZK: 3479, HUF: 55900, RON: 699, NOK: 1619, CHF: 129, SAR: 569, AED: 559, BHD: 57, OMR: 59, QAR: 549, KWD: 47 },
     includedVehicles: 10,
-    extraVehiclePrice: { GBP: 9, EUR: 10 },
+    // prettier-ignore
+    extraVehiclePrice: { GBP: 9, EUR: 10, PLN: 45, SEK: 109, DKK: 75, CZK: 249, HUF: 3990, RON: 49, NOK: 119, CHF: 9, SAR: 39, AED: 39, BHD: 4, OMR: 4, QAR: 39, KWD: 3.5 },
     users: 10,
     features: ["f_everythingStarter", "f_dispatch", "f_liveMap", "f_compliance", "f_cmr", "f_reports"],
     highlight: true,
@@ -39,9 +53,11 @@ export const PLANS: Plan[] = [
   {
     id: "pro",
     name: "Pro",
-    price: { GBP: 279, EUR: 325 },
+    // prettier-ignore
+    price: { GBP: 279, EUR: 325, PLN: 1379, SEK: 3599, DKK: 2429, CZK: 8129, HUF: 129900, RON: 1629, NOK: 3779, CHF: 305, SAR: 1339, AED: 1299, BHD: 135, OMR: 137, QAR: 1289, KWD: 109 },
     includedVehicles: 30,
-    extraVehiclePrice: { GBP: 7, EUR: 8 },
+    // prettier-ignore
+    extraVehiclePrice: { GBP: 7, EUR: 8, PLN: 35, SEK: 89, DKK: 59, CZK: 199, HUF: 3190, RON: 39, NOK: 95, CHF: 7, SAR: 32, AED: 32, BHD: 3.5, OMR: 3.5, QAR: 32, KWD: 3 },
     users: Infinity,
     features: ["f_everythingGrowth", "f_audit", "f_priority", "f_api"],
   },
@@ -51,8 +67,15 @@ export const TRIAL_DAYS = 14;
 /** Vehicle cap during the free trial (trials get Growth features, but nothing is billed yet). */
 export const TRIAL_MAX_VEHICLES = 30;
 
+/**
+ * Currency a company is billed in (server only — reads the Stripe price env vars). Its own currency once
+ * the Stripe prices for it are configured (STRIPE_PRICE_STARTER_<CUR> etc.), otherwise GBP for GBP and
+ * EUR for everything else, as before.
+ */
 export function billingCurrency(currency: string): Currency {
-  return currency === "GBP" ? "GBP" : "EUR";
+  if (currency === "GBP") return "GBP";
+  if (isPriceCurrency(currency) && PLANS.every((p) => envValue(`STRIPE_PRICE_${p.id.toUpperCase()}_${currency}`)?.startsWith("price_"))) return currency;
+  return "EUR";
 }
 
 /** Most vehicles a plan allows (Infinity when extra vehicles are billed instead of blocked). */
@@ -67,7 +90,7 @@ export function extraVehicles(plan: Plan, vehicleCount: number) {
 
 /** Monthly cost (excl. VAT) for a fleet on a plan. */
 export function monthlyCost(plan: Plan, vehicleCount: number, currency: string) {
-  const cur = billingCurrency(currency);
+  const cur = priceCurrency(currency);
   return plan.price[cur] + extraVehicles(plan, vehicleCount) * (plan.extraVehiclePrice?.[cur] ?? 0);
 }
 
@@ -127,7 +150,11 @@ export function stripePriceId(plan: Plan["id"], currency: string) {
   return priceIdFromEnv(`STRIPE_PRICE_${plan.toUpperCase()}_${billingCurrency(currency)}`);
 }
 
-/** Stripe price id for one extra vehicle per month on a plan, e.g. STRIPE_PRICE_GROWTH_EXTRA_VEHICLE_GBP. */
-export function stripeExtraVehiclePriceId(plan: Plan["id"], currency: string) {
-  return priceIdFromEnv(`STRIPE_PRICE_${plan.toUpperCase()}_EXTRA_VEHICLE_${billingCurrency(currency)}`);
+/**
+ * Stripe price id for one extra vehicle per month on a plan, e.g. STRIPE_PRICE_GROWTH_EXTRA_VEHICLE_GBP.
+ * Pass `billedIn` (an existing subscription's currency) to match it exactly — Stripe can't mix currencies.
+ */
+export function stripeExtraVehiclePriceId(plan: Plan["id"], currency: string, billedIn?: string) {
+  const cur = billedIn ? billedIn.toUpperCase() : billingCurrency(currency);
+  return priceIdFromEnv(`STRIPE_PRICE_${plan.toUpperCase()}_EXTRA_VEHICLE_${cur}`);
 }

@@ -221,5 +221,18 @@
     "trust3": "Płatności zabezpieczone przez Stripe",
     "rights": "Wszelkie prawa zastrzeżone.",
     "registered": "Matrix Infotech Ltd · Zarejestrowana w Anglii i Walii, numer spółki {number} · Siedziba: {address}"
+  },
+  "market": {
+    "label": "Kraj i waluta",
+    "regions": {
+      "uk": "Wielka Brytania",
+      "eu": "Unia Europejska",
+      "europe": "Pozostała Europa",
+      "gcc": "Zatoka Perska (GCC)"
+    },
+    "pricesFor": "Ceny dla kraju {country} w {currency}",
+    "vatUk": "Bez VAT ({rate}%)",
+    "vatReverse": "Bez VAT — odwrotne obciążenie: Twoja firma rozlicza {rate}% VAT w kraju {country}",
+    "noVat": "W kraju {country} nie ma VAT"
   }
 }

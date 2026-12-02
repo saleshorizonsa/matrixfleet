@@ -221,5 +221,18 @@
     "trust3": "Pagos protegidos por Stripe",
     "rights": "Todos los derechos reservados.",
     "registered": "Matrix Infotech Ltd · Registrada en Inglaterra y Gales, número de sociedad {number} · Domicilio social: {address}"
+  },
+  "market": {
+    "label": "País y moneda",
+    "regions": {
+      "uk": "Reino Unido",
+      "eu": "Unión Europea",
+      "europe": "Resto de Europa",
+      "gcc": "Golfo (CCG)"
+    },
+    "pricesFor": "Precios para {country} en {currency}",
+    "vatUk": "IVA no incluido ({rate} %)",
+    "vatReverse": "IVA no incluido — inversión del sujeto pasivo: tu empresa declara el {rate} % de IVA en {country}",
+    "noVat": "En {country} no se aplica IVA"
   }
 }

@@ -8,7 +8,7 @@ import { Checkbox, Field, Input, Select } from "@/components/ui";
 import { SubmitButton } from "@/components/app/client";
 import { COUNTRIES } from "@/lib/countries";
 
-export function SignupForm({ plan }: { plan?: string }) {
+export function SignupForm({ plan, country }: { plan?: string; country: string }) {
   const t = useTranslations("auth");
   const [state, action] = React.useActionState(signUp, undefined);
 
@@ -39,7 +39,7 @@ export function SignupForm({ plan }: { plan?: string }) {
           </Field>
         </div>
         <Field label={t("country")}>
-          <Select name="country" defaultValue="GB">
+          <Select name="country" defaultValue={country}>
             {COUNTRIES.map((c) => (
               <option key={c.code} value={c.code}>
                 {c.name}

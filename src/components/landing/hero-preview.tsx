@@ -3,6 +3,7 @@ import * as React from "react";
 import { useTranslations } from "next-intl";
 import { CheckCircle2, MapPin, PenLine, Truck } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useMarket } from "./market";
 
 /**
  * Interactive product preview: a stylised live map of routes with trucks
@@ -10,35 +11,112 @@ import { cn } from "@/lib/utils";
  * dispatch feed whose jobs progress through statuses.
  */
 
-const CITIES = [
-  { id: "gla", name: "Glasgow", x: 150, y: 70 },
-  { id: "man", name: "Manchester", x: 190, y: 150 },
-  { id: "bhm", name: "Birmingham", x: 205, y: 195 },
-  { id: "lon", name: "London", x: 250, y: 235 },
-  { id: "dub", name: "Dublin", x: 85, y: 150 },
-  { id: "par", name: "Paris", x: 300, y: 320 },
-  { id: "rtm", name: "Rotterdam", x: 365, y: 220 },
-  { id: "fra", name: "Frankfurt", x: 450, y: 285 },
-  { id: "waw", name: "Warsaw", x: 610, y: 205 },
-  { id: "mad", name: "Madrid", x: 175, y: 470 },
-  { id: "lyo", name: "Lyon", x: 345, y: 395 },
+type City = { id: string; name: string; x: number; y: number };
+type RouteLine = { id: string; d: string; colour: string; dur: string };
+type Job = { from: string; to: string; driver: string };
+type MapData = { cities: City[]; routes: RouteLine[]; land: string[] };
+
+const EUROPE: MapData = {
+  cities: [
+    { id: "gla", name: "Glasgow", x: 150, y: 70 },
+    { id: "man", name: "Manchester", x: 190, y: 150 },
+    { id: "bhm", name: "Birmingham", x: 205, y: 195 },
+    { id: "lon", name: "London", x: 250, y: 235 },
+    { id: "dub", name: "Dublin", x: 85, y: 150 },
+    { id: "par", name: "Paris", x: 300, y: 320 },
+    { id: "rtm", name: "Rotterdam", x: 365, y: 220 },
+    { id: "fra", name: "Frankfurt", x: 450, y: 285 },
+    { id: "waw", name: "Warsaw", x: 610, y: 205 },
+    { id: "mad", name: "Madrid", x: 175, y: 470 },
+    { id: "lyo", name: "Lyon", x: 345, y: 395 },
+  ],
+  routes: [
+    { id: "r1", d: "M250 235 C 235 205, 215 200, 205 195 S 195 165, 190 150 S 165 95, 150 70", colour: "#22D3EE", dur: "11s" },
+    { id: "r2", d: "M250 235 C 270 270, 290 290, 300 320 S 330 370, 345 395", colour: "#5F8EFF", dur: "9s" },
+    { id: "r3", d: "M365 220 C 400 240, 430 260, 450 285 S 560 215, 610 205", colour: "#38BDF8", dur: "13s" },
+    { id: "r4", d: "M300 320 C 260 380, 220 420, 175 470", colour: "#F59E0B", dur: "10s" },
+    { id: "r5", d: "M190 150 C 150 150, 120 150, 85 150", colour: "#22D3EE", dur: "7s" },
+    { id: "r6", d: "M250 235 C 290 225, 330 215, 365 220", colour: "#5F8EFF", dur: "6s" },
+  ],
+  land: [
+    "M120 40 C 170 30, 205 70, 215 120 S 270 200, 275 245 S 220 265, 190 250 S 160 200, 150 160 S 110 80, 120 40Z",
+    "M60 120 C 95 110, 115 140, 105 175 S 60 190, 50 160Z",
+    "M280 300 C 340 250, 420 200, 520 170 S 680 160, 690 230 S 640 360, 560 400 S 420 470, 330 500 S 130 520, 120 450 S 220 350, 280 300Z",
+  ],
+};
+
+/** Arabian Peninsula, roughly to scale (x = (lon − 34) × 26, y = (32 − lat) × 26). */
+const GCC: MapData = {
+  cities: [
+    { id: "kwi", name: "Kuwait City", x: 363, y: 68 },
+    { id: "bah", name: "Manama", x: 436, y: 124 },
+    { id: "dmm", name: "Dammam", x: 419, y: 146 },
+    { id: "doh", name: "Doha", x: 456, y: 174 },
+    { id: "ruh", name: "Riyadh", x: 330, y: 190 },
+    { id: "med", name: "Medina", x: 146, y: 195 },
+    { id: "jed", name: "Jeddah", x: 135, y: 273 },
+    { id: "dxb", name: "Dubai", x: 553, y: 172 },
+    { id: "auh", name: "Abu Dhabi", x: 530, y: 204 },
+    { id: "mct", name: "Muscat", x: 630, y: 222 },
+  ],
+  routes: [
+    { id: "g1", d: "M330 190 C 360 175, 390 160, 419 146", colour: "#22D3EE", dur: "8s" },
+    { id: "g2", d: "M135 273 C 190 250, 270 215, 330 190", colour: "#5F8EFF", dur: "12s" },
+    { id: "g3", d: "M553 172 C 575 190, 605 205, 630 222", colour: "#38BDF8", dur: "7s" },
+    { id: "g4", d: "M530 204 C 470 215, 400 205, 330 190", colour: "#F59E0B", dur: "11s" },
+    { id: "g5", d: "M330 190 C 345 150, 355 110, 363 68", colour: "#22D3EE", dur: "10s" },
+    { id: "g6", d: "M419 146 C 430 160, 445 168, 456 174", colour: "#5F8EFF", dur: "6s" },
+  ],
+  land: [
+    "M300 40 C 330 50, 355 55, 368 62 C 390 95, 405 125, 422 142 C 440 150, 452 150, 462 160 C 470 175, 466 190, 458 198 C 490 205, 520 200, 545 182 C 565 165, 585 150, 600 145 C 615 175, 650 200, 690 240 C 680 290, 640 330, 600 370 C 540 410, 470 440, 380 460 C 320 470, 270 465, 235 450 C 200 400, 165 330, 130 280 C 100 220, 70 160, 40 90 C 60 60, 140 45, 210 42 Z",
+  ],
+};
+
+/** Local lanes per market, shown first in the sample dispatch feed. */
+const JOBS: Record<string, Job[]> = {
+  GB: [{ from: "London", to: "Glasgow", driver: "Sam K." }, { from: "Manchester", to: "Dublin", driver: "Aoife B." }],
+  IE: [{ from: "Dublin", to: "Cork", driver: "Ciarán M." }, { from: "Dublin", to: "Manchester", driver: "Aoife B." }],
+  DE: [{ from: "Hamburg", to: "München", driver: "Jonas W." }, { from: "Duisburg", to: "Rotterdam", driver: "Leon S." }],
+  AT: [{ from: "Wien", to: "Salzburg", driver: "Lukas H." }, { from: "Linz", to: "München", driver: "Jonas W." }],
+  FR: [{ from: "Lyon", to: "Paris", driver: "Hugo M." }, { from: "Paris", to: "Madrid", driver: "Luis G." }],
+  ES: [{ from: "Madrid", to: "Barcelona", driver: "Lucía R." }, { from: "Valencia", to: "Lyon", driver: "Pablo S." }],
+  IT: [{ from: "Milano", to: "Roma", driver: "Marco B." }, { from: "Torino", to: "Lyon", driver: "Giulia F." }],
+  NL: [{ from: "Rotterdam", to: "Frankfurt", driver: "Daan V." }, { from: "Venlo", to: "Antwerpen", driver: "Sanne B." }],
+  BE: [{ from: "Antwerpen", to: "Paris", driver: "Wout D." }, { from: "Liège", to: "Köln", driver: "Elise M." }],
+  PL: [{ from: "Warszawa", to: "Poznań", driver: "Marta W." }, { from: "Wrocław", to: "Berlin", driver: "Piotr K." }],
+  SA: [{ from: "Riyadh", to: "Dammam", driver: "Faisal A." }, { from: "Jeddah", to: "Riyadh", driver: "Omar S." }],
+  AE: [{ from: "Dubai", to: "Abu Dhabi", driver: "Rashid M." }, { from: "Jebel Ali", to: "Muscat", driver: "Imran K." }],
+  QA: [{ from: "Doha", to: "Mesaieed", driver: "Khalid N." }, { from: "Doha", to: "Riyadh", driver: "Faisal A." }],
+  KW: [{ from: "Kuwait City", to: "Shuwaikh Port", driver: "Yousef A." }, { from: "Kuwait City", to: "Dammam", driver: "Hamad R." }],
+  BH: [{ from: "Manama", to: "Dammam", driver: "Ali H." }, { from: "Khalifa Bin Salman Port", to: "Riyadh", driver: "Omar S." }],
+  OM: [{ from: "Muscat", to: "Sohar", driver: "Salim B." }, { from: "Muscat", to: "Dubai", driver: "Rashid M." }],
+};
+const DEFAULT_EUROPE: Job[] = [
+  { from: "Rotterdam", to: "Warsaw", driver: "Marta W." },
+  { from: "Paris", to: "Madrid", driver: "Luis G." },
+  { from: "London", to: "Glasgow", driver: "Sam K." },
+  { from: "Frankfurt", to: "Lyon", driver: "Nina S." },
+];
+const DEFAULT_GCC: Job[] = [
+  { from: "Riyadh", to: "Dammam", driver: "Faisal A." },
+  { from: "Dubai", to: "Abu Dhabi", driver: "Rashid M." },
+  { from: "Jeddah", to: "Riyadh", driver: "Omar S." },
+  { from: "Doha", to: "Riyadh", driver: "Khalid N." },
 ];
 
-const ROUTES = [
-  { id: "r1", d: "M250 235 C 235 205, 215 200, 205 195 S 195 165, 190 150 S 165 95, 150 70", colour: "#22D3EE", dur: "11s" },
-  { id: "r2", d: "M250 235 C 270 270, 290 290, 300 320 S 330 370, 345 395", colour: "#5F8EFF", dur: "9s" },
-  { id: "r3", d: "M365 220 C 400 240, 430 260, 450 285 S 560 215, 610 205", colour: "#38BDF8", dur: "13s" },
-  { id: "r4", d: "M300 320 C 260 380, 220 420, 175 470", colour: "#F59E0B", dur: "10s" },
-  { id: "r5", d: "M190 150 C 150 150, 120 150, 85 150", colour: "#22D3EE", dur: "7s" },
-  { id: "r6", d: "M250 235 C 290 225, 330 215, 365 220", colour: "#5F8EFF", dur: "6s" },
-];
-
-const FEED = [
-  { ref: "JOB-001284", from: "London", to: "Glasgow", driver: "Sam K." },
-  { ref: "JOB-001285", from: "Rotterdam", to: "Warsaw", driver: "Marta W." },
-  { ref: "JOB-001286", from: "Paris", to: "Madrid", driver: "Luis G." },
-  { ref: "JOB-001287", from: "Manchester", to: "Dublin", driver: "Aoife B." },
-];
+/** Four sample jobs: the market's own lanes first, topped up from its region. */
+function feedFor(code: string, gcc: boolean) {
+  const seen = new Set<string>();
+  return [...(JOBS[code] ?? []), ...(gcc ? DEFAULT_GCC : DEFAULT_EUROPE)]
+    .filter((j) => {
+      const k = `${j.from}>${j.to}`;
+      if (seen.has(k)) return false;
+      seen.add(k);
+      return true;
+    })
+    .slice(0, 4)
+    .map((j, i) => ({ ...j, ref: `JOB-00128${4 + i}` }));
+}
 const STEPS = ["assigned", "in_transit", "delivered"] as const;
 const STEP_STYLE: Record<(typeof STEPS)[number], string> = {
   assigned: "bg-violet-400/15 text-violet-200 ring-violet-300/30",
@@ -51,6 +129,10 @@ export function HeroPreview() {
   const ts = useTranslations("common.status");
   const [tick, setTick] = React.useState(0);
   const [selected, setSelected] = React.useState<string | null>(null);
+  const market = useMarket();
+  const gcc = market.region === "gcc";
+  const map = gcc ? GCC : EUROPE;
+  const FEED = React.useMemo(() => feedFor(market.code, gcc), [market.code, gcc]);
 
   React.useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -95,11 +177,11 @@ export function HeroPreview() {
             <rect width="700" height="520" fill="url(#hp-land)" />
             <rect width="700" height="520" fill="url(#hp-dots)" />
             {/* stylised coastlines */}
-            <path d="M120 40 C 170 30, 205 70, 215 120 S 270 200, 275 245 S 220 265, 190 250 S 160 200, 150 160 S 110 80, 120 40Z" fill="#ffffff" opacity="0.05" />
-            <path d="M60 120 C 95 110, 115 140, 105 175 S 60 190, 50 160Z" fill="#ffffff" opacity="0.05" />
-            <path d="M280 300 C 340 250, 420 200, 520 170 S 680 160, 690 230 S 640 360, 560 400 S 420 470, 330 500 S 130 520, 120 450 S 220 350, 280 300Z" fill="#ffffff" opacity="0.045" />
+            {map.land.map((d, i) => (
+              <path key={i} d={d} fill="#ffffff" opacity="0.05" />
+            ))}
 
-            {ROUTES.map((r) => (
+            {map.routes.map((r) => (
               <g key={r.id}>
                 <path d={r.d} stroke={r.colour} strokeOpacity="0.18" strokeWidth="6" fill="none" strokeLinecap="round" />
                 <path d={r.d} stroke={r.colour} strokeOpacity="0.7" strokeWidth="1.6" strokeDasharray="4 7" fill="none" strokeLinecap="round" />
@@ -114,7 +196,7 @@ export function HeroPreview() {
               </g>
             ))}
 
-            {CITIES.map((c) => (
+            {map.cities.map((c) => (
               <g
                 key={c.id}
                 className="cursor-pointer"

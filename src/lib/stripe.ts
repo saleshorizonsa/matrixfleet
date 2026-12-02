@@ -1,6 +1,6 @@
 import "server-only";
 import Stripe from "stripe";
-import { PLANS, extraVehicles, stripeExtraVehiclePriceId, type Plan } from "@/lib/plans";
+import { PLANS, PRICE_CURRENCIES, extraVehicles, stripeExtraVehiclePriceId, type Plan } from "@/lib/plans";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { logError } from "@/lib/safe-log";
 
@@ -25,7 +25,7 @@ export function getStripe(): Stripe {
 export function planFromPriceId(priceId: string | null | undefined): Plan["id"] | null {
   if (!priceId) return null;
   for (const plan of PLANS) {
-    for (const cur of ["GBP", "EUR"]) {
+    for (const cur of PRICE_CURRENCIES) {
       if (process.env[`STRIPE_PRICE_${plan.id.toUpperCase()}_${cur}`] === priceId) return plan.id;
     }
   }
@@ -34,7 +34,7 @@ export function planFromPriceId(priceId: string | null | undefined): Plan["id"] 
 
 /** True when the price id is one of the per-extra-vehicle prices (any plan, any currency). */
 export function isExtraVehiclePrice(priceId: string | null | undefined) {
-  return !!priceId && PLANS.some((p) => ["GBP", "EUR"].some((cur) => stripeExtraVehiclePriceId(p.id, cur) === priceId));
+  return !!priceId && PLANS.some((p) => PRICE_CURRENCIES.some((cur) => stripeExtraVehiclePriceId(p.id, cur, cur) === priceId));
 }
 
 /** The plan of a subscription, looking past the extra-vehicle line item. */
@@ -65,13 +65,14 @@ export async function syncExtraVehicles(orgId: string): Promise<{ extra: number;
     if (!org?.stripe_subscription_id) return null;
 
     const plan = PLANS.find((p) => p.id === org.plan);
-    const extraPrice = plan ? stripeExtraVehiclePriceId(plan.id, org.currency) : undefined;
     const { count } = await admin.from("hl_vehicles").select("id", { count: "exact", head: true }).eq("org_id", orgId);
     const extra = plan ? extraVehicles(plan, count ?? 0) : 0;
 
     const stripe = getStripe();
     const sub = await stripe.subscriptions.retrieve(org.stripe_subscription_id);
     if (["canceled", "incomplete_expired"].includes(sub.status)) return null;
+    // the extra-vehicle line must be in the subscription's own currency
+    const extraPrice = plan ? stripeExtraVehiclePriceId(plan.id, org.currency, sub.currency) : undefined;
     const item = sub.items.data.find((i) => isExtraVehiclePrice(i.price?.id));
 
     if (extra > 0 && !extraPrice) {

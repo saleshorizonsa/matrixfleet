@@ -221,5 +221,18 @@
     "trust3": "Payments secured by Stripe",
     "rights": "All rights reserved.",
     "registered": "Matrix Infotech Ltd · Registered in England and Wales, company number {number} · Registered office: {address}"
+  },
+  "market": {
+    "label": "Country and currency",
+    "regions": {
+      "uk": "United Kingdom",
+      "eu": "European Union",
+      "europe": "Rest of Europe",
+      "gcc": "Gulf (GCC)"
+    },
+    "pricesFor": "Prices for {country} in {currency}",
+    "vatUk": "Excl. VAT ({rate}%)",
+    "vatReverse": "Excl. VAT — reverse charge: your business accounts for {rate}% VAT in {country}",
+    "noVat": "No VAT applies in {country}"
   }
 }

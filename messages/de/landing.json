@@ -221,5 +221,18 @@
     "trust3": "Zahlungen gesichert durch Stripe",
     "rights": "Alle Rechte vorbehalten.",
     "registered": "Matrix Infotech Ltd · Eingetragen in England und Wales, Handelsregisternummer {number} · Eingetragener Sitz: {address}"
+  },
+  "market": {
+    "label": "Land und Währung",
+    "regions": {
+      "uk": "Vereinigtes Königreich",
+      "eu": "Europäische Union",
+      "europe": "Übriges Europa",
+      "gcc": "Golfstaaten (GCC)"
+    },
+    "pricesFor": "Preise für {country} in {currency}",
+    "vatUk": "Zzgl. MwSt. ({rate} %)",
+    "vatReverse": "Zzgl. MwSt. – Reverse-Charge: Ihr Unternehmen führt {rate} % MwSt. in {country} ab",
+    "noVat": "In {country} fällt keine MwSt. an"
   }
 }

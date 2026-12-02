@@ -1,12 +1,13 @@
 import { getTranslations, getLocale } from "next-intl/server";
 import { CheckCircle2, CreditCard, Info, Sparkles } from "lucide-react";
 import { requireOffice, ADMIN_ROLES } from "@/lib/auth";
-import { PLANS, extraVehicles, limitsFor, trialDaysLeft, isSubscriptionActive, stripePriceId } from "@/lib/plans";
+import { PLANS, billingCurrency, extraVehicles, limitsFor, trialDaysLeft, isSubscriptionActive, stripePriceId } from "@/lib/plans";
 import { billingConfigured } from "@/lib/stripe";
 import { Badge, Card, CardBody, CardHeader } from "@/components/ui";
 import { SubmitButton } from "@/components/app/client";
 import { UsageBar } from "@/components/billing/usage-bar";
-import { money, date, intlLocale } from "@/lib/format";
+import { date, intlLocale } from "@/lib/format";
+import { priceLabel } from "@/lib/market";
 import { cn } from "@/lib/utils";
 
 export const metadata = { title: "Billing" };
@@ -23,7 +24,7 @@ export default async function BillingPage({
   const org = ctx.org;
   const isAdmin = ADMIN_ROLES.includes(ctx.membership.role);
   const configured = billingConfigured();
-  const cur = org.currency === "GBP" ? "GBP" : "EUR";
+  const cur = billingCurrency(org.currency);
   const limits = limitsFor(org);
   const active = isSubscriptionActive(org);
 
@@ -83,9 +84,9 @@ export default async function BillingPage({
                   ? t("extraVehiclesBilled", {
                       n: extraVehicles(limits.plan, vehicles ?? 0),
                       included: limits.includedVehicles,
-                      price: money(limits.plan.extraVehiclePrice[cur], cur, locale).replace(/[.,]00$/, ""),
+                      price: priceLabel(limits.plan.extraVehiclePrice[cur], cur, locale),
                     })
-                  : t("includedVehiclesNote", { included: limits.includedVehicles, price: money(limits.plan.extraVehiclePrice[cur], cur, locale).replace(/[.,]00$/, "") })}
+                  : t("includedVehiclesNote", { included: limits.includedVehicles, price: priceLabel(limits.plan.extraVehiclePrice[cur], cur, locale) })}
               </p>
             )}
             <UsageBar label={t("users")} used={users ?? 0} limit={limits.users} unlimited={t("unlimited")} />
@@ -127,7 +128,7 @@ export default async function BillingPage({
                 )}
                 <div className="font-display text-lg font-semibold">{plan.name}</div>
                 <div className="mt-2 flex items-baseline gap-1">
-                  <span className="font-display text-4xl font-bold">{money(plan.price[cur], cur, locale).replace(/[.,]00$/, "")}</span>
+                  <span className="font-display text-4xl font-bold">{priceLabel(plan.price[cur], cur, locale)}</span>
                   <span className="text-sm text-slate-500">{t("perMonth")}</span>
                 </div>
                 <div className="text-xs text-slate-500">{t("exclVat")}</div>
@@ -137,7 +138,7 @@ export default async function BillingPage({
                     {plan.extraVehiclePrice ? (
                       <span>
                         {t("includesVehicles", { n: plan.includedVehicles })}
-                        <span className="block text-xs text-slate-500">{t("extraVehicle", { price: money(plan.extraVehiclePrice[cur], cur, locale).replace(/[.,]00$/, "") })}</span>
+                        <span className="block text-xs text-slate-500">{t("extraVehicle", { price: priceLabel(plan.extraVehiclePrice[cur], cur, locale) })}</span>
                       </span>
                     ) : (
                       t("upToVehicles", { n: plan.includedVehicles })

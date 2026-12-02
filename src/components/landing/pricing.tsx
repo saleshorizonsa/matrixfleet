@@ -5,31 +5,31 @@ import { useLocale, useTranslations } from "next-intl";
 import { Check, Sparkles } from "lucide-react";
 import { PLANS } from "@/lib/plans";
 import { buttonClass } from "@/components/ui";
-import { intlLocale, money } from "@/lib/format";
+import { intlLocale } from "@/lib/format";
+import { priceLabel } from "@/lib/market";
+import { CountrySelect, useCountryName, useMarket } from "./market";
 import { cn } from "@/lib/utils";
 
 export function PricingSection() {
   const t = useTranslations("landing.pricing");
   const tb = useTranslations("billing");
   const locale = intlLocale(useLocale());
-  const [currency, setCurrency] = React.useState<"GBP" | "EUR">(locale === "en-GB" ? "GBP" : "EUR");
+  const tm = useTranslations("landing.market");
+  const m = useMarket();
+  const countryName = useCountryName()(m.code, m.name);
+  const currency = m.priceCurrency;
+  const vatNote =
+    m.hasVat === false
+      ? tm("noVat", { country: countryName })
+      : m.region === "uk"
+        ? tm("vatUk", { rate: m.vat })
+        : tm("vatReverse", { rate: m.vat, country: countryName });
 
   return (
     <div>
-      <div className="mb-10 flex justify-center">
-        <div className="inline-flex rounded-xl bg-slate-100 p-1 text-sm font-medium" role="group" aria-label={t("currency")}>
-          {(["GBP", "EUR"] as const).map((c) => (
-            <button
-              key={c}
-              type="button"
-              aria-pressed={currency === c}
-              onClick={() => setCurrency(c)}
-              className={cn("rounded-lg px-4 py-1.5 transition", currency === c ? "bg-card text-slate-900 shadow-sm" : "text-slate-500")}
-            >
-              {c === "GBP" ? "£ GBP" : "€ EUR"}
-            </button>
-          ))}
-        </div>
+      <div className="mb-10 flex flex-wrap items-center justify-center gap-3 text-sm text-slate-600">
+        <span>{tm("pricesFor", { country: countryName, currency })}</span>
+        <CountrySelect />
       </div>
       <div className="grid gap-6 lg:grid-cols-3">
         {PLANS.map((plan) => (
@@ -48,12 +48,12 @@ export function PricingSection() {
             <div className={cn("font-display text-xl font-semibold", plan.highlight ? "text-white" : "text-slate-900")}>{plan.name}</div>
             <p className={cn("mt-1 text-sm", plan.highlight ? "text-white/60" : "text-slate-500")}>{t(`desc.${plan.id}`)}</p>
             <div className="mt-6 flex items-baseline gap-1">
-              <span className="font-display text-5xl font-bold">{money(plan.price[currency], currency, locale).replace(/[.,]00$/, "")}</span>
+              <span className="font-display text-5xl font-bold">{priceLabel(plan.price[currency], currency, locale)}</span>
               <span className={cn("text-sm", plan.highlight ? "text-white/60" : "text-slate-500")}>{tb("perMonth")}</span>
             </div>
-            <div className={cn("text-xs", plan.highlight ? "text-white/45" : "text-slate-400")}>{tb("exclVat")}</div>
+            <div className={cn("text-xs", plan.highlight ? "text-white/45" : "text-slate-400")}>{vatNote}</div>
             <Link
-              href={`/signup?plan=${plan.id}`}
+              href={`/signup?plan=${plan.id}&country=${m.code}`}
               className={buttonClass(plan.highlight ? "lime" : "dark", "lg", "mt-7 w-full")}
             >
               {t("cta")}
@@ -65,7 +65,7 @@ export function PricingSection() {
                   <span>
                     {tb("includesVehicles", { n: plan.includedVehicles })}
                     <span className={cn("block text-xs", plan.highlight ? "text-white/55" : "text-slate-500")}>
-                      {tb("extraVehicle", { price: money(plan.extraVehiclePrice[currency], currency, locale).replace(/[.,]00$/, "") })}
+                      {tb("extraVehicle", { price: priceLabel(plan.extraVehiclePrice[currency], currency, locale) })}
                     </span>
                   </span>
                 ) : (
