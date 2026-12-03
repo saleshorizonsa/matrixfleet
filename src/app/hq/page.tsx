@@ -4,7 +4,7 @@ import { Card, CardBody, CardHeader, PageHeader, Stat } from "@/components/ui";
 import { loadCustomers } from "@/lib/hq";
 import { AlertBadge, fmtDate } from "./ui";
 
-export const metadata = { title: "Overview" };
+export const metadata = { title: { absolute: "Overview · Matrix HQ" } };
 
 const RANK = { danger: 0, warning: 1, info: 2 } as const;
 

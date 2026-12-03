@@ -1,4 +1,4 @@
-import { requireOffice } from "@/lib/auth";
+import { isPlatformAdmin, requireOffice } from "@/lib/auth";
 import { Sidebar } from "@/components/app/sidebar";
 import { trialDaysLeft, isSubscriptionActive } from "@/lib/plans";
 import { getTranslations } from "next-intl/server";
@@ -23,6 +23,7 @@ export default async function OfficeLayout({ children }: { children: React.React
         isTrial={ctx.org.plan === "trial"}
         trialDaysLeft={trialDaysLeft(ctx.org)}
         hasDriverProfile={!!driver}
+        isPlatformAdmin={await isPlatformAdmin(ctx.user.id)}
         theme={theme}
       />
       <div className="lg:pl-64">

@@ -66,7 +66,7 @@ export function PriceEditor({ rows, plans, billing }: { rows: EditorRow[]; plans
   );
 
   return (
-    <Card className="overflow-hidden">
+    <Card className="overflow-clip">
       <div className="sticky top-14 z-10 flex flex-wrap items-center gap-3 border-b border-slate-100 bg-card px-6 py-3">
         <div className="text-sm text-slate-600">
           {changes.length ? (

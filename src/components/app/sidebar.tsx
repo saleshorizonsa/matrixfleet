@@ -52,8 +52,10 @@ export function Sidebar({
   trialDaysLeft,
   isTrial,
   hasDriverProfile,
+  isPlatformAdmin = false,
   theme,
 }: {
+  isPlatformAdmin?: boolean;
   orgName: string;
   userName: string;
   role: Role;
@@ -139,6 +141,11 @@ export function Sidebar({
               <Sparkles className="h-4 w-4 text-lime-signal" /> {t("trialLeft", { days: trialDaysLeft })}
             </div>
             <div className="mt-0.5 text-xs text-white/70">{t("upgradeCta")}</div>
+          </Link>
+        )}
+        {isPlatformAdmin && (
+          <Link href="/hq" className="flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-semibold text-lime-signal hover:bg-white/5">
+            <ShieldCheck className="h-4 w-4" /> Matrix HQ
           </Link>
         )}
         {hasDriverProfile && (

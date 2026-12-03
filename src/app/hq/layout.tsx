@@ -20,6 +20,9 @@ export default async function HqLayout({ children }: { children: React.ReactNode
           </Link>
           <HqNav />
           <div className="ml-auto flex items-center gap-3 text-sm text-white/70">
+            <Link href="/app" className="rounded-lg px-2.5 py-1.5 hover:bg-white/10 hover:text-white">
+              Open app
+            </Link>
             <span className="hidden items-center gap-1.5 sm:inline-flex">
               <ShieldCheck className="h-4 w-4 text-lime-signal" /> {me.email}
             </span>
